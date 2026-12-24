@@ -5,15 +5,15 @@ const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduce
 const S = (s, img, n, big, sub, o = {}) => ({ s, img, n, big, sub, k: 1, side: 1, ...o });
 const T = [
   S(0, 'earth', 'Earth', 'Home', 'We are leaving on a beam of light, the fastest thing there is', { chip: 'Earth', go: 'earth' }),
-  S(.00134, 'iss', 'International Space Station', '250 miles away', 'You could drive it in 4 hours, if the road went straight up', { side: -1 }),
+  S(.00134, 'iss', 'International Space Station', '250 miles away', 'People live up here. On some nights you can see it cross your sky', { side: -1, go: 'iss' }),
   S(1.28, 'moon', 'The Moon', '239,000 miles away', 'It took the Apollo astronauts 3 days', { chip: 'The Moon', go: 'moon' }),
   S(182, 'mars', 'Mars, at its closest', '34 million miles away', 'A spaceship needs about 7 months', { side: -1, chip: 'Mars', go: 'mars' }),
   S(499, 'sun', 'The Sun', '93 million miles away', 'If it went dark, we would not know for over 8 minutes', { k: 1.35, chip: 'The Sun', go: 'sun' }),
-  S(43 * MIN, 'jupiter', 'Jupiter', 'About 480 million miles away', 'Driving there would take over 800 years', { side: -1, go: 'jupiter' }),
+  S(43 * MIN, 'jupiter', 'Jupiter', 'About 480 million miles away', 'Every other planet would fit inside it', { side: -1, go: 'jupiter' }),
   S(79 * MIN, 'saturn', 'Saturn', 'About 890 million miles away', 'The farthest planet you can easily see without a telescope', { k: 1.3, go: 'saturn' }),
   S(4.9 * HR, 'pluto', 'Pluto', 'About 3.3 billion miles away', 'New Horizons, one of the fastest spacecraft ever, took 9 years', { side: -1, chip: 'Pluto', go: 'pluto' }),
-  S(DAY, 'voyager', 'Voyager 1', 'About 16 billion miles away', 'The farthest thing people ever made. It left in 1977', { chip: 'Voyager 1' }),
-  S(4.246 * YR, 'prox', 'Proxima, the nearest star', '25 trillion miles away', 'Voyager would need over 70,000 years to get this far', { side: -1, k: 1.3, chip: 'Nearest star' }),
+  S(DAY, 'voyager', 'Voyager 1', 'About 16 billion miles away', 'The farthest thing people ever made. It left in 1977', { chip: 'Voyager 1', go: 'voyager' }),
+  S(4.246 * YR, 'prox', 'Proxima, the nearest star', '25 trillion miles away', 'Voyager would need over 70,000 years to get this far', { side: -1, k: 1.3, chip: 'Nearest star', go: 'proxima' }),
   S(500 * YR, 'betel', 'Betelgeuse', 'About 500 light-years away', 'The light we see tonight left when Leonardo da Vinci was painting', { k: 1.4, go: 'betel' }),
   S(1344 * YR, 'orion', 'Orion Nebula', '1,300 light-years away', 'The light we see tonight left before there were Vikings', { side: -1, k: 1.25, chip: 'Orion Nebula', go: 'orion' }),
   S(6500 * YR, 'pillars', 'Pillars of Creation', '6,500 light-years away', 'The light we see left before the pyramids were built', { k: 1.2, chip: 'Pillars', go: 'pillars' }),
@@ -21,7 +21,7 @@ const T = [
   S(2.5e6 * YR, 'andromeda', 'Andromeda Galaxy', '2.5 million light-years away', 'You can see it with just your eyes, on a very dark night', { k: 1.7, chip: 'Andromeda', go: 'andromeda' }),
   S(2.7e7 * YR, 'whirl', 'Whirlpool Galaxy', '27 million light-years away', 'Each of its stars is as far from the next as we are from ours', { side: -1, k: 1.6, go: 'whirl' }),
   S(4.6e9 * YR, 'deep', 'Webb’s deep field', '4.6 billion light-years away', 'The big galaxies here sent this light around the time Earth was born', { k: 1.2, chip: 'Deep field', go: 'deep' }),
-  S(13.8e9 * YR, 'universe', 'The oldest light there is', '13.8 billion years of travel', 'Nobody can see farther. Older light does not exist', { side: -1, chip: 'The end' }),
+  S(13.8e9 * YR, 'universe', 'The oldest light there is', '13.8 billion years of travel', 'Nobody can see farther. Older light does not exist', { side: -1, chip: 'The end', go: 'all' }),
 ];
 const N = T.length - 1, box = $('beamv'), cv = $('bov'), c = cv.getContext('2d'); let w = 1, h = 1, dpr = 1, t = 0, goal = null, on = false, playing = false, last = 0, dirty = true, now_ = -1, rush = 0, foot = 120, speed = () => 1;
 const pics = {}, pic = n => { if (pics[n]) return pics[n].ok ? pics[n] : null; const im = pics[n] = new Image(); im.onload = () => { im.ok = im.born = performance.now(); dirty = true; }; im.onerror = () => setTimeout(() => delete pics[n], 4000); im.src = 'far/' + n + '.webp'; return null; };

@@ -1,6 +1,6 @@
 # Any Sky
 
-A space explorer for families. Fly to planets, nebulas, galaxies and black holes, look up at tonight's real sky, line things up by size, ride a beam of light, or zoom out from Earth to the edge of everything.
+A space explorer for families. Fly to 97 places, from an astronaut and the Space Station to planets, moons, asteroids, nebulas, galaxies and black holes, look up at tonight's real sky, line things up by size, ride a beam of light, or zoom out from Earth to the edge of everything.
 
 It runs entirely in the browser: no accounts, no tracking, nothing to install. If you set your location, it stays on your device.
 

@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id), LYK = 9.4607e12, SUN = 1391400, sti
 // d: width in km. k: ball (a map on a globe), sun (a glowing map), star (drawn), or flat (a picture, w km wide, asp tall)
 const L = (o, ...a) => ({ ...o, n: a[0], big: a[1], sub: a[2] }), ly = v => v * LYK;
 // cut out from its background, so it stands in the line like a real thing
-const C = (map, w, asp) => ({ d: w, w, asp, k: 'flat', map, add: 2, ext: '.webp' });
+const C = (map, w, asp) => ({ go: map, d: w, w, asp, k: 'flat', map, add: 2, ext: '.webp' });
 const T = [
   L({ ...C('astro', .001654, 1.1489), chip: 'You' }, 'An astronaut', '6 feet tall', 'Start here, at the size of a grown-up'),
   L(C('hubble', .0166, .8193), 'Hubble Space Telescope', '43 feet long', 'About as big as a school bus'),
@@ -27,17 +27,17 @@ const T = [
   L({ d: 50724, k: 'ball', map: 'uranus', spin: 1, go: 'uranus' }, 'Uranus', '31,500 miles wide', '4 Earths side by side'),
   L({ d: 116460, k: 'ball', map: '../img/saturn', ring: 1, spin: 1, tip: .42, go: 'saturn' }, 'Saturn', '72,400 miles wide', '9 Earths side by side, and 21 across the rings'),
   L({ d: 139822, k: 'ball', map: '../img/jupiter', spin: 2.2, tip: .06, go: 'jupiter', chip: 'Jupiter' }, 'Jupiter', '86,900 miles wide', '11 Earths side by side. The biggest planet we have'),
-  L({ d: .154 * SUN, k: 'star', c: [1, .42, .16], c2: [.62, .1, .03], g: 5 }, 'Proxima, the nearest star', '133,000 miles wide', 'A tiny red star, not much wider than Jupiter'),
+  L({ d: .154 * SUN, k: 'star', c: [1, .42, .16], c2: [.62, .1, .03], g: 5, go: 'proxima' }, 'Proxima, the nearest star', '133,000 miles wide', 'A tiny red star, not much wider than Jupiter'),
   L({ d: SUN, k: 'sun', map: '../img/sun', c: [1, .62, .2], go: 'sun', chip: 'The Sun' }, 'The Sun', '865,000 miles wide', '109 Earths side by side. Over a million would fit inside'),
-  L({ d: 1.71 * SUN, k: 'star', c: [.86, .93, 1], c2: [.42, .6, 1], g: 9 }, 'Sirius', '1.5 million miles wide', 'The brightest star in our night sky. 1.7 Suns wide'),
-  L({ d: 9.06 * SUN, k: 'star', c: [1, .78, .42], c2: [.86, .4, .1], g: 6 }, 'Pollux', '7.8 million miles wide', '9 Suns side by side'),
-  L({ d: 25.4 * SUN, k: 'star', c: [1, .68, .3], c2: [.82, .3, .06], g: 5 }, 'Arcturus', '22 million miles wide', '25 Suns side by side'),
-  L({ d: 75 * SUN, k: 'star', c: [.8, .9, 1], c2: [.3, .5, 1], g: 9 }, 'Rigel', '65 million miles wide', '75 Suns side by side. Orion’s bright blue foot'),
+  L({ d: 1.71 * SUN, k: 'star', c: [.86, .93, 1], c2: [.42, .6, 1], g: 9, go: 'sirius' }, 'Sirius', '1.5 million miles wide', 'The brightest star in our night sky. 1.7 Suns wide'),
+  L({ d: 9.06 * SUN, k: 'star', c: [1, .78, .42], c2: [.86, .4, .1], g: 6, go: 'pollux' }, 'Pollux', '7.8 million miles wide', '9 Suns side by side'),
+  L({ d: 25.4 * SUN, k: 'star', c: [1, .68, .3], c2: [.82, .3, .06], g: 5, go: 'arcturus' }, 'Arcturus', '22 million miles wide', '25 Suns side by side'),
+  L({ d: 75 * SUN, k: 'star', c: [.8, .9, 1], c2: [.3, .5, 1], g: 9, go: 'rigel' }, 'Rigel', '65 million miles wide', '75 Suns side by side. Orion’s bright blue foot'),
   L({ d: 764 * SUN, k: 'star', c: [1, .5, .2], c2: [.66, .13, .03], g: 2.4, go: 'betel', chip: 'Betelgeuse' }, 'Betelgeuse', '660 million miles wide', 'Over 750 Suns side by side. Orion’s red shoulder'),
-  L({ d: 1840 * SUN, k: 'star', c: [1, .36, .13], c2: [.5, .06, .02], g: 1.9 }, 'Stephenson 2-18', '1.6 billion miles wide', 'Maybe the biggest star we know. Roughly 1,800 Suns side by side'),
-  L({ d: 9.0e9, k: 'flat', map: 'solar', w: 9.0e9 / .97, asp: .5, add: 1, chip: 'Solar system' }, 'Our whole solar system', '5.6 billion miles wide', 'The Sun is the dot in the middle. Neptune is the outer ring'),
+  L({ d: 1840 * SUN, k: 'star', c: [1, .36, .13], c2: [.5, .06, .02], g: 1.9, go: 'steph' }, 'Stephenson 2-18', '1.6 billion miles wide', 'Maybe the biggest star we know. Roughly 1,800 Suns side by side'),
+  L({ d: 9.0e9, k: 'flat', map: 'solar', w: 9.0e9 / .97, asp: .5, add: 1, chip: 'Solar system', go: 'system' }, 'Our whole solar system', '5.6 billion miles wide', 'The Sun is the dot in the middle. Neptune is the outer ring'),
   L({ d: 3.84e10, k: 'flat', map: 'hole', w: 3.84e10 * 3.5, asp: 1, add: 1, cut: .235, go: 'm87', chip: 'Black holes' }, 'Black hole M87*', '24 billion miles wide', '4 solar systems would fit across the black part'),
-  L({ d: 2.4e11, k: 'flat', map: 'hole', w: 2.4e11 * 3.5, asp: 1, add: 1, cut: .235 }, 'Black hole TON 618', '150 billion miles wide', 'One of the biggest ever found. Light needs 9 days to cross the black part'),
+  L({ d: 2.4e11, k: 'flat', map: 'hole', w: 2.4e11 * 3.5, asp: 1, add: 1, cut: .235, go: 'ton' }, 'Black hole TON 618', '150 billion miles wide', 'One of the biggest ever found. Light needs 9 days to cross the black part'),
   L({ d: ly(1.06), k: 'flat', map: 'ring', w: ly(1.556), asp: 1.0145, go: 'ring' }, 'Ring Nebula', '1 light-year wide', 'Over 1,000 solar systems side by side'),
   L({ d: ly(3.24), k: 'flat', map: 'brain', w: ly(3.24), asp: 1.0478, go: 'brain' }, 'Brain Nebula', 'About 2 light-years wide', 'The gas a dying star blew off'),
   L({ d: ly(7.96), k: 'flat', map: 'pillars', w: ly(7.96), asp: 1.732, go: 'pillars', chip: 'Pillars' }, 'Pillars of Creation', '5 light-years tall', 'Farther than from here to the nearest star'),
@@ -47,13 +47,13 @@ const T = [
   L({ d: ly(340), k: 'flat', map: 'taran', w: ly(340), asp: .5782, go: 'taran' }, 'Tarantula Nebula', 'This picture is 340 light-years wide', 'The biggest star nursery anywhere near our galaxy'),
   L({ d: ly(1420), k: 'flat', map: 'core', w: ly(1420), asp: 1.1897, go: 'core' }, 'The heart of the Milky Way', 'This picture is 1,400 light-years wide', 'About 300 million stars'),
   L({ d: ly(33100), k: 'flat', map: 'cigar', w: ly(33100), asp: .6741, go: 'cigar' }, 'Cigar Galaxy', 'About 40,000 light-years wide', 'A small galaxy making stars very fast'),
-  L({ d: ly(1e5), k: 'flat', map: 'milky', w: ly(1.14e5), asp: 1, add: 1, chip: 'Milky Way' }, 'The Milky Way, our galaxy', '100,000 light-years wide', 'Every star you can see at night is in here'),
+  L({ d: ly(1e5), k: 'flat', map: 'milky', w: ly(1.14e5), asp: 1, add: 1, chip: 'Milky Way', go: 'milky' }, 'The Milky Way, our galaxy', '100,000 light-years wide', 'Every star you can see at night is in here'),
   L({ d: ly(152000), k: 'flat', map: 'andromeda', w: ly(158720), asp: .27, add: 1, go: 'andromeda' }, 'Andromeda Galaxy', '152,000 light-years wide', 'About a trillion stars'),
   L({ d: ly(535000), k: 'flat', map: 'quintet', w: ly(535000), asp: .9588, go: 'quintet' }, 'Stephan’s Quintet', 'This picture is 535,000 light-years wide', 'A group of galaxies pulling on each other'),
   L({ d: ly(941000), k: 'flat', map: 'fornax', w: ly(941000), asp: .4493, go: 'fornax' }, 'Fornax A', 'This picture is 940,000 light-years wide', 'A giant galaxy that has swallowed others'),
   L({ d: ly(1.455e7), k: 'flat', map: 'abell', w: ly(1.455e7), asp: .4507, go: 'abell' }, 'A cluster of galaxies', '15 million light-years wide', 'Hundreds of galaxies held together by gravity'),
-  L({ d: ly(1.5e9), k: 'flat', map: 'web', w: ly(1.5e9), asp: 1, add: 1 }, 'The web of galaxies', '1.5 billion light-years wide', 'Galaxies gather in threads. This part comes from a computer model'),
-  L({ d: ly(9.3e10), k: 'flat', map: 'universe', w: ly(9.3e10), asp: 1, add: 1, chip: 'Everything' }, 'Everything we can see', '93 billion light-years wide', 'The visible universe. It holds at least hundreds of billions of galaxies, and you are in the middle')
+  L({ d: ly(1.5e9), k: 'flat', map: 'web', w: ly(1.5e9), asp: 1, add: 1, go: 'web' }, 'The web of galaxies', '1.5 billion light-years wide', 'Galaxies gather in threads. This part comes from a computer model'),
+  L({ d: ly(9.3e10), k: 'flat', map: 'universe', w: ly(9.3e10), asp: 1, add: 1, chip: 'Everything', go: 'all' }, 'Everything we can see', '93 billion light-years wide', 'The visible universe. It holds at least hundreds of billions of galaxies, and you are in the middle')
 ];
 const N = T.length - 1; T.forEach((o, i) => { o.w ||= o.d; o.asp ||= 1; o.r = (o.ring ? 2.33 : o.k === 'flat' ? o.w / o.d : 1) * o.d / 2; o.R = o.d / 2; o.tall = o.cut ? o.d * 1.6 : o.w * o.asp; o.sink = o.cut ? o.w * .5 - o.d * .8 : o.map === 'andromeda' || o.map === 'solar' ? 0 : 0;
   if (!i) { o.x = 0; return; } const p = T[i - 1], round = q => q.k !== 'flat' && !q.ring; o.x = p.x + (round(o) && round(p) ? 2 * Math.sqrt(p.R * o.R) * 1.04 + p.R * .22 : Math.min(p.r, p.cut ? p.d * 1.1 : 1e99) + Math.min(o.r, o.cut ? o.d * 1.5 : 1e99) + p.R * .12); });
@@ -156,5 +156,5 @@ ov.addEventListener('wheel', e => { e.preventDefault(); if (playing) play(false)
 $('rat').oninput = e => { playing = false; goal = null; set(+e.target.value * N); }; $('rplay').onclick = () => play(!playing); $('rgo').onclick = () => { const g = T[Math.round(t)].go; Ride.visit(g); };
 $('rchips').replaceChildren(...T.flatMap((o, i) => { if (!o.chip) return []; const b = document.createElement('button'); b.textContent = o.chip; b.dataset.i = i; b.onclick = () => { playing = false; goal = i; words(); }; return [b]; }));
 new ResizeObserver(size).observe(box);
-return { T, LOOK, visit() {}, has: () => false, touched: () => 0, set speed(f) { speed = f; }, show(first) { if (on) return; on = true; box.hidden = $('ridebar').hidden = false; if (!gl) start(); size(); now_ = -1; if (first) t = 0; play(!still); last = performance.now(); requestAnimationFrame(frame); }, hide() { on = playing = false; box.hidden = $('ridebar').hidden = true; if (gl) { for (const k in tex) if (tex[k]) gl.deleteTexture(tex[k]); tex = {}; } }, toggle: () => play(!playing), jump(v) { playing = false; goal = null; set(v); }, get s() { return { t, playing, goal, rest, name: T[Math.round(t)].n }; } };
+return { T, N, LOOK, visit() {}, has: () => false, touched: () => 0, set speed(f) { speed = f; }, show(first) { if (on) return; on = true; box.hidden = $('ridebar').hidden = false; if (!gl) start(); size(); now_ = -1; if (first) t = 0; play(!still); last = performance.now(); requestAnimationFrame(frame); }, hide() { on = playing = false; box.hidden = $('ridebar').hidden = true; if (gl) { for (const k in tex) if (tex[k]) gl.deleteTexture(tex[k]); tex = {}; } }, toggle: () => play(!playing), jump(v) { playing = false; goal = null; set(v); }, get s() { return { t, playing, goal, rest, name: T[Math.round(t)].n }; } };
 })();
