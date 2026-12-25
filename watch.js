@@ -1,38 +1,48 @@
 const Watch = (() => {
   const $ = (id2) => document.getElementById(id2), still = matchMedia("(prefers-reduced-motion: reduce)").matches, TAU = 2 * Math.PI, small = Math.min(screen.width, screen.height) < 600;
   const EV = {
-    deep: { chip: "Fly into the Pillars", secs: 46, of: "pillars", dist: [[0, 1], [1, 1]], look: [0, 0], says: [
+    deep: { chip: "Fly into the Pillars", secs: 72, of: "pillars", dist: [[0, 1], [1, 1]], look: [0, 0], says: [
       [0, "The Pillars of Creation", "Made from Webb’s real picture. Now we fly in"],
       [0.2, "These clouds are really 3D", "We know which pillars lean toward us. How deep they go is partly our guess"],
       [0.45, "Each fingertip is bigger than our whole solar system", "Stars are being born inside. The red spots are some of them"],
       [0.72, "The top of the tallest pillar", "Light from giant stars is slowly wearing it away"]
     ] },
-    cliffs: { chip: "Fly over the Cosmic Cliffs", secs: 44, of: "cliffs", dist: [[0, 1], [1, 1]], look: [0, 0], says: [
+    cliffs: { chip: "Fly over the Cosmic Cliffs", secs: 68, of: "cliffs", dist: [[0, 1], [1, 1]], look: [0, 0], says: [
       [0, "The Cosmic Cliffs", "Made from Webb’s real picture. Now we fly in"],
       [0.22, "Mountains made of gas and dust", "The tallest are about 7 light-years high. How deep they go is our guess"],
       [0.5, "The edge of a giant bubble", "Light from huge young stars above is carving it out"],
       [0.78, "New stars are hiding in here", "Only a heat-seeing telescope like Webb can spot them"]
     ] },
-    crash: { chip: "Two galaxies collide", secs: 48, of: "antenn", dist: [[0, 74], [0.17, 50], [0.34, 62], [0.6, 66], [1, 46]], look: [0.5, 0.62], says: [
+    crash: { chip: "Two galaxies collide", secs: 98, of: "antenn", look: [0, 0], way: [[0, 0, 74, 0.5, 0.62, 0], [0.1, 0.05, 26, 0.7, 0.95, "a"], [0.19, 0.1, 30, 0.9, 0.8, "b"], [0.29, 0.17, 27, 1.1, 0.5, 0], [0.38, 0.24, 50, 1.3, 0.8, 0], [0.48, 0.36, 66, 1.5, 1, 0], [0.57, 0.46, 26, 1.7, 0.75, "b"], [0.68, 0.57, 21, 2, 0.6, 0], [0.8, 0.72, 58, 2.3, 0.8, 0], [0.9, 0.88, 24, 2.6, 0.5, 0], [1, 1, 44, 2.9, 0.55, 0]], says: [
       [0, "Two galaxies collide", "This could be our Milky Way meeting Andromeda, billions of years from now. The odds are about even"],
-      [0.13, "They fly through each other", "Stars are so far apart that almost none of them hit"],
-      [0.25, "Gravity throws out long tails", "Each tail is millions of stars"],
-      [0.47, "They fall back together", "Gas squeezes together and lights up new stars"],
-      [0.74, "One big galaxy", "It takes a couple of billion years from the first pass"]
+      [0.08, "The first galaxy", "Spiral arms full of young blue stars"],
+      [0.16, "The second galaxy", "Tilted the other way, and falling fast"],
+      [0.25, "They fly through each other", "Stars are so far apart that almost none of them hit"],
+      [0.37, "Gravity throws out long tails", "Each tail is millions of stars"],
+      [0.52, "They fall back together", "They can’t get away from each other’s pull"],
+      [0.63, "New stars light up", "Clouds of gas squeeze together. The pink spots are where stars are being born"],
+      [0.77, "One big galaxy", "It takes a couple of billion years from the first pass"],
+      [0.9, "A new, calmer shape", "The spirals are gone. Our Sun would most likely be fine, just somewhere new"]
     ] },
-    nova: { chip: "A star explodes", secs: 42, of: "casa", dist: [[0, 1], [1, 1]], look: [0.3, 0.2], says: [
-      [0, "A giant star near its end", "It is hundreds of times wider than our Sun, and it is running out of fuel"],
-      [0.2, "Its core caves in", "That takes less than a second"],
-      [0.245, "Supernova", "For a few weeks it can outshine a whole galaxy"],
-      [0.42, "Its insides fly out into space", "The calcium in your bones and the iron in your blood were made in stars"],
-      [0.76, "About 350 years later", "Cassiopeia A, a real picture of what one looks like now. Webb telescope"]
+    nova: { chip: "A star explodes", secs: 96, of: "casa", look: [0, 0], way: [[0, 0, 4.6, -0.6, 0.25, 0], [0.09, 0.06, 3.2, -0.7, 0.35, 0], [0.2, 0.13, 1.95, -0.62, 0.3, 0], [0.28, 0.19, 2.9, -0.8, 0.3, 0], [0.33, 0.229, 3.4, -0.75, 0.25, 0], [0.37, 0.2352, 4.2, -0.7, 0.2, 0], [0.43, 0.262, 5.2, -0.6, 0.2, 0], [0.53, 0.38, 9.4, -0.4, 0.2, 0], [0.63, 0.53, 4.4, -0.1, 0.3, 0], [0.72, 0.69, 9.6, 0.2, 0.2, 0], [0.8, 0.82, 9.6, 0.2, 0.1, 0], [0.86, 0.9, 9.2, 0.2, 0.1, 0], [0.93, 1, 3.2, 0.2, 0.1, 0], [1, 1, 2.8, 0.2, 0.1, 0]], says: [
+      [0, "A giant star near its end", "It is hundreds of times wider than our Sun"],
+      [0.1, "Inside, it has layers like an onion", "Each deeper layer is hotter and makes heavier things. The layers are drawn extra big here"],
+      [0.2, "The middle has turned to iron", "Iron can’t keep a star burning. Its time is up"],
+      [0.3, "Its core caves in", "That takes less than a second"],
+      [0.355, "Supernova", "For a few weeks it can outshine a whole galaxy"],
+      [0.48, "Its insides fly out into space", "The calcium in your bones and the iron in your blood were made in stars"],
+      [0.6, "Inside the cloud", "Thousands of miles every second, and still going"],
+      [0.76, "About 350 years later", "Cassiopeia A, a real picture of what one looks like now. Webb telescope"],
+      [0.91, "What is left of its heart", "A neutron star. More than our whole Sun, squeezed into a ball as wide as a city"]
     ] },
-    torn: { chip: "A black hole tears a star apart", secs: 44, of: "sgra", dist: [[0, 25], [0.16, 17], [0.4, 23], [1, 17]], look: [0.35, 0.3], says: [
+    torn: { chip: "A black hole tears a star apart", secs: 90, of: "sgra", look: [0, 0], way: [[0, 0, 8, 0.3, 0.25, "a"], [0.12, 0.08, 7, 0.4, 0.22, "a"], [0.2, 0.13, 15, 0.5, 0.3, 0], [0.31, 0.19, 12, 0.6, 0.45, 0], [0.44, 0.38, 24, 0.8, 0.6, 0], [0.57, 0.55, 11, 1, 0.13, 0], [0.7, 0.72, 9, 1.3, 0.1, 0], [0.82, 0.85, 11, 1.6, 0.8, 0], [1, 1, 17, 1.9, 0.3, 0]], says: [
       [0, "A star wanders too close", "The star is drawn extra big here so you can see it"],
-      [0.13, "Gravity pulls it apart", "The near side is pulled much harder than the far side"],
-      [0.27, "The star is now a stream of gas", "About half of it escapes and never comes back"],
-      [0.5, "The rest falls back and heats up", "It can shine brighter than billions of Suns"],
-      [0.76, "A glowing ring around the hole", "Telescopes have seen this happen dozens of times"]
+      [0.14, "Gravity pulls it apart", "The near side is pulled much harder than the far side"],
+      [0.27, "The star is now a stream of gas", "Scientists call this being turned into spaghetti"],
+      [0.39, "Half of it gets away", "It flies off into space and never comes back"],
+      [0.52, "The rest falls back and heats up", "It can shine brighter than billions of Suns"],
+      [0.65, "Light bends around the hole", "The bright arch over the top is really the back of the ring"],
+      [0.82, "A glowing ring around the hole", "Telescopes have seen this happen dozens of times"]
     ] }
   };
   {
@@ -42,7 +52,7 @@ const Watch = (() => {
   }
   const box = $("watchv"), gc = $("wgl"), TIER = self.SKY_TIER || 0;
   let gl;
-  let w = 1, h = 1, dpr = 1, foot = 100, on = false, id = "crash", E = EV.crash, T = 0, playing = false, yaw = 0.5, pitch = 0.6, zoom = 1, last = 0, dirty = true, came = 0, speed = () => 1, said = -1, ready = false, lost = false, G = null, run = 0, slow = 0, q = TIER ? 0.5 : 1, top_ = 9, probed = 0, quick = 0, sl = [0, 0];
+  let w = 1, h = 1, dpr = 1, foot = 100, on = false, id = "crash", E = EV.crash, T = 0, U = 0, playing = false, yaw = 0.5, pitch = 0.6, zoom = 1, last = 0, dirty = true, came = 0, speed = () => 1, said = -1, ready = false, lost = false, G = null, run = 0, slow = 0, q = TIER ? 0.5 : 1, top_ = 9, probed = 0, quick = 0, sl = [0, 0];
   const DATA = {};
   const lerpAt = (l, t) => {
     let i = 0;
@@ -50,6 +60,28 @@ const Watch = (() => {
     const [a, x] = l[i], [b, y] = l[i + 1], k = Math.max(0, Math.min(1, (t - a) / (b - a)));
     return x + (y - x) * k * k * (3 - 2 * k);
   };
+  function film() {
+    const L = E.way;
+    if (!L) {
+      T = U;
+      return { D: lerpAt(E.dist, T), y: 0, p: 0, c: [0, 0, 0] };
+    }
+    let i = 0;
+    while (i < L.length - 2 && U > L[i + 1][0]) i++;
+    const a = L[i], b = L[i + 1], h_ = b[0] - a[0], k = Math.max(0, Math.min(1, (U - a[0]) / h_)), g = (r, c) => c === 2 ? Math.log(r[c]) : r[c];
+    const slope = (j, c) => {
+      if (j <= 0 || j >= L.length - 1) return c === 1 ? (g(L[j ? j : 1], c) - g(L[j ? j - 1 : 0], c)) / (L[j ? j : 1][0] - L[j ? j - 1 : 0][0]) : 0;
+      const s1 = (g(L[j], c) - g(L[j - 1], c)) / (L[j][0] - L[j - 1][0]), s2 = (g(L[j + 1], c) - g(L[j], c)) / (L[j + 1][0] - L[j][0]);
+      return s1 * s2 <= 0 ? 0 : 2 * s1 * s2 / (s1 + s2);
+    };
+    const one2 = (c) => {
+      const k2 = k * k, k3 = k2 * k;
+      return (2 * k3 - 3 * k2 + 1) * g(a, c) + (k3 - 2 * k2 + k) * slope(i, c) * h_ + (3 * k2 - 2 * k3) * g(b, c) + (k3 - k2) * slope(i + 1, c) * h_;
+    };
+    T = one2(1);
+    const D = Math.exp(one2(2)), A = Shows.spot(a[5], T, G), B = Shows.spot(b[5], T, G), m = Math.abs(Math.log(a[2] / b[2])) > 0.3 ? Math.max(0, Math.min(1, (D - a[2]) / (b[2] - a[2]))) : k * k * (3 - 2 * k);
+    return { D, y: one2(3), p: one2(4), c: A.map((v, j) => v + (B[j] - v) * m) };
+  }
   const rng = (s) => () => {
     s |= 0;
     s = s + 1831565813 | 0;
@@ -140,7 +172,8 @@ const Watch = (() => {
       const b = new Int16Array(N * 4);
       for (let i = 0; i < N; i++) for (let k = 0; k < 3; k++) b[i * 4 + k] = Math.max(-32767, Math.min(32767, X[i * 3 + k] / SC * 32767));
       KEY.push(b);
-    };
+      cen.push([...A.p, ...B.p]);
+    }, cen = [];
     keep();
     let t0 = performance.now();
     for (let k = 1; k < K; k++) {
@@ -163,11 +196,11 @@ const Watch = (() => {
         t0 = performance.now();
       }
     }
-    return { N, K, SC, KEY, col };
+    return { N, K, SC, KEY, col, cen };
   }
   function* torn() {
     const N = small ? 22e3 : 44e3, K = 150, SUB = 26, dt = 89e-4, SC = 130, M = 100, rs = 0.5, r = rng(11), X = new Float32Array(N * 3), V = new Float32Array(N * 3), L = new Float32Array(N * 3), col = new Uint8Array(N * 4), gone = new Uint8Array(N), KEY = [];
-    const R0 = 15.5, per = 3.7, vt = Math.sqrt(2 * M * per) / R0, vr = -Math.sqrt(2 * M / R0 - vt * vt), P2 = [R0, 0, 0], U = [vr, 0, vt];
+    const R0 = 15.5, per = 3.7, vt = Math.sqrt(2 * M * per) / R0, vr = -Math.sqrt(2 * M / R0 - vt * vt), P2 = [R0, 0, 0], U2 = [vr, 0, vt];
     let held = true, near = 1e9, tp = 0;
     for (let i = 0; i < N; i++) {
       const u = r() * 2 - 1, f = r() * TAU, s = Math.sqrt(1 - u * u), R = Math.pow(r(), 0.5);
@@ -176,7 +209,7 @@ const Watch = (() => {
       L[i * 3 + 2] = R * s * Math.sin(f);
       for (let k = 0; k < 3; k++) {
         X[i * 3 + k] = P2[k] + L[i * 3 + k];
-        V[i * 3 + k] = U[k];
+        V[i * 3 + k] = U2[k];
       }
       col[i * 4] = 255;
       col[i * 4 + 1] = 150 + 60 * r();
@@ -187,7 +220,8 @@ const Watch = (() => {
       const b = new Int16Array(N * 4);
       for (let i = 0; i < N; i++) for (let k = 0; k < 3; k++) b[i * 4 + k] = gone[i] ? 0 : Math.max(-32767, Math.min(32767, X[i * 3 + k] / SC * 32767));
       KEY.push(b);
-    };
+      cen.push([...P2]);
+    }, cen = [];
     keep();
     let t0 = performance.now(), t = 0;
     for (let k = 1; k < K; k++) {
@@ -195,8 +229,8 @@ const Watch = (() => {
         t += dt;
         if (held) {
           const d = Math.hypot(...P2), a = -M / (d * (d - rs) ** 2) * dt;
-          for (let m = 0; m < 3; m++) U[m] += P2[m] * a;
-          for (let m = 0; m < 3; m++) P2[m] += U[m] * dt;
+          for (let m = 0; m < 3; m++) U2[m] += P2[m] * a;
+          for (let m = 0; m < 3; m++) P2[m] += U2[m] * dt;
           if (d > near + 0.15) {
             held = false;
             tp = t;
@@ -222,9 +256,9 @@ const Watch = (() => {
             vy += (P2[1] + L[j + 1] - y) * g;
             vz += (P2[2] + L[j + 2] - z) * g;
             const f = hold * dt * 5;
-            vx += (U[0] - vx) * f;
-            vy += (U[1] - vy) * f;
-            vz += (U[2] - vz) * f;
+            vx += (U2[0] - vx) * f;
+            vy += (U2[1] - vy) * f;
+            vz += (U2[2] - vz) * f;
           } else if (since > 2.2 && d < 10) {
             const c = Math.sqrt(M / d) * d / (d - rs) / Math.hypot(x, z), g = Math.min(1, (since - 2.2) / 6) * dt * 0.55 * (1 - d / 10), sg = 1;
             vx += (-z * c * -sg * -1 - vx) * g;
@@ -248,7 +282,7 @@ const Watch = (() => {
         t0 = performance.now();
       }
     }
-    return { N, K, SC, KEY, col, at: tp / t };
+    return { N, K, SC, KEY, col, cen, at: tp / t };
   }
   const SIM = { crash, torn, ...Shows.SIM };
   const DEEP = {
@@ -418,15 +452,15 @@ float r=sqrt(d),v=0.;for(int i=0;i<3;i++){float a=1.5708+float(i)*1.0472;vec2 u=
   }
   const PV = `#version 300 es
 layout(location=0) in vec3 a;layout(location=1) in vec3 b;layout(location=2) in vec3 c;layout(location=3) in vec3 d;layout(location=4) in vec4 k;
-uniform float u,sc,D,px,kind,side,heat,young,sz,img;uniform mat3 R;uniform vec2 f;uniform vec2 mid;out vec3 C;
+uniform float u,sc,D,px,kind,side,heat,young,sz,img;uniform mat3 R;uniform vec2 f,co;uniform vec2 mid;out vec3 C;
 void main(){vec3 p=.5*((2.*b)+(c-a)*u+(2.*a-5.*b+4.*c-d)*u*u+(3.*b-a-3.*c+d)*u*u*u)*sc,v=c-b;float r=length(p);vec3 e=kind>1.5?R*(b*1e3):R*p;vec3 col=k.rgb*k.rgb;float s=k.a*sz,al=1.;
 if(kind<.5){float bl=step(k.r,k.b);col=mix(col*vec3(1.,.92,.82),col*young,bl);col*=mix(1.,.045,step(.7,k.a));}
 else if(kind<1.5){float h=heat*smoothstep(11.,3.,r);vec3 hotc=mix(vec3(1.5,.5,.14),mix(vec3(1.6,1.05,.6),vec3(1.05,1.15,1.5),smoothstep(4.2,2.,r)),smoothstep(8.5,3.8,r));col=mix(col*vec3(1.,.8,.6),hotc*.62,h);s*=1.+5.5*h;col*=1./(1.+4.2*h);col*=mix(1.,mix(.1,.62,smoothstep(9.,3.4,r)),heat);float dop=dot(normalize(R*v+1e-9),vec3(0,0,1))*sqrt(clamp(2.5/r,0.,1.));col*=pow(1.+.55*dop*heat,3.);col*=mix(1.,.07,step(.55,k.a));al=smoothstep(1.15,1.7,r);}
 float z=D-e.z;if(kind>1.5)z=1e3-e.z;float beh=-e.z;
 // light from behind the hole bends around it
-if(kind>.5&&beh>0.&&heat>=0.){float te=2.*.5*beh*D/(D+beh);if(kind>1.5)te=2.*.5*D;vec2 q=kind>1.5?e.xy/z*D:e.xy*D/z;float l=max(length(q),1e-4),L=.5*(l+(img>.5?-1.:1.)*sqrt(l*l+4.*te));if(img>.5)al*=clamp(abs(L)/l,0.,1.)*.7;e.xy=q/l*L*z/D;}else if(img>.5)al=0.;
+if(kind>.5&&beh>0.&&heat>=0.){float te=2.*.5*beh*D/(D+beh);if(kind>1.5)te=2.*.5*D;vec2 q=kind>1.5?e.xy/z*D+co:(e.xy-co)*D/z+co;float l=max(length(q),1e-4),L=.5*(l+(img>.5?-1.:1.)*sqrt(l*l+4.*te));if(img>.5)al*=clamp(abs(L)/l,0.,1.)*.7;e.xy=kind>1.5?(q/l*L-co)*z/D:(q/l*L-co)*z/D+co;}else if(img>.5)al=0.;
 if(kind<2.&&side!=0.&&(side>0.)!=(beh>0.))al=0.;
-gl_Position=vec4(e.xy*f/z+mid,0.,1.);float ps=s*px/z;if(kind>1.5)ps=(1.+k.a*2.2)*px*.0011;float q2=max(ps,1.6);C=col*al*min(1.,ps*ps/(q2*q2));gl_PointSize=min(q2,120.);if(z<.6||al<=0.){gl_Position=vec4(9.,9.,9.,1.);}}`;
+gl_Position=vec4((kind>1.5?e.xy:e.xy-co)*f/z+mid,0.,1.);float ps=s*px/z;if(kind>1.5)ps=(1.+k.a*2.2)*px*.0011;float q2=max(ps,1.6);C=col*al*min(1.,ps*ps/(q2*q2));gl_PointSize=min(q2,120.);if(z<.6||al<=0.){gl_Position=vec4(9.,9.,9.,1.);}}`;
   const PF = `#version 300 es
 precision highp float;in vec3 C;out vec4 o;uniform float gain;void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);if(d>1.)discard;float g=1.-d;o=vec4(C*g*g*gain,1.);}`;
   const QV = `#version 300 es
@@ -438,14 +472,15 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i,b1,b2;uniform flo
   const DF = `#version 300 es
 precision highp float;in vec2 t;out vec4 o;uniform vec2 f,mid;uniform float D,glow;void main(){vec2 p=(t*2.-1.-mid)/f*D;float l=length(p)/1.3;float e=fwidth(l);float a=1.-smoothstep(1.-e,1.+e,l);float ph=exp(-pow((l-1.05)/.035,2.))*glow;o=vec4(vec3(1.5,1.1,.75)*ph*(.55-.4*p.x/max(length(p),.01)),max(a,ph));}`;
   const NF = `#version 300 es
-precision highp float;precision highp sampler3D;in vec2 t;out vec4 o;uniform sampler3D N;uniform vec2 f,mid;uniform float D,T,tm;uniform mat3 R;
+precision highp float;precision highp sampler3D;in vec2 t;out vec4 o;uniform sampler3D N;uniform vec2 f,mid;uniform float D,T,tm,cut;uniform mat3 R;uniform vec3 EY;
 float n3(vec3 p){return texture(N,p*.125).r;}
 float fb(vec3 p){return n3(p)*.5+n3(p*2.03+1.7)*.27+n3(p*4.1+4.1)*.15+n3(p*8.3+2.)*.08;}
-void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));vec3 e=vec3(0,0,D);mat3 I=transpose(R);vec3 col=vec3(0);
+void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));vec3 e=EY;mat3 I=transpose(R);vec3 col=vec3(0);
 float boom=T-.235;
 if(boom<0.){ // the giant, boiling
  float sq=smoothstep(.2,.232,T),rr=1.*(1.+.012*sin(tm*1.3)+.02*sin(tm*.7))*(1.-.5*sq*sq);float b=dot(e,d),c=dot(e,e)-rr*rr,h=b*b-c;float im=sqrt(max(0.,dot(e,e)-b*b));
  if(h>0.){vec3 p=e+d*(-b-sqrt(h));vec3 n=p/rr,q=I*n;float k=fb(q*2.2+vec3(0,tm*.05,0)),g=fb(q*5.5+k*2.2-vec3(tm*.06,0,0)),m=dot(n,-d);float v=smoothstep(.32,.7,k*.55+g*.5);vec3 a=mix(vec3(.5,.045,.006),vec3(2.7,.85,.16),v);a=mix(a,vec3(4.,2.,.7),smoothstep(.62,.8,v*.55+g*.4));col=a*(.22+.9*pow(max(m,0.),.6))*(1.+sq*3.);}
+ if(cut>.001&&h>0.){vec3 E=I*e,V=I*d;float c0=(1.-cut)*1.05;vec3 q=E+V*(-b-sqrt(h));if(q.x>c0&&q.z>c0){float u=1e9;if(V.x<0.)u=min(u,(c0-q.x)/V.x);if(V.z<0.)u=min(u,(c0-q.z)/V.z);vec3 g=q+V*u;float w=1e9;{float bb=dot(q,V),hh=bb*bb-dot(q,q)+.0169;if(hh>0.)w=-bb-sqrt(hh);}if(w>0.&&w<u){vec3 g2=q+V*w,n=g2/.13;float k=fb(g2*16.+tm*.02);col=mix(vec3(.35,.37,.42),vec3(1.1,1.15,1.25),k)*(.25+1.1*max(dot(n,-V),0.))+vec3(.5,.7,1.3)*pow(1.-max(dot(n,-V),0.),3.);}else if(length(g)<rr){float r=length(g)+(fb(g*9.+vec3(0,tm*.03,0))-.5)*.02,k=fb(g*13.+vec3(tm*.05,0,0));float a1=smoothstep(.205,.215,r),a2=smoothstep(.295,.305,r),a3=smoothstep(.395,.405,r),a4=smoothstep(.555,.565,r);vec3 z=vec3(.95,1.05,1.45);z=mix(z,vec3(.10,.26,.95),a1);z=mix(z,vec3(.05,.42,.34),a2);z=mix(z,vec3(.75,.42,.06),a3);z=mix(z,vec3(.42,.075,.012),a4);z*=.12+1.9*k*k*1.6;float ln=1.;for(int i=0;i<4;i++){float x=i==0?.21:i==1?.3:i==2?.4:.56;ln*=1.-.55*exp(-pow((r-x)/.007,2.));}col=z*ln*mix(1.,.55,smoothstep(.5,1.,length(g)))+vec3(.6,.8,1.5)*.02/(length(g)*length(g)*2.+.02)*.5;}else col=vec3(0);}}
  float ga=max(0.,im-rr);col+=vec3(1.,.22,.05)*(.35*exp(-ga*7.)+.05*exp(-ga*1.6))*step(h,0.)*(1.+sq*3.);
  col+=vec3(.8,.9,1.3)*sq*sq*8.*exp(-im*im*5.);
 }else{
@@ -467,6 +502,14 @@ if(boom<0.){ // the giant, boiling
 }o=vec4(min(col,vec3(60.)),1.);}`;
   const HF = `#version 300 es
 precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mid,s;uniform float k,z;void main(){vec2 p=(t*2.-1.-mid)/f*z/s;vec2 u=vec2(p.x*.5+.5,.5-p.y*.5);vec2 g=smoothstep(vec2(0.),vec2(.16),u)*smoothstep(vec2(0.),vec2(.16),1.-u);vec3 c=texture(i,clamp(u,0.,1.)).rgb;c=-log(1.-min(pow(c,vec3(2.2)),vec3(.985)));o=vec4(c*g.x*g.y*k,k*0.);}`;
+  const SF = `#version 300 es
+precision highp float;precision highp sampler3D;in vec2 t;out vec4 o;uniform sampler3D N;uniform vec2 f,mid;uniform float k,tm;
+float n3(vec3 p){return texture(N,p*.125).r;}
+void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.)),e=vec3(0,0,5.4);float a=tm*.9,ca=cos(a),sa=sin(a);mat3 S=mat3(ca,0,sa,0,1,0,-sa,0,ca)*mat3(1,0,0,0,.9,-.436,0,.436,.9)*mat3(.921,.389,0,-.389,.921,0,0,0,1);vec3 c=vec3(0);float b=dot(e,d),im=sqrt(max(0.,dot(e,e)-b*b)),h=b*b-dot(e,e)+.36,end=1e9;
+if(h>0.){end=-b-sqrt(h);vec3 n=(e+d*end)/.6,q=S*n;float g=n3(q*5.)*.6+n3(q*13.)*.4,p=smoothstep(.86,.99,abs(q.y)),m=max(dot(n,-d),0.);c=mix(vec3(.55,.75,1.25),vec3(1.1,1.2,1.4),g)*(.55+.9*m)+vec3(1.4,1.1,1.6)*p*2.2;}
+c+=vec3(.35,.55,1.2)*(.09/(max(im-.6,0.)*2.2+.09))*step(h,0.)*.75;
+vec3 l=vec3(0);float st=5.2/56.,x=2.8+st*fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5);for(int i=0;i<56;i++){if(x>end)break;vec3 p=S*(e+d*x);float r=length(p),s2=max(1e-3,1.-p.y*p.y/(r*r)),L=r/s2,az=atan(p.z,p.x)/6.28318*9.;float w=exp(-pow((fract(az)-.5)*sqrt(s2)*r*3.6,2.)*3.)*(exp(-pow((L-1.35)/.05,2.))+.8*exp(-pow((L-2.05)/.06,2.))+.55*exp(-pow((L-2.9)/.08,2.)));l+=w*mix(vec3(.55,.4,1.5),vec3(.3,.8,1.5),smoothstep(.6,2.2,r))*st*exp(-r*.35);x+=st;}
+c+=l*2.3;o=vec4(c*k,k);}`;
   let P = {}, quad, bgs, FB = null, noise = null, photo = null, hdr = false;
   const push = () => {
     if (TIER) gl.flush();
@@ -618,6 +661,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
   }
   function NOVA() {
     P.nova = prog(QV, NF);
+    P.heart = prog(QV, SF);
     P.photo = prog(QV, HF);
     const im = new Image();
     im.onload = () => {
@@ -663,14 +707,14 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
   }
   function show(base) {
     var _a;
-    const v = Shows.values(id, T, { yaw, pitch, G }), F = Shows.FRAG[id], { f, mid, R, D, px } = base;
+    const v = Shows.values(id, T, { yaw, pitch, G }), F = Shows.FRAG[id], { f, mid, R, D, px, EY, tgt } = base;
     const rocks = (side) => {
       if (!G) return;
       if (!P.dust) P.dust = prog(Shows.DUST, Shows.DOTF);
-      const x = T * (G.K - 1.001), i = Math.floor(x), at = (k) => G.b[Math.max(0, Math.min(G.K - 1, k))], few = small ? 1.9 : 1;
+      const x = Math.min(1, T) * (G.K - 1.001), i = Math.floor(x), at = (k) => G.b[Math.max(0, Math.min(G.K - 1, k))], few = small ? 1.9 : 1;
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE);
-      use(P.dust, { f, mid, R, D, px, side, u: x - i, sc: G.SC, sz: id === "web" ? 0.42 : 0.11 * (small ? 1.25 : 1), gain: id === "web" ? few * (0.12 + 0.75 * ss(0, 0.5, T)) : few * 0.5 * ss(Shows.HIT - 4e-3, Shows.HIT + 0.012, T), grow: ss(0.02, 0.72, T), web: id === "web" ? 1 : 0, hot: id === "moon" ? 1.15 - 1.05 * ss(0.24, 0.62, T) : 0 });
+      use(P.dust, { f, mid, R, D, EY, tgt, px, side, u: x - i, sc: G.SC, sz: id === "web" ? 0.42 : 0.11 * (small ? 1.25 : 1), gain: id === "web" ? few * (0.12 + 0.75 * ss(0, 0.5, T)) : few * 0.5 * ss(Shows.HIT - 4e-3, Shows.HIT + 0.012, T), grow: ss(0.02, 0.72, T), web: id === "web" ? 1 : 0, hot: id === "moon" ? 1.15 - 1.05 * ss(0.24, 0.62, T) : 0 });
       if (id === "web" || T > Shows.HIT - 0.01) dots([at(i - 1), at(i), at(i + 1), at(i + 2)], G.c, G.N);
       push();
     };
@@ -685,7 +729,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
         return;
       }
       if (ready) $("wwait").hidden = true;
-      use(p, { f, mid, R, D, T, tm: still ? 3 : performance.now() / 1e3 % 1e3, lite: TIER || small ? 1 : 0 });
+      use(p, { f, mid, R, D, EY, T, tm: still ? 3 : performance.now() / 1e3 % 1e3, lite: TIER || small ? 1 : 0 });
       for (const k in v) {
         const l = p.u[k] || p.u[k + "[0]"], x = v[k];
         if (!l) continue;
@@ -715,7 +759,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     if (lost || !gl) return;
     if (!P.dots) start();
     frames();
-    const W = gc.width, H = gc.height, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), R = [cy, sy * sp, -sy * -cp * -1, 0, cp, sp, 0, 0, 0];
+    const W = gc.width, H = gc.height, cam = film(), ya = yaw + cam.y, pi_ = Math.max(-1.5, Math.min(1.5, pitch + cam.p)), cy = Math.cos(ya), sy = Math.sin(ya), cp = Math.cos(pi_), sp = Math.sin(pi_), R = [cy, sy * sp, -sy * -cp * -1, 0, cp, sp, 0, 0, 0];
     R[2] = -sy * cp;
     R[6] = sy;
     R[7] = -cy * sp;
@@ -729,9 +773,16 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
-    const px = F * dpr * q * 1, base = { D: 30, px, f, mid, R, u: 0, sc: 1, side: 0, heat: id === "torn" ? 1 : -1, img: 0, young: 1, sz: 1, gain: 1, kind: 2 };
+    const px = F * dpr * q * 1, base = { D: 30, px, f, mid, R, u: 0, sc: 1, side: 0, heat: id === "torn" ? 1 : -1, img: 0, young: 1, sz: 1, gain: 1, kind: 2, co: [0, 0] };
     let ex = 1, bl = 1;
-    const D = lerpAt(E.dist, T) / zoom;
+    let D = cam.D / zoom;
+    const V = cam.c, off3 = [0, 1, 2].map((j) => R[j] * V[0] + R[j + 3] * V[1] + R[j + 6] * V[2]);
+    base.EY = [off3[0], off3[1], off3[2] + D];
+    base.tgt = V;
+    if (!Shows.EV[id]) {
+      D = base.EY[2];
+      base.co = [off3[0], off3[1]];
+    }
     base.D = D;
     if (DEEP[id]) {
       if (PIC.on) deepDraw(W, H, mid);
@@ -747,10 +798,10 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     } else if (id === "nova") {
       if (!noise) puffs();
       if (!P.nova) NOVA();
-      const k = photo ? ss(0.7, 0.8, T) : 0, D2 = 9.6 / zoom, close = 4.4 / zoom, DD = close + (D2 - close) * ss(0.2, 0.42, T);
+      const k = photo ? ss(0.7, 0.8, T) : 0, DD = D, kh = ss(0.89, 0.955, U);
       if (k < 1) {
         gl.blendFunc(gl.ONE, gl.ONE);
-        use(P.nova, { f, mid, R, D: DD, T, tm: performance.now() / 1e3 % 1e3 });
+        use(P.nova, { f, mid, R, D: DD, EY: base.EY, cut: ss(0.03, 0.1, T) * (1 - ss(0.15, 0.19, T)), T, tm: performance.now() / 1e3 % 1e3 });
         if (still) gl.uniform1f(P.nova.u.tm, 3);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_3D, noise);
@@ -764,15 +815,24 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
         tex(P.photo, "i", 0, photo.t);
         full();
       }
-      bl = 0.5 * (1 - k);
+      if (kh > 0) {
+        gl.blendColor(0, 0, 0, 1 - kh);
+        gl.blendFunc(gl.ONE, gl.CONSTANT_ALPHA);
+        use(P.heart, { f, mid, k: kh, tm: still ? 2 : performance.now() / 1e3 % 1e3 });
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_3D, noise);
+        gl.uniform1i(P.heart.u.N, 0);
+        full();
+      }
+      bl = 0.5 * (1 - k) + 0.35 * kh;
       ex = 1;
     } else if (G) {
-      const x = T * (G.K - 1.001), i = Math.floor(x), at = (k) => G.b[Math.max(0, Math.min(G.K - 1, k))], fr = [at(i - 1), at(i), at(i + 1), at(i + 2)], o = { u: x - i, sc: G.SC };
+      const x = Math.min(1, T) * (G.K - 1.001), i = Math.floor(x), at = (k) => G.b[Math.max(0, Math.min(G.K - 1, k))], fr = [at(i - 1), at(i), at(i + 1), at(i + 2)], o = { u: x - i, sc: G.SC };
       if (id === "crash") {
         const burst = Math.exp(-(((T - 0.17) / 0.035) ** 2)) * 0.5 + Math.exp(-(((T - 0.56) / 0.09) ** 2)) * 1.4;
         use(P.dots, { ...base, ...o, kind: 0, sz: 3.1, young: (1 + burst) * (1 - 0.82 * ss(0.62, 1, T)), gain: small ? 0.5 : 0.27 });
         dots(fr, G.c, G.N);
-        ex = 1.15;
+        ex = 1.15 * Math.min(1, 0.16 + 0.84 * (cam.D / zoom) / 48);
         bl = 0.8;
       } else {
         const heat = ss(G.at - 0.02, G.at + 0.12, T), g = small ? 0.3 : 0.16, set = (m) => {
@@ -782,11 +842,11 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
         set({ side: 1 });
         set({ side: 1, img: 1 });
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-        use(P.disc, { f, mid, D, glow: heat * ss(0.35, 0.7, T) });
+        use(P.disc, { f, mid: [mid[0] - base.co[0] * f[0] / D, mid[1] - base.co[1] * f[1] / D], D: Math.max(D, 0.5), glow: heat * ss(0.35, 0.7, T) });
         full();
         gl.blendFunc(gl.ONE, gl.ONE);
         set({ side: -1 });
-        ex = 1;
+        ex = Math.min(1, 0.2 + 0.8 * (cam.D / zoom) / 19);
         bl = 0.3 + 0.35 * heat;
       }
     }
@@ -816,7 +876,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
   function words() {
     let n = 0;
     E.says.forEach((s, i) => {
-      if (T >= s[0] - 1e-6) n = i;
+      if (U >= s[0] - 1e-6) n = i;
     });
     if (n !== said) {
       said = n;
@@ -824,8 +884,8 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
       $("wsub").textContent = " " + E.says[n][2] + ".";
     }
     $("wgo").textContent = E.go || (DEEP[id] ? "See the photo" : "See a real one");
-    $("wplay").textContent = playing ? "Pause" : T >= 1 ? "Play again" : "Play";
-    $("wtime").value = T;
+    $("wplay").textContent = playing ? "Pause" : U >= 1 ? "Play again" : "Play";
+    $("wtime").value = U;
     $("wtime").setAttribute("aria-valuetext", E.says[n][1]);
   }
   function free() {
@@ -847,7 +907,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     const me = ++run;
     id = k;
     E = EV[k];
-    T = 0;
+    T = U = 0;
     said = -1;
     [yaw, pitch] = E.look;
     zoom = 1;
@@ -922,16 +982,16 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
       size();
     }
     if (playing) {
-      T = Math.min(1, T + dt / 1e3 / E.secs * speed());
-      if (T >= 1) playing = false;
+      U = Math.min(1, U + dt / 1e3 / E.secs * speed());
+      if (U >= 1) playing = false;
       words();
       dirty = true;
     }
-    if (!DEEP[id] && id !== "rings" && !hands.size && !still && now - idle > 1500 && (playing || id !== "nova")) {
+    if (!DEEP[id] && id !== "rings" && !hands.size && !still && now - idle > 1500 && !playing && id !== "nova") {
       yaw += dt * (id === "holes" ? 16e-6 : 35e-6);
       dirty = true;
     }
-    if ((id === "nova" && T < 0.24 || id === "moon" && T < 0.8) && !still) dirty = true;
+    if ((id === "nova" && (T < 0.24 || U > 0.88) || id === "moon" && T < 0.8) && !still) dirty = true;
     document.body.classList.toggle("calm", playing && now - Watch.touched() > 5e3 && now - came > 6e3);
     if (dirty) {
       dirty = false;
@@ -1029,14 +1089,14 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     else if (e.key === "-") nearer(1 / 1.15);
   });
   $("wtime").oninput = (e) => {
-    T = +e.target.value;
+    U = +e.target.value;
     playing = false;
     words();
     dirty = true;
   };
   $("wplay").onclick = () => {
     if (!ready) return;
-    if (T >= 1) T = 0;
+    if (U >= 1) U = 0;
     playing = !playing;
     words();
   };
@@ -1069,9 +1129,9 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     for (const o in DATA) delete DATA[o];
     box.hidden = $("watchbar").hidden = true;
   }, get s() {
-    return { id, T, playing, ready, yaw, pitch, zoom, q, n: G == null ? void 0 : G.N };
+    return { id, T: U, story: T, playing, ready, yaw, pitch, zoom, q, n: G == null ? void 0 : G.N };
   }, set(t, y, p, z) {
-    T = t;
+    U = t;
     playing = false;
     if (y !== void 0) {
       yaw = y;

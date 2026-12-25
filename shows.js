@@ -11,41 +11,57 @@ const Shows = (() => {
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
   const EV = {
-    rings: { chip: "Fly through Saturn’s rings", secs: 50, of: "saturn", go: "Visit Saturn", dist: [[0, 1], [1, 1]], look: [0, 0], says: [
+    rings: { chip: "Fly through Saturn’s rings", secs: 92, of: "saturn", go: "Visit Saturn", look: [0, 0], way: [[0, 0, 1, 0, 0], [0.16, 0.2, 1, 0, 0], [0.28, 0.38, 1, 0, 0], [0.36, 0.47, 1, 0, 0], [0.6, 0.68, 1, 0, 0], [0.7, 0.84, 1, 0, 0], [0.8, 1, 1, 0, 0], [1, 1.3, 1, 0, 0]], says: [
       [0, "Saturn’s rings", "Wide enough to reach most of the way from Earth to the Moon"],
-      [0.26, "They look solid", "But in most places they are only as thick as a house is tall"],
-      [0.47, "They are pieces of ice", "Some are like grains of sugar, some are as big as a house"],
-      [0.8, "Out the other side", "Nobody knows for sure how the rings got there"]
+      [0.17, "They look solid", "But in most places they are only as thick as a house is tall"],
+      [0.3, "Going in", "Every ring is a crowd of separate pieces, all circling Saturn"],
+      [0.39, "They are pieces of ice", "Some are like grains of sugar, some are as big as a house"],
+      [0.53, "Everything here is falling", "It goes around so fast that it always misses the planet"],
+      [0.67, "Out the other side", "Nobody knows for sure how the rings got there. One idea is a moon that broke apart"],
+      [0.86, "The night side", "Sunlight shines through the rings. Only a spaceship can see this view"]
     ] },
-    moon: { chip: "How the Moon was made", secs: 50, of: "moon", go: "Visit the Moon", dist: [[0, 5.6], [0.2, 5.2], [0.32, 6.4], [0.6, 9.4], [0.86, 8.4], [1, 7.2]], look: [0.25, 0.32], says: [
-      [0, "Young Earth, 4.5 billion years ago", "Another planet, about as big as Mars, is heading our way"],
+    moon: { chip: "How the Moon was made", secs: 96, of: "moon", go: "Visit the Moon", look: [0, 0], way: [[0, 0, 5.8, 0.25, 0.3, 0], [0.1, 0.07, 2.5, 0.1, 0.16, "theia"], [0.19, 0.165, 4.4, -0.1, 0.2, 0], [0.25, 0.203, 3.3, -0.15, 0.2, "hit"], [0.34, 0.235, 2.9, 0.05, 0.3, "hit"], [0.45, 0.36, 8.6, 0.3, 0.5, 0], [0.55, 0.5, 2.6, 0.5, 0.3, "moon"], [0.67, 0.64, 1.9, 0.55, 0.22, "moon"], [0.78, 0.82, 1.5, 0.5, 0.15, "moon"], [0.89, 0.975, 1, 0.35, 0.1, "moon"], [1, 1, 7.2, 0.55, 0.3, 0]], says: [
+      [0, "Young Earth, 4.5 billion years ago", "It was still hot and new. There was no Moon yet"],
+      [0.07, "Another planet is coming", "It is about as big as Mars. We call it Theia"],
       [0.2, "They crash", "Most scientists think this is how we got our Moon"],
-      [0.36, "Melted rock flies into space", "Some falls back. The rest circles the Earth"],
-      [0.58, "The pieces clump together", "They pull on each other until one big ball is left"],
-      [0.86, "Our Moon", "It started out more than ten times closer than it is today"]
+      [0.29, "Both of them melt", "The rock turns to glowing liquid, and the two planets mix together"],
+      [0.39, "Melted rock flies into space", "Some falls back. The rest circles the Earth"],
+      [0.51, "The pieces clump together", "They pull on each other until one big ball is left"],
+      [0.7, "The new Moon sweeps up what is left", "The last big hits made craters we can still see"],
+      [0.84, "It cools down", "The dark patches are old floods of lava"],
+      [0.93, "Our Moon", "It started out more than ten times closer than it is today"]
     ] },
-    birth: { chip: "The solar system is born", secs: 50, of: "disk", dist: [[0, 9], [0.25, 8], [0.5, 6.6], [0.8, 6.6], [1, 7]], look: [0.3, 0.5], says: [
+    birth: { chip: "The solar system is born", secs: 104, of: "disk", look: [0, 0], way: [[0, 0, 9, 0.3, 0.5, 0], [0.1, 0.1, 6.2, 0.4, 0.4, 0], [0.22, 0.25, 5.6, 0.6, 0.5, 0], [0.32, 0.38, 3.2, 0.7, 0.35, 0], [0.39, 0.44, 2.3, 0.8, 0.22, 0], [0.49, 0.54, 4.6, 1, 0.55, 0], [0.59, 0.66, 1.5, 1.3, 0.4, "pl4"], [0.68, 0.76, 1, 1.7, 0.35, "pl5"], [0.78, 0.905, 0.36, 2.75, 0.28, "pl2"], [0.88, 0.965, 2.6, 2.3, 0.4, 0], [1, 1, 7, 2.6, 0.5, 0]], says: [
       [0, "A cold, dark cloud", "Gas and dust, bigger than the whole solar system"],
-      [0.16, "It falls inward and spins faster", "Like a skater pulling in their arms"],
-      [0.4, "The Sun lights up", "What is left over flattens into a spinning disk"],
-      [0.58, "Planets sweep up the dust", "Each one clears a path of its own"],
-      [0.86, "Our solar system", "Planets and gaps are drawn extra big here so you can see them"]
+      [0.13, "It falls inward and spins faster", "Like a skater pulling in their arms"],
+      [0.32, "The Sun lights up", "The middle got so squeezed and so hot that it began to shine"],
+      [0.43, "A spinning disk is left over", "Everything we know, even you, is made of what was in it"],
+      [0.55, "Jupiter grows first", "It sweeps up gas and dust and clears a path of its own"],
+      [0.65, "Then Saturn", "It grabbed gas too. The rings came later"],
+      [0.75, "Our Earth", "Built out of smaller rocks that crashed and stuck together"],
+      [0.86, "The young Sun blows the last dust away", "The planets stay behind"],
+      [0.94, "Our solar system", "Planets and gaps are drawn extra big here so you can see them"]
     ] },
-    holes: { chip: "Two black holes crash", secs: 46, of: "sgra", go: "Visit a black hole", dist: [[0, 30], [0.5, 23], [0.66, 19], [1, 25]], look: [0.1, 0.22], says: [
+    holes: { chip: "Two black holes crash", secs: 88, of: "sgra", go: "Visit a black hole", look: [0, 0], way: [[0, 0, 30, 0.1, 0.22, 0], [0.13, 0.13, 15, 0.3, 0.1, 0], [0.27, 0.32, 13, 0.6, 0.75, 0], [0.42, 0.5, 11, 0.9, 1.15, 0], [0.55, 0.625, 7.4, 1.2, 0.5, 0], [0.62, 0.652, 6.4, 1.35, 0.3, 0], [0.67, 0.662, 8, 1.45, 0.28, 0], [0.8, 0.78, 27, 1.7, 0.4, 0], [0.91, 0.95, 12, 1.9, 0.2, 0], [1, 1, 7, 2.1, 0.12, 0]], says: [
       [0, "Two black holes circle each other", "We can only see them because they bend the starlight behind them"],
-      [0.32, "Closer and faster", "They are shaking space itself, and that slowly pulls them together"],
-      [0.655, "They become one", "For an instant this is more powerful than all the stars in the universe"],
-      [0.76, "Space ripples", "Drawn extra big here. The first ones we ever felt, in 2015, moved us far less than the width of an atom"]
+      [0.14, "Nothing gets out", "Not even light. The black part is the shadow they leave on the sky"],
+      [0.29, "Seen from above", "They are shaking space itself, and that slowly pulls them together"],
+      [0.45, "Closer and faster", "Near the end they circle many times every second"],
+      [0.61, "They become one", "For an instant this is more powerful than all the stars in the universe"],
+      [0.7, "Space ripples", "Drawn extra big here. The first ones we ever felt, in 2015, moved us far less than the width of an atom"],
+      [0.88, "One bigger black hole", "It weighs a little less than the two did. The rest became the ripples"]
     ] },
-    web: { chip: "The universe grows its web", secs: 46, of: "web", go: "Fly to the web", dist: [[0, 24], [0.6, 21], [1, 16]], look: [0.5, 0.3], says: [
+    web: { chip: "The universe grows its web", secs: 88, of: "web", go: "Fly to the web", look: [0, 0], way: [[0, 0, 24, 0.5, 0.3, 0], [0.16, 0.13, 13, 0.7, 0.25, 0], [0.3, 0.34, 20, 1, 0.3, 0], [0.45, 0.6, 17, 1.3, 0.35, 0], [0.6, 0.8, 5.5, 1.7, 0.25, "knot"], [0.74, 0.92, 4.2, 2.4, 0.1, "knot"], [0.86, 0.98, 9, 2.8, 0.25, "knot"], [1, 1, 17, 3.2, 0.3, 0]], says: [
       [0, "After the Big Bang", "Everything was spread out almost perfectly evenly"],
-      [0.16, "Gravity starts to pull", "Places with a tiny bit extra pulled in more and more"],
-      [0.44, "A web takes shape", "Long threads, with great empty spaces between them"],
-      [0.76, "The web of galaxies", "Each bright knot is a city of galaxies. We live on one of the threads"]
+      [0.13, "Gravity starts to pull", "Places with a tiny bit extra pulled in more and more"],
+      [0.34, "A web takes shape", "Long threads, with great empty spaces between them"],
+      [0.53, "Into one of the knots", "Galaxies slide along the threads and pile up where they cross"],
+      [0.68, "A city of galaxies", "A big one holds thousands, each with billions of stars"],
+      [0.86, "The web of galaxies", "It is the biggest thing there is. We live on one of the threads"]
     ] }
   };
   const HEAD = `#version 300 es
-precision highp float;precision highp int;precision highp sampler3D;in vec2 t;out vec4 o;uniform sampler3D N;uniform vec2 f,mid;uniform float D,T,tm,lite;uniform mat3 R;
+precision highp float;precision highp int;precision highp sampler3D;in vec2 t;out vec4 o;uniform sampler3D N;uniform vec2 f,mid;uniform float D,T,tm,lite;uniform mat3 R;uniform vec3 EY;
 float n3(vec3 p){return texture(N,p*.125).r;}
 float fb(vec3 p){return n3(p)*.5+n3(p*2.03+1.7)*.27+n3(p*4.1+4.1)*.15+n3(p*8.3+2.)*.08;}
 float h1(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -56,7 +72,7 @@ vec2 ball(vec3 e,vec3 d,float r){float b=dot(e,d),h=b*b-dot(e,e)+r*r;return h<0.
 vec3 stars(vec3 d,float blur){vec3 c=vec3(0);for(int k=0;k<2;k++){float s=k==0?34.:80.;vec3 a=abs(d);vec3 g;vec2 u;float w;if(a.x>a.y&&a.x>a.z){u=d.yz/a.x;w=d.x>0.?1.:2.;}else if(a.y>a.z){u=d.xz/a.y;w=d.y>0.?3.:4.;}else{u=d.xy/a.z;w=d.z>0.?5.:6.;}u*=s;vec2 i=floor(u);vec3 q=vec3(i,w+float(k)*9.);float r=h1(q);if(r>.72){vec2 p=vec2(h1(q+3.1),h1(q+7.7))*.7+.15;float e=length(u-i-p)/s,sz=.0011+blur*.75,m=pow((r-.72)/.28,7.)*2.6+.07;c+=mix(vec3(1.,.72,.45),vec3(.62,.78,1.),h1(q+5.5))*m*exp(-e*e/(sz*sz))*min(1.,1.3e-6/(sz*sz)+.12);}}return c;}
 vec3 sky(vec3 d){vec2 u=vec2(atan(d.x,-d.z)/6.28318+.5,.5-asin(clamp(d.y,-1.,1.))/3.14159);vec3 k=textureLod(way,u,0.).rgb;float l=dot(k,vec3(.33));return pow(k,vec3(2.6))*(.05+.62*l*l*l);}`;
   const HOLES = HEAD + SKYF + `uniform vec3 a1,a2;uniform float r1,r2,wave,front;
-void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));mat3 I=transpose(R);vec3 p=I*vec3(0,0,D),v=I*d;
+void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));mat3 I=transpose(R);vec3 p=I*EY,v=I*d;
 // ripples spread out from the crash
 if(wave>.001){float b=-dot(p,v);vec3 c=p+v*b;float r=length(c),an=atan(c.z,c.x);float w=sin(r*1.9-front*1.9-2.*an)*exp(-pow((r-front)/3.4,2.))*wave*smoothstep(3.2,6.5,r);v=normalize(v+normalize(c+1e-4)*w*.05);}
 vec3 v0=v;float dark=0.;int n=lite>.5?54:84;float near=1e9;for(int i=0;i<84;i++){if(i>=n)break;vec3 x1=p-a1,x2=p-a2;float d1=length(x1),d2=length(x2);if(d1<r1||(r2>0.&&d2<r2)){dark=1.;break;}float l=min(d1-r1*.8,r2>0.?d2-r2*.8:1e3);if(l>D*1.2&&dot(p,v)>0.)break;float st=clamp(l*.22,.035,2.2);vec3 h1_=cross(x1,v),h2_=cross(x2,v);vec3 a=-1.5*r1*dot(h1_,h1_)*x1/pow(d1,5.);if(r2>0.)a+=-1.5*r2*dot(h2_,h2_)*x2/pow(d2,5.);v+=a*st;p+=normalize(v)*st;v=normalize(v);near=min(near,l);}
@@ -83,7 +99,7 @@ float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)
 float lump(vec3 p){float w=melt*.09;return w*(n3(p*2.1+tm*.05)-.45)+w*.35*(n3(p*5.+3.)-.45);}
 float map(vec3 p){float e=length(p)-1.;if(tr_>.01){vec3 q=p-th;float b=length(q)-tr_;e=smin(e,b,.03+.55*joined);}return e+lump(p);}
 vec3 lava(float h){h=max(h,0.);return vec3(1.5,.23,.025)*h*h+vec3(1.9,1.15,.35)*h*h*h*h*.75;}
-void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));mat3 I=transpose(R);vec3 e=I*vec3(0,0,D);d=I*d;vec3 col=vec3(0);float a=0.,hitT=1e9;
+void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));mat3 I=transpose(R);vec3 e=I*EY;d=I*d;vec3 col=vec3(0);float a=0.,hitT=1e9;
 vec2 bb=ball(e,d,tr_>.01?max(1.25,length(th)+tr_+.1):1.3);int n=lite>.5?34:56;
 if(bb.y>0.&&bb.x<1e8){float u=max(bb.x,0.);bool h=false;for(int i=0;i<56;i++){if(i>=n)break;float m=map(e+d*u);if(m<.003){h=true;break;}u+=m*.85;if(u>bb.y)break;}
  if(h){vec3 p=e+d*u;vec2 q=vec2(.006,0);vec3 nn=normalize(vec3(map(p+q.xyy)-map(p-q.xyy),map(p+q.yxy)-map(p-q.yxy),map(p+q.yyx)-map(p-q.yyx)));bool other=tr_>.01&&length(p-th)-tr_<length(p)-1.;vec3 s=other?(p-th)/max(tr_,.05)*1.4+7.:p*1.0;
@@ -103,7 +119,7 @@ float den(vec3 p,out float r){float s=mix(1.,5.5,flat_);r=length(p.xz);float an=
 float n1=fb(w*mix(1.1,2.1,flat_)+vec3(0,flat_*2.,0)),n2=n3(w*mix(2.6,6.,flat_)+n1*3.);float y=p.y*s/(1.+flat_*.35*(r*.45-.4));float R3=length(vec3(p.x,y,p.z))/mix(4.6,4.3,flat_);
 float cl=smoothstep(1.05,.3,R3+(n1-.5)*1.5)*pow(smoothstep(.36,.72,n1*.72+n2*.36),2.6)*3.4;
 float sp=n3(vec3(r*7.,1.+.25*sin(an+atan(p.z,p.x)),3.))*.6+n2*.6;float ds=exp(-y*y*2.6)*smoothstep(4.5,3.4,r+n2*.5)*smoothstep(.12,.42,r)*pow(smoothstep(.22,.85,sp),1.7)*2.7*gaps(r);return mix(cl,ds,flat_)*(1.-clear_);}
-void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));mat3 I=transpose(R);vec3 e=I*vec3(0,0,D);d=I*d;vec3 col=vec3(0);float tz=1e9,a=0.;vec3 pcol=vec3(0);
+void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));mat3 I=transpose(R);vec3 e=I*EY;d=I*d;vec3 col=vec3(0);float tz=1e9,a=0.;vec3 pcol=vec3(0);
 if(gap>.05)for(int i=0;i<8;i++){vec3 x=e-pl[i].xyz;float r=pl[i].w*smoothstep(.05,.8,gap);vec2 b=ball(x,d,r);if(b.x>0.&&b.x<tz&&b.x<1e8){vec3 p=(x+d*b.x)/r;float l=max(dot(p,normalize(-pl[i].xyz)),0.);float band=i>3?.8+.35*sin(p.y*(i==4?17.:9.)+n3(p*3.)*3.):.65+.7*n3(p*4.+float(i));tz=b.x;pcol=pc[i]*band*(l*2.6+.1);a=1.;}
  if(i==5){float u=-(x.y+x.x*.35)/(d.y+d.x*.35);vec3 p=x+d*u;float q=length(p)/r;if(u>0.&&u<tz&&q>1.35&&q<2.3){float k=smoothstep(1.35,1.5,q)*smoothstep(2.3,2.2,q)*(q>1.95&&q<2.03?.25:1.);pcol=mix(pcol*a,vec3(.75,.66,.5),k*.8);a=max(a,k*.8);if(k>.5)tz=u;}}}
 float bh=mix(5.2,.95,smoothstep(.55,1.,flat_));float ta=0.,te=0.;{vec2 b=ball(e,d,5.2);ta=max(b.x,0.);te=b.y;if(flat_>.55){float u=(bh-e.y)/d.y,w=(-bh-e.y)/d.y;ta=max(ta,min(u,w));te=min(te,max(u,w));}te=min(te,tz);}
@@ -115,11 +131,11 @@ float im=length(cross(e,d)),be=-dot(e,d);if(be>0.&&be<tz+.2){float s=star_;float
 o=vec4(col,max(a,1.-tr));}`;
   const DUST = `#version 300 es
 layout(location=0) in vec3 a;layout(location=1) in vec3 b;layout(location=2) in vec3 c;layout(location=3) in vec3 d;layout(location=4) in vec4 k;
-uniform float u,sc,D,px,side,sz,gain,grow,web,hot;uniform mat3 R;uniform vec2 f,mid;uniform vec3 sun;out vec3 C;
-void main(){vec3 p=.5*((2.*b)+(c-a)*u+(2.*a-5.*b+4.*c-d)*u*u+(3.*b-a-3.*c+d)*u*u*u)*sc;vec3 e=R*p;float z=D-e.z,al=1.;vec3 col=k.rgb*k.rgb;float s=k.a*sz;
-if(web>.5){float g=k.a;s=mix(.5,.26+.12*(1.-g)+.35*step(.95,g),smoothstep(0.,.6,grow))*sz;col=mix(vec3(.10,.13,.36),mix(vec3(.10,.09,.34),col*col*1.25,smoothstep(.2,.7,g))*(.10+1.9*g*g*(1.-.5*smoothstep(.8,1.,g))),grow);float l=length(p);al=smoothstep(1.,.72,l/11.8)*smoothstep(.6,3.5,z)*mix(1.,exp(-e.z*e.z/5.5),smoothstep(0.,.6,grow));}
-else{if(side!=0.&&(side>0.)!=(e.z<0.))al=0.;float lr=length(p);if(lr<.98)al=0.;vec3 h=vec3(2.4,.5,.06)+vec3(1.,.8,.3)*k.g*k.g;float ho=hot*(.35+.9*k.r);col=mix(vec3(.30,.26,.23)*(.4+k.b)*1.1,h,clamp(ho,0.,1.));}
-gl_Position=vec4(e.xy*f/z+mid,0.,1.);float ps=s*px/z,q=max(ps,1.5);C=col*al*gain*min(1.,ps*ps/(q*q));gl_PointSize=min(q,70.);if(z<.5||al<=.002)gl_Position=vec4(9.,9.,9.,1.);}`;
+uniform float u,sc,D,px,side,sz,gain,grow,web,hot;uniform mat3 R;uniform vec2 f,mid;uniform vec3 sun,tgt,EY;out vec3 C;
+void main(){vec3 p=.5*((2.*b)+(c-a)*u+(2.*a-5.*b+4.*c-d)*u*u+(3.*b-a-3.*c+d)*u*u*u)*sc;vec3 q0=R*(p-tgt),e=R*p;float z=D-q0.z,al=1.;vec3 col=k.rgb*k.rgb;float s=k.a*sz;
+if(web>.5){float g=k.a;s=mix(.5,.26+.12*(1.-g)+.35*step(.95,g),smoothstep(0.,.6,grow))*sz;col=mix(vec3(.10,.13,.36),mix(vec3(.10,.09,.34),col*col*1.25,smoothstep(.2,.7,g))*(.10+1.9*g*g*(1.-.5*smoothstep(.8,1.,g))),grow);float l=length(p);al=smoothstep(1.,.72,l/11.8)*smoothstep(.6,3.5,z)*mix(1.,exp(-q0.z*q0.z/5.5),smoothstep(0.,.6,grow));}
+else{if(side!=0.&&(side>0.)!=(dot(e,EY)<1.))al=0.;float lr=length(p);if(lr<.98)al=0.;vec3 h=vec3(2.4,.5,.06)+vec3(1.,.8,.3)*k.g*k.g;float ho=hot*(.35+.9*k.r);col=mix(vec3(.30,.26,.23)*(.4+k.b)*1.1,h,clamp(ho,0.,1.));}
+gl_Position=vec4(q0.xy*f/z+mid,0.,1.);float ps=s*px/z,q=max(ps,1.5);C=col*al*gain*min(1.,ps*ps/(q*q));gl_PointSize=min(q,70.);if(z<.5||al<=.002)gl_Position=vec4(9.,9.,9.,1.);}`;
   const DOTF = `#version 300 es
 precision highp float;in vec3 C;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);if(d>1.)discard;float g=1.-d;o=vec4(C*g*g,1.);}`;
   const HIT = 0.2, JOIN = 0.3;
@@ -339,9 +355,35 @@ precision highp float;in vec3 C;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1
       for (let k = 0; k < 3; k++) col[i * 4 + k] = mix(RAMP[a][k], RAMP[a + 1][k], m);
       col[i * 4 + 3] = 255 * lim(v * 0.9 + 0.1 * r());
     }
-    return { N, K, SC: 24, KEY, col };
+    let top = 0, cell_ = 0;
+    for (let i = 0; i < G3; i++) {
+      const p = [i % G, (i / G | 0) % G, i / G / G | 0], l = Math.hypot(...p.map((v) => v - H));
+      if (l < 15 && l > 5 && cnt[i] > top) {
+        top = cnt[i];
+        cell_ = i;
+      }
+    }
+    const c0 = [cell_ % G + 0.5, (cell_ / G | 0) % G + 0.5, (cell_ / G / G | 0) + 0.5], knot = c0.map((v) => (v - H) / G * 24);
+    return { N, K, SC: 24, KEY, col, knot };
   }
-  const FLY = [[0, -1.1, 1.25, 4.3, -0.05, -0.28, -1], [0.2, 0.5, 0.62, 3.1, -0.25, -0.26, -1], [0.36, 1.25, 0.13, 1.75, -0.62, -0.1, -1], [0.46, 1.3, 0.012, 1.28, -0.75, 0.02, -1], [0.56, 1.3, 6e-4, 1.2, -0.78, 0.05, -1], [0.72, 1.3, -6e-4, 1.14, -0.8, 0.1, -1], [0.84, 1.45, -0.1, 1.4, -0.7, 0.12, -1], [1, 1.6, -0.95, 3, -0.42, 0.27, -1]];
+  function spot(n, T, G) {
+    if (!n) return [0, 0, 0];
+    if (n === "theia") return theia(T).p;
+    if (n === "hit") return [0.75, 0.22, 0.25];
+    if (n === "moon") return moonAt(T);
+    if (n === "knot") return (G == null ? void 0 : G.knot) || [0, 0, 0];
+    if (n.startsWith("pl")) {
+      const i = +n[2], a = orb(i, T);
+      return [PLR[i] * Math.cos(a), 0, -PLR[i] * Math.sin(a)];
+    }
+    if (G == null ? void 0 : G.cen) {
+      const x = T * (G.K - 1.001), i = Math.floor(x), k = x - i, o = n === "b" ? 3 : 0;
+      return [0, 1, 2].map((j) => mix(G.cen[i][o + j], G.cen[Math.min(G.K - 1, i + 1)][o + j], k));
+    }
+    return [0, 0, 0];
+  }
+  const orb = (i, T) => 1.3 + i * 2.4 + T * 30 / PLR[i] ** 1.5 * 0.55;
+  const FLY = [[0, -1.1, 1.25, 4.3, -0.05, -0.28, -1], [0.2, 0.5, 0.62, 3.1, -0.25, -0.26, -1], [0.36, 1.25, 0.13, 1.75, -0.62, -0.1, -1], [0.46, 1.3, 0.012, 1.28, -0.75, 0.02, -1], [0.56, 1.3, 6e-4, 1.2, -0.78, 0.05, -1], [0.72, 1.3, -6e-4, 1.14, -0.8, 0.1, -1], [0.84, 1.45, -0.1, 1.4, -0.7, 0.12, -1], [1, 1.75, -0.95, 3.1, -0.46, 0.27, -1], [1.14, 3.9, -0.55, 1.1, -1, 0.12, -0.42], [1.3, 2.7, 0.78, -3.7, -0.56, -0.17, 0.82]];
   function fly(t) {
     let i = 0;
     while (i < FLY.length - 2 && t > FLY[i + 1][0]) i++;
@@ -374,12 +416,12 @@ precision highp float;in vec3 C;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1
     if (id === "birth") {
       const p = [];
       for (let i = 0; i < 8; i++) {
-        const a = 1.3 + i * 2.4 + T * 30 / PLR[i] ** 1.5 * 0.55;
+        const a = orb(i, T);
         p.push(PLR[i] * Math.cos(a), 0, -PLR[i] * Math.sin(a), PLS[i]);
       }
       return { pl: p, flat_: ss(0.12, 0.42, T), star_: 0.16 * ss(0.12, 0.34, T) + 0.84 * ss(0.37, 0.45, T), clear_: ss(0.74, 0.93, T), gap: ss(0.5, 0.76, T) };
     }
     return {};
   }
-  return { EV, SIM: { moon, web }, FRAG, PICS, PLC, DUST, DOTF, values, ss, HIT };
+  return { EV, SIM: { moon, web }, FRAG, PICS, PLC, DUST, DOTF, values, spot, ss, HIT };
 })();
