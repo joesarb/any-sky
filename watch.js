@@ -37,7 +37,7 @@ const Watch = (() => {
   };
   const box = $("watchv"), gc = $("wgl"), TIER = self.SKY_TIER || 0;
   let gl;
-  let w = 1, h = 1, dpr = 1, foot = 100, on = false, id = "crash", E = EV.crash, T = 0, playing = false, yaw = 0.5, pitch = 0.6, zoom = 1, last = 0, dirty = true, came = 0, speed = () => 1, said = -1, ready = false, lost = false, G = null, run = 0, slow = 0, q = 1;
+  let w = 1, h = 1, dpr = 1, foot = 100, on = false, id = "crash", E = EV.crash, T = 0, playing = false, yaw = 0.5, pitch = 0.6, zoom = 1, last = 0, dirty = true, came = 0, speed = () => 1, said = -1, ready = false, lost = false, G = null, run = 0, slow = 0, q = TIER ? 0.5 : 1, probed = 0, quick = 0;
   const DATA = {};
   const lerpAt = (l, t) => {
     let i = 0;
@@ -389,6 +389,7 @@ float r=sqrt(d),v=0.;for(int i=0;i<3;i++){float a=1.5708+float(i)*1.0472;vec2 u=
         gl.uniform1i(P.lay.u.lay, l);
         gl.drawElements(gl.TRIANGLES, PIC.ne, gl.UNSIGNED_INT, 0);
       }
+      push();
     }
     stars(o, 1);
     gl.depthMask(true);
@@ -462,7 +463,11 @@ if(boom<0.){ // the giant, boiling
   const HF = `#version 300 es
 precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mid,s;uniform float k,z;void main(){vec2 p=(t*2.-1.-mid)/f*z/s;vec2 u=vec2(p.x*.5+.5,.5-p.y*.5);vec2 g=smoothstep(vec2(0.),vec2(.16),u)*smoothstep(vec2(0.),vec2(.16),1.-u);vec3 c=texture(i,clamp(u,0.,1.)).rgb;c=-log(1.-min(pow(c,vec3(2.2)),vec3(.985)));o=vec4(c*g.x*g.y*k,k*0.);}`;
   let P = {}, quad, bgs, FB = null, noise = null, photo = null, hdr = false;
+  const push = () => {
+    if (TIER) gl.flush();
+  }, one = new Uint8Array(4);
   function prog(v, f) {
+    skyNote("watch program " + f.length);
     const sh = (t, s) => {
       const o = gl.createShader(t);
       gl.shaderSource(o, s);
@@ -694,6 +699,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
         bl = 0.3 + 0.35 * heat;
       }
     }
+    push();
     gl.disable(gl.BLEND);
     const pass = (a, b, sx, sy2) => {
       gl.bindFramebuffer(gl.FRAMEBUFFER, b.b);
@@ -812,7 +818,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     if (now - last > 45 && now - last < 400) slow++;
     else slow = Math.max(0, slow - 0.5);
     last = now;
-    if (slow > 14 && q > 0.45) {
+    if (!TIER && slow > 14 && q > 0.45) {
       q *= 0.8;
       slow = 0;
       size();
@@ -831,9 +837,28 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     document.body.classList.toggle("calm", playing && now - Watch.touched() > 5e3 && now - came > 6e3);
     if (dirty) {
       dirty = false;
-      draw();
+      if (!probe(now)) draw();
     }
     requestAnimationFrame(frame);
+  }
+  function probe(now) {
+    if (!TIER || !ready || lost || now - probed < 700) return false;
+    probed = now;
+    const t = performance.now();
+    draw();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one);
+    const ms = performance.now() - t;
+    skyNote("watch " + id + " " + Math.round(ms) + "ms at " + q.toFixed(2));
+    quick = ms < 14 ? quick + 1 : 0;
+    const to = ms > 32 ? Math.max(0.3, q * 0.75) : quick > 1 ? Math.min(1, q * 1.25) : q;
+    if (Math.abs(to - q) > 0.02) {
+      q = to;
+      quick = 0;
+      size();
+      draw();
+    }
+    return true;
   }
   function size() {
     const r = box.getBoundingClientRect();

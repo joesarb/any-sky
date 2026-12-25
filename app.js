@@ -69,7 +69,7 @@
     e.preventDefault();
     document.hidden ? document.addEventListener("visibilitychange", () => skyLost(true), { once: true }) : skyLost();
   });
-  if (gl.isContextLost()) return skyLost();
+  if (gl.isContextLost() || !gl.createShader(gl.VERTEX_SHADER)) return skyDead();
   const TIER = self.SKY_TIER || 0;
   let gd = 1;
   const SPECK = `vec3 specks(vec3 d){vec3 c=vec3(0.);for(int k=0;k<3;k++){float s=k==0?38.:k==1?75.:130.;vec3 g=d*s,i=floor(g);float r=h3(i+float(k)*31.);if(r>.84){vec3 o=vec3(h3(i+1.7),h3(i+5.1),h3(i+9.3))*.6+.2;float e=length(g-i-o);c+=mix(vec3(1.,.8,.6),vec3(.7,.82,1.),h3(i+3.3))*smoothstep(k==0?.06:k==1?.09:.13,.0,e)*(r-.84)*6.;}}return c;}`;
@@ -78,7 +78,11 @@ float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
 float fb(vec3 p){return n3(p)*.5+n3(p*2.1)*.27+n3(p*4.3)*.15+n3(p*8.7)*.08;}`;
   const PROJ = `uniform vec2 size,off;uniform float sc,sky;
 vec4 place(vec3 v){float k=sky>.5?2./(1.+v.z):1./v.z;return vec4((v.xy*k*sc+off)/size*2.,0.,1.);}`;
+  const push = () => {
+    if (TIER) gl.flush();
+  };
   const prog = (vs, fs) => {
+    skyNote("program " + fs.length);
     const p = gl.createProgram();
     for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
       const o = gl.createShader(t);
@@ -309,6 +313,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     gl.viewport(0, 0, cv.width, cv.height);
     gl.disable(gl.BLEND);
     backdrop(0);
+    push();
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
     const paint = mode === "fly" ? disk() : 0;
@@ -321,6 +326,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       gl.uniform1f(pCloud.u.fade, f);
       gl.uniform3fv(pCloud.u.fo, mul(Fo, 1 / D));
       gl.drawArrays(gl.POINTS, 0, k.n);
+      push();
     }
     const fade = mode === "look" ? 1 : (1 - smooth(5e3, 4e4, D)) * (1 - smooth(1500, 6e3, len(Fo)) * (1 - smooth(800, 4e3, D)));
     if (fade > 4e-3) {
@@ -334,6 +340,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       gl.uniform3fv(pStar.u.fo, mul(Fo, 1 / D));
       gl.uniform1f(pStar.u.boost, mode === "look" ? 0.55 * Math.log2(85 / fov) : mix((A == null ? void 0 : A.photo) || (hop == null ? void 0 : hop.p) ? 0.5 : 9, 3.4 * Math.log10(1 + Math.min(D, 900) / 25), (A == null ? void 0 : A.photo) || (hop == null ? void 0 : hop.p) ? smooth(3, 500, len(eye())) : 1));
       gl.drawArrays(gl.POINTS, 0, N);
+      push();
     }
     if (mode === "fly") andromeda();
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -342,7 +349,10 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       PL.earth.pos = mul(planet("Earth", jd), AU_LY);
       PL.moon.pos = spot3(PL.moon);
       const near2 = D < 1e-5 && len(add(Fo, PL.earth.pos, -1)) < 1e-6 ? [PL.earth, PL.moon].sort((a, b) => seen(b.pos)[2] - seen(a.pos)[2]) : [];
-      for (const p of /* @__PURE__ */ new Set([...near2, ...place ? [hop == null ? void 0 : hop.from, PL[place.of], place] : cz ? cz.near.sort((a, b) => seen(b.pos)[2] - seen(a.pos)[2]) : []])) if (p) solid(p);
+      for (const p of /* @__PURE__ */ new Set([...near2, ...place ? [hop == null ? void 0 : hop.from, PL[place.of], place] : cz ? cz.near.sort((a, b) => seen(b.pos)[2] - seen(a.pos)[2]) : []])) if (p) {
+        solid(p);
+        push();
+      }
       const q = beside();
       if (q && pxOf(q) > 2.4) solid(q);
     }
@@ -506,6 +516,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     const sharp = tileName.test(name);
     let im = sharp ? null : new Image();
     const ready2 = () => {
+      if (gl.isContextLost()) return;
       const t = gl.createTexture(), max = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), TIER > 1 && !sharp ? 1024 : Math.min(w, h) < 600 || TIER ? 2048 : 4096);
       let src = im;
       if (im.width > max) {
@@ -525,6 +536,8 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       if (aniso && ok) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
       pics[name] = t;
       dirty = true;
+      push();
+      skyNote("map " + name + " " + src.width);
     };
     const again = () => setTimeout(() => {
       delete pics[name];
@@ -907,7 +920,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     for (const k of ["pos", "dir", "col", "uv", "idx"]) if (s[k]) gl.deleteBuffer(s[k]);
     s.tex.forEach((t) => gl.deleteTexture(t));
   }
-  function canvas_(o, W, H, soft) {
+  function canvas_(o, W, H, soft2) {
     if (o && o.W === W && o.H === H) return o;
     if (o) {
       gl.deleteTexture(o.t);
@@ -918,7 +931,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, o.t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-    for (const a of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, a, soft ? gl.LINEAR : gl.NEAREST);
+    for (const a of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, a, soft2 ? gl.LINEAR : gl.NEAREST);
     for (const a of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, a, gl.CLAMP_TO_EDGE);
     gl.bindRenderbuffer(gl.RENDERBUFFER, o.d);
     gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, W, H);
@@ -3231,13 +3244,33 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     } else if (e.key === "+" || e.key === "=") zoom(0.85);
     else if (e.key === "-") zoom(1.18);
   });
+  let soft = [2, 0.8, 0.6, 0.5][TIER], probed = 0, quick = 0;
+  const FINEST = [2, 1.6, 1, 0.7][TIER], one = new Uint8Array(4);
+  function probe_(now) {
+    if (!TIER || now - probed < 700) return false;
+    probed = now;
+    const t = performance.now();
+    draw();
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one);
+    const ms = performance.now() - t;
+    skyNote("frame " + Math.round(ms) + "ms at " + soft.toFixed(1));
+    quick = ms < 15 ? quick + 1 : 0;
+    const to = ms > 34 ? Math.max(0.45, soft * 0.75) : quick > 1 ? Math.min(FINEST, soft * 1.3) : soft;
+    if (Math.abs(to - soft) > 0.02) {
+      soft = to;
+      quick = 0;
+      size();
+      draw();
+    }
+    return true;
+  }
   function size() {
     const r = $("stage").getBoundingClientRect();
     if (!r.width || !r.height) return;
     w = r.width;
     h = r.height;
     dpr = Math.min(2, devicePixelRatio || 1);
-    gd = Math.min(dpr, [2, 1.5, 1, 0.7][TIER]);
+    gd = TIER ? Math.min(soft, dpr) : dpr;
     for (const [k, r2] of [[cv, gd], [ov, dpr]]) {
       k.width = Math.round(w * r2);
       k.height = Math.round(h * r2);
@@ -3372,10 +3405,14 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       const z = ov.getBoundingClientRect();
       blocks = [...document.querySelectorAll("header>*,#card:not([hidden]),footer:not([hidden])")].map((e) => e.getBoundingClientRect()).map((q) => [q.left - z.left - 4, q.top - z.top - 4, q.right - z.left + 4, q.bottom - z.top + 4]);
       cardTop = $("card").hidden ? 1e4 : $("card").getBoundingClientRect().top - z.top;
-      draw();
+      if (trip || hop || !probe_(now)) draw();
+    } else if (TIER && soft < FINEST && now - probed > 700 && now - touched > 700 && now - probed < 6e4 && looks < 12) {
+      looks++;
+      dirty = true;
     }
     requestAnimationFrame(frame);
   }
+  let looks = 0;
   {
     const k = CITY.find((k2) => k2[0] === ZONE[Intl.DateTimeFormat().resolvedOptions().timeZone]);
     if (k) [city, lat, lon] = k;
@@ -3424,6 +3461,8 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     setup();
     const b = under3(x, y);
     return b && app(flip(M), b);
+  }, get soft() {
+    return soft;
   }, cruiseTo(t) {
     trip = null;
     cz.t = t;

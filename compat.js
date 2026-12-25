@@ -7,35 +7,70 @@
   W.__errs = [];
   var touch = navigator.maxTouchPoints > 1 || W.matchMedia && matchMedia("(pointer: coarse)").matches, now = Date.now(), old = {}, ver = (/(?:Version|Chrome|Firefox|CriOS)\/[\d.]+/.exec(navigator.userAgent) || [""])[0], gone = false;
   try {
-    old = JSON.parse(localStorage.getItem("sky-gentle")) || {};
+    old = JSON.parse(localStorage.getItem("sky-gentle2")) || {};
   } catch (e) {
   }
   if (!(now - old.at < 6e8)) old = {};
   W.SKY_TIER = Math.min(3, (touch ? 1 : 0) + (old.n || 0));
   W.__at = "opening";
-  W.skyLost = function(asleep) {
-    if (gone) return;
-    gone = true;
-    var p = document.getElementById("wait"), tries = 0;
+  var diary = [];
+  W.skyNote = function(t) {
+    if (diary.length && diary[diary.length - 1][1] === t) return;
+    diary.push([Math.round(performance.now()), t]);
+    if (diary.length > 5) diary.shift();
+  };
+  function put(t) {
+    var p = document.getElementById("wait");
     if (!p) {
       p = document.createElement("p");
       p.id = "wait";
       p.style.zIndex = 30;
       document.body.appendChild(p);
     }
+    p.style.padding = "0 24px";
+    p.textContent = t;
+    return p;
+  }
+  W.skyDead = function() {
+    if (gone) return;
+    gone = true;
+    var was = "";
+    try {
+      was = localStorage.getItem("sky-last") || "";
+    } catch (e) {
+    }
+    ["gl", "over"].forEach(function(i) {
+      document.getElementById(i).style.display = "none";
+    });
+    put("3D has stopped working in this browser. To bring it back, close the browser completely: double-press the Home button (or swipe up from the bottom and hold), then flick the browser up and away. Then open this page again.").appendChild(document.createElement("br"));
+    var s2 = document.createElement("small");
+    s2.style.opacity = 0.6;
+    s2.textContent = [ver, "level " + W.SKY_TIER, innerWidth + "x" + innerHeight, was].join(" · ");
+    document.getElementById("wait").appendChild(s2);
+  };
+  W.skyLost = function(asleep) {
+    if (gone) return;
+    gone = true;
+    var tries = 0;
     try {
       var s2 = JSON.parse(sessionStorage.getItem("sky-lost")) || {};
       tries = now - s2.at < 12e4 ? s2.n : 0;
       sessionStorage.setItem("sky-lost", JSON.stringify({ n: asleep ? tries : tries + 1, at: now }));
-      if (!asleep) localStorage.setItem("sky-gentle", JSON.stringify({ n: Math.min(3, (old.n || 0) + 1), at: now }));
+      if (!asleep) {
+        localStorage.setItem("sky-gentle2", JSON.stringify({ n: Math.min(3, (old.n || 0) + 1), at: now }));
+        localStorage.setItem("sky-last", Math.round(performance.now()) + ": " + W.__at + " | " + diary.map(function(d2) {
+          return d2.join(" ");
+        }).join(", "));
+      }
     } catch (e) {
       tries = 9;
     }
     if (tries >= 3) {
-      p.textContent = "This device ran out of graphics memory. Close other tabs and apps, then reload this page. (" + [ver, "level " + W.SKY_TIER, W.__at, innerWidth + "x" + innerHeight].join(", ") + ")";
+      gone = false;
+      W.skyDead();
       return;
     }
-    p.textContent = asleep ? "Welcome back. One moment…" : "Making this lighter for your device…";
+    put(asleep ? "Welcome back. One moment…" : "Making this lighter for your device…");
     setTimeout(function() {
       location.reload();
     }, asleep ? 300 : 1800);
