@@ -42,7 +42,7 @@ const Watch = (() => {
   }
   const box = $("watchv"), gc = $("wgl"), TIER = self.SKY_TIER || 0;
   let gl;
-  let w = 1, h = 1, dpr = 1, foot = 100, on = false, id = "crash", E = EV.crash, T = 0, playing = false, yaw = 0.5, pitch = 0.6, zoom = 1, last = 0, dirty = true, came = 0, speed = () => 1, said = -1, ready = false, lost = false, G = null, run = 0, slow = 0, q = TIER ? 0.5 : 1, top_ = 9, probed = 0, quick = 0;
+  let w = 1, h = 1, dpr = 1, foot = 100, on = false, id = "crash", E = EV.crash, T = 0, playing = false, yaw = 0.5, pitch = 0.6, zoom = 1, last = 0, dirty = true, came = 0, speed = () => 1, said = -1, ready = false, lost = false, G = null, run = 0, slow = 0, q = TIER ? 0.5 : 1, top_ = 9, probed = 0, quick = 0, sl = [0, 0];
   const DATA = {};
   const lerpAt = (l, t) => {
     let i = 0;
@@ -720,7 +720,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     R[6] = sy;
     R[7] = -cy * sp;
     R[8] = cy * cp;
-    const open = h - foot, F = Math.min(w * (w < h ? 1.35 : 1), open * 1.15), f = [2 * F / w, 2 * F / h], mid = [0, foot / h];
+    const open = h - foot, F = Math.min(w * (w < h ? 1.35 : 1), open * 1.15), f = [2 * F / w, 2 * F / h], mid = [2 * sl[0] / w, foot / h - 2 * sl[1] / h];
     gl.bindFramebuffer(gl.FRAMEBUFFER, FB.s.b);
     gl.viewport(0, 0, W, H);
     gl.disable(gl.DEPTH_TEST);
@@ -851,6 +851,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     said = -1;
     [yaw, pitch] = E.look;
     zoom = 1;
+    sl = [0, 0];
     playing = false;
     free();
     came = performance.now();
@@ -903,7 +904,12 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     dirty = true;
   }
   const hands = /* @__PURE__ */ new Map();
-  let gap = 0, idle = 0;
+  let gap = 0, idle = 0, gone_ = null;
+  const shove = (x, y) => {
+    sl = [Math.max(-w * 0.6, Math.min(w * 0.6, sl[0] + x)), Math.max(-h * 0.6, Math.min(h * 0.6, sl[1] + y))];
+    idle = performance.now();
+    dirty = true;
+  };
   function frame(now) {
     if (!on) return;
     const dt = Math.min(60, now - last);
@@ -993,13 +999,21 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     hands.set(e.pointerId, [e.clientX, e.clientY]);
     if (hands.size === 2) {
       const [a, b] = [...hands.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      if (gap) nearer(g / gap);
+      const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (gap) {
+        nearer(g / gap);
+        if (gone_) shove(m[0] - gone_[0], m[1] - gone_[1]);
+      }
       gap = g;
-    } else turn(dx * 6e-3, dy * 6e-3);
+      gone_ = m;
+    } else if (e.shiftKey || e.buttons & 2) shove(dx, dy);
+    else turn(dx * 6e-3, dy * 6e-3);
   };
+  gc.oncontextmenu = (e) => e.preventDefault();
   gc.onpointerup = gc.onpointercancel = (e) => {
     hands.delete(e.pointerId);
     gap = 0;
+    gone_ = null;
   };
   gc.addEventListener("wheel", (e) => {
     e.preventDefault();

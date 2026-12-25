@@ -62,7 +62,7 @@
   const CITY = [["Albuquerque", 35.08, -106.65], ["Anchorage", 61.22, -149.9], ["Atlanta", 33.75, -84.39], ["Austin", 30.27, -97.74], ["Baltimore", 39.29, -76.61], ["Birmingham", 33.52, -86.8], ["Boise", 43.61, -116.2], ["Boston", 42.36, -71.06], ["Buffalo", 42.89, -78.88], ["Charlotte", 35.23, -80.84], ["Chicago", 41.85, -87.65], ["Cincinnati", 39.13, -84.51], ["Cleveland", 41.5, -81.7], ["Columbus", 39.96, -83], ["Dallas", 32.78, -96.81], ["Denver", 39.74, -104.98], ["Des Moines", 41.6, -93.61], ["Detroit", 42.33, -83.05], ["El Paso", 31.76, -106.49], ["Fargo", 46.88, -96.79], ["Fort Worth", 32.73, -97.32], ["Honolulu", 21.31, -157.86], ["Houston", 29.76, -95.36], ["Indianapolis", 39.77, -86.16], ["Jacksonville", 30.33, -81.66], ["Kansas City", 39.1, -94.58], ["Las Vegas", 36.17, -115.14], ["Little Rock", 34.75, -92.29], ["Los Angeles", 34.05, -118.24], ["Louisville", 38.25, -85.76], ["Memphis", 35.15, -90.05], ["Miami", 25.77, -80.19], ["Milwaukee", 43.04, -87.91], ["Minneapolis", 44.98, -93.26], ["Nashville", 36.17, -86.78], ["New Orleans", 29.95, -90.08], ["New York", 40.71, -74.01], ["Oklahoma City", 35.47, -97.52], ["Omaha", 41.26, -95.94], ["Orlando", 28.54, -81.38], ["Philadelphia", 39.95, -75.16], ["Phoenix", 33.45, -112.07], ["Pittsburgh", 40.44, -80], ["Portland", 45.52, -122.68], ["Raleigh", 35.77, -78.64], ["Sacramento", 38.58, -121.49], ["Salt Lake City", 40.76, -111.89], ["San Antonio", 29.42, -98.49], ["San Diego", 32.72, -117.16], ["San Francisco", 37.77, -122.42], ["Seattle", 47.61, -122.33], ["St. Louis", 38.63, -90.2], ["Tampa", 27.95, -82.46], ["Tulsa", 36.15, -95.99], ["Washington", 38.9, -77.04]];
   const ZONE = { "America/Chicago": "Chicago", "America/New_York": "New York", "America/Detroit": "Detroit", "America/Indianapolis": "Indianapolis", "America/Indiana/Indianapolis": "Indianapolis", "America/Louisville": "Louisville", "America/Kentucky/Louisville": "Louisville", "America/Denver": "Denver", "America/Boise": "Boise", "America/Phoenix": "Phoenix", "America/Los_Angeles": "Los Angeles", "America/Anchorage": "Anchorage", "Pacific/Honolulu": "Honolulu" };
   let lat = 40, lon = -NOW.getTimezoneOffset() / 4, hour = 21, date = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()), city = "";
-  let off = [0, 0], D = 4e-9, yaw = 0, pitch = 0.2, home = true, focus = [0, 0, 0], glide = null, trip = null, side = null, place = null, hop = null, tour = null, gk = 1, sizes = true, handled = 0, cz = null, roll = 0;
+  let off = [0, 0], D = 4e-9, yaw = 0, pitch = 0.2, home = true, focus = [0, 0, 0], glide = null, trip = null, side = null, place = null, hop = null, tour = null, gk = 1, handled = 0, cz = null, roll = 0;
   let w = 1, h = 1, dpr = 1, M = null, sc = 1, hor, jd, Fo = [0, 0, 0], wantD = null;
   const gl = cv.getContext("webgl", { antialias: false, alpha: false });
   cv.addEventListener("webglcontextlost", (e) => {
@@ -353,8 +353,6 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
         solid(p);
         push();
       }
-      const q = beside();
-      if (q && pxOf(q) > 2.4) solid(q);
     }
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
@@ -393,6 +391,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     return { c: c2, z, out: unit(add(add(mul(a, Math.cos(0.75)), b, Math.sin(0.75)), z, p.lift || 0)) };
   }
   function spot3(p) {
+    if (cz && p.line) return p.line;
     if (p.P) return p.P;
     if (p.gal) return mul(GX, CORE * p.gal);
     if (p.l2) return mul(mul(planet("Earth", jd), AU_LY), 1.01 + p.l2 * 4e-4);
@@ -596,6 +595,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     far_();
   }
   function photoFrame(p) {
+    if (cz && p.line) return [cz.f.x, cz.f.u, mul(cz.f.f, -1)];
     const z = unit(mul(p.pos, -1)), y = unit(add(GAL[2], z, -dot(GAL[2], z)));
     return [cross(y, z), y, z];
   }
@@ -715,16 +715,9 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     gl.activeTexture(gl.TEXTURE0);
   }
   const moonFrame = (p) => {
-    const x = unit(add(PL.earth.pos, p.pos, -1)), n = flip(rotX(OBL))[2], z = unit(add(n, x, -dot(n, x)));
+    const x = cz && p.line ? unit(add(mul(planet("Earth", jd), AU_LY), add(mul(planet("Earth", jd), AU_LY), mul(moon(jd), AU_LY)), -1)) : unit(add(PL.earth.pos, p.pos, -1)), n = flip(rotX(OBL))[2], z = unit(add(n, x, -dot(n, x)));
     return [x, cross(z, x), z];
   };
-  function beside() {
-    if (sizes && !hop && (place == null ? void 0 : place.ref) === "sun" && D < place.R * 40) {
-      const R = place.R, e = 695700 * KM, tall = w < h * 0.9;
-      return { id: "sun", kind: "star", R: e, pos: add(add(place.pos, M[0], tall ? R * 0.5 : R * 1.12 + e * 1.35), M[1], tall ? -(R * 1.05 + e * 1.4) : -R * 0.62) };
-    }
-    return null;
-  }
   const eye = () => add(Fo, M[2], -D), pxOf = (p) => {
     const d = len(add(p.pos, eye(), -1));
     return sc * p.R / d;
@@ -1073,7 +1066,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       gl.bindTexture(gl.TEXTURE_2D, landTex);
       gl.uniform1i(k.u.im, 0);
     }
-    const F3 = p.id === "earth" ? turned() : p.id === "moon" ? moonFrame(p) : poleFrame(p), O = mm(F3, flip(M)), ro2 = mul(app(F3, add(eye(), p.pos, -1)), 1 / p.R), sun = app(F3, unit(mul(p.pos, -1))), day = p.D && p.kind !== "star" && p.kind !== "hole" ? 1 - smooth(1.5, 3.4, len(ro2) * p.R / p.D) : 0, ball2 = place === p && p.kind !== "star" && p.kind !== "hole", cam = unit(ro2), ang = Math.acos(Math.max(-1, Math.min(1, dot(cam, sun)))), near_ = ball2 && ang > 1.05 ? turnTo(cam, sun, 1.05 / ang) : sun, low_ = [place, hop == null ? void 0 : hop.from].find((q2) => (q2 == null ? void 0 : q2.geo) && q2.of === p.id), lit = low_ ? app(F3, unit(add(stand(low_)[2], stand(low_)[1], 0.75))) : day ? turnTo(near_, app(F3, unit(add(add(mul(M[2], -1), M[1], 0.1), M[0], -0.09))), day) : near_;
+    const F0 = p.id === "earth" ? turned() : p.id === "moon" ? moonFrame(p) : poleFrame(p), line_ = cz && p.twist, F3 = line_ ? mm(F0, p.twist) : F0, O = mm(F3, flip(M)), ro2 = mul(app(F3, add(eye(), p.pos, -1)), 1 / p.R), sun = line_ ? app(F0, p.sunny) : app(F3, unit(mul(p.pos, -1))), day = p.D && p.kind !== "star" && p.kind !== "hole" ? line_ ? 1 : 1 - smooth(1.5, 3.4, len(ro2) * p.R / p.D) : 0, ball2 = place === p && p.kind !== "star" && p.kind !== "hole", cam = unit(ro2), ang = Math.acos(Math.max(-1, Math.min(1, dot(cam, sun)))), near_ = ball2 && ang > 1.05 ? turnTo(cam, sun, 1.05 / ang) : sun, low_ = [place, hop == null ? void 0 : hop.from].find((q2) => (q2 == null ? void 0 : q2.geo) && q2.of === p.id), lit = low_ ? app(F3, unit(add(stand(low_)[2], stand(low_)[1], 0.75))) : day ? turnTo(near_, app(F3, unit(add(add(mul(M[2], -1), M[1], 0.1), M[0], -0.09))), day) : near_;
     gl.uniformMatrix3fv(k.u.O, false, flip(O).flat());
     gl.uniform3fv(k.u.ro, ro2);
     if (k.u.sun) gl.uniform3fv(k.u.sun, lit);
@@ -1105,6 +1098,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     return flip([maj, cross(z, maj), z]);
   })();
   function andromeda() {
+    if (cz) return;
     const d = len(add(ANDP, eye(), -1));
     if (d > 2e7 || (place == null ? void 0 : place.id) === "andromeda" && pics.andromeda) return;
     const f = 0.6 * (1 - smooth(4e6, 16e6, d)) * (d > 1e6 ? smooth(3e5, 18e5, D) : 1), k = CLOUD[0], Q = mm(ANDQ, GAL), u = 1350 / D;
@@ -1121,6 +1115,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
   const boxes = [];
   let blocks = [];
   function text(s, x, y, o = {}) {
+    if (mute) return false;
     c.font = `${o.w ? 500 : 400} ${Math.round((o.s || 14) * 0.86)}px Lexend,"Trebuchet MS",sans-serif`;
     const m = c.measureText(s).width, L = o.a === "left" ? x : x - m / 2, r = [L - 4, y - 13, L + m + 4, y + 5];
     if (!o.force && (r[0] < 0 || r[2] > w || r[1] < 0 || r[3] > h || boxes.some((b) => r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1]))) return false;
@@ -1360,14 +1355,33 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     c.fillStyle = "#ff9fb0";
     c.fill();
   };
+  function trail() {
+    var _a2;
+    const N2 = cz.ways.indexOf(cz.now);
+    if (cz.now.view || ((_a2 = cz.p) == null ? void 0 : _a2.photo) && pxOf(cz.p) > 60) return;
+    for (let j = Math.min(N2, cz.ways.length - 1); j > 0 && j > N2 - 5; j--) {
+      const p = cz.ways[j].p;
+      if (!p) continue;
+      const v = seen(p.pos), q = v[2] > 0 && flat(v), r = pxOf(p);
+      if (!q || r > 46 || r < 0.02) continue;
+      if (r < 1.8 && !p.photo) {
+        c.beginPath();
+        c.arc(q[0], q[1], 1.8, 0, 7);
+        c.fillStyle = "#fff";
+        c.fill();
+      }
+      text(p.n, q[0], q[1] + Math.max(6, p.photo ? r * 0.7 : r) + 17, { w: 500 });
+    }
+  }
   function here() {
     const E = PL.earth.pos, R = 6371 / LY_KM, e = add(eye(), E, -1), r = sc * R / len(e);
     let p = E;
     if (r > 7) {
-      const n = app(flip(turned()), raDec(lon, lat));
+      const n = app(flip(cz && E && PL.earth.twist ? mm(turned(), PL.earth.twist) : turned()), raDec(lon, lat));
       if (dot(n, e) < R * 1.02) return;
       p = add(E, n, R);
     } else if ((place == null ? void 0 : place.id) === "earth" && r < 1e-9) return;
+    if (mute) return;
     const v = seen(p), q = flat(v);
     if (!q || q[0] < 0 || q[0] > w || q[1] < 0 || q[1] > h || v[2] <= 0) return;
     dot_(q);
@@ -1440,7 +1454,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
         c.globalAlpha = 1;
       }
     }
-    const ls = 1 - smooth(4e3, 2e4, D), sunP = flat(seen([0, 0, 0]));
+    const ls = 1 - smooth(4e3, 2e4, D), sunP = flat(seen(cz && cz.sys < 0.5 ? PL.sun.pos : [0, 0, 0]));
     const homey = side || len(Fo) < D * 30 || len(Fo) < 1 && ((_a2 = at_()) == null ? void 0 : _a2.id) !== "sun";
     if (side && D < 2e4) {
       c.globalAlpha = ls;
@@ -1470,7 +1484,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       c.globalAlpha = 1;
     }
     if (homey && D < 0.4 && D > 2e-6) {
-      const fa = (1 - smooth(0.03, 0.3, D)) * smooth(2e-6, 1e-5, D);
+      const fa = (1 - smooth(0.03, 0.3, D)) * smooth(2e-6, 1e-5, D) * (cz ? cz.sys : 1);
       c.globalAlpha = fa;
       for (const n in ORBIT) {
         const a = ORBIT[n][0][0] * AU_LY / D;
@@ -1516,7 +1530,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       c.fill();
       if (D < 25 && !(at_() && !at_().photo && pxOf(at_()) > 14)) text("Sun", sunP[0], sunP[1] + 24, { w: 600, c: "#ffe9a8" });
     }
-    if (D < 1e-5 && len(add(Fo, E, -1)) < D * 60) {
+    if (!cz && D < 1e-5 && len(add(Fo, E, -1)) < D * 60) {
       const sd2 = unit(mul(E, -1)), m = add(E, mul(moon(jd), AU_LY)), fa = 1 - smooth(3e-6, 9e-6, D), q = flat(seen(E));
       c.globalAlpha = fa;
       if (D > 15e-9 && (place == null ? void 0 : place.id) !== "moon") {
@@ -1583,7 +1597,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     if (D > 15e4) {
       if (D < 4e9) for (const g of GALAXY) {
         const v = seen(g.p), q = flat(v);
-        if (!q || g.name === "Andromeda" && D < 2e6 || len(g.p) > D * 1.6 || len(g.p) < D * (g.name.includes("Magellanic") ? 0.06 : 0.1)) continue;
+        if (!q || cz && !cz.now.view || g.name === "Andromeda" && (cz || D < 2e6) || len(g.p) > D * 1.6 || len(g.p) < D * (g.name.includes("Magellanic") ? 0.06 : 0.1)) continue;
         const r = Math.max(3.5, Math.min(120, 1.5 * px(g.p, g.r)));
         c.save();
         c.translate(...q);
@@ -1617,6 +1631,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     if (wide_) here();
     if (place) spots();
     if (cz || (place == null ? void 0 : place.id) === "earth") here();
+    if (cz) trail();
     if (D > 2e10) {
       const q = flat(seen([0, 0, 0])), v = 465e8 / D;
       if (q && v < 0.98) {
@@ -1663,9 +1678,9 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     uncut();
     if (!hop && (needs(place).some((n) => !pics[n]) || place.kind === "mesh" && !shapes[place.id])) text("Loading the picture…", w / 2, h / 2, { force: true });
     if (place.photo && !hop) {
-      const U2 = sc / D, at2 = (x, y) => [w / 2 + off[0] + (x - pan[0]) * U2, h / 2 - off[1] - (y - pan[1]) * U2];
+      const U = sc / D, at2 = (x, y) => [w / 2 + off[0] + (x - pan[0]) * U, h / 2 - off[1] - (y - pan[1]) * U];
       for (const q of place.photo.in || []) {
-        const g = nest(place, q), px = g.w * U2, a = Math.min(1, smooth(16, 40, px) * (1 - smooth(w * 0.55, w * 0.95, px)));
+        const g = nest(place, q), px = g.w * U, a = Math.min(1, smooth(16, 40, px) * (1 - smooth(w * 0.55, w * 0.95, px)));
         if (a <= 0) continue;
         const H = g.asp / 2 * g.w, W2 = g.w / 2, k = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([i, j]) => at2(g.x + i * W2 * g.c - j * H * g.s, g.y + i * W2 * g.s + j * H * g.c));
         c.globalAlpha = a;
@@ -1688,106 +1703,10 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     }
     if (!place.photo) onGround();
     if (place.of && !place.geo && !hop) {
-      const P = PL[place.of], v = seen(P.pos), q = flat(v), R2 = pxOf(P);
-      const o2 = flat(seen(place.pos)), y = q && (o2 && Math.hypot(q[0] - o2[0], q[1] + R2 + 12 - o2[1]) < pxOf(place) + 24 ? q[1] - R2 - 10 : q[1] + R2 + 17);
-      if (q && v[2] > 0 && q[0] > 30 && q[0] < w - 30 && y > 60 && y < h - 130 && R2 > 4 && !(o2 && Math.hypot(q[0] - o2[0], y - o2[1]) < pxOf(place) * 0.97)) text(P.n, q[0], y, { c: "#fff" });
+      const P = PL[place.of], v = seen(P.pos), q = flat(v), R = pxOf(P);
+      const o = flat(seen(place.pos)), y = q && (o && Math.hypot(q[0] - o[0], q[1] + R + 12 - o[1]) < pxOf(place) + 24 ? q[1] - R - 10 : q[1] + R + 17);
+      if (q && v[2] > 0 && q[0] > 30 && q[0] < w - 30 && y > 60 && y < h - 130 && R > 4 && !(o && Math.hypot(q[0] - o[0], y - o[1]) < pxOf(place) * 0.97)) text(P.n, q[0], y, { c: "#fff" });
     }
-    if (!sizes || hop || !place.ref) return;
-    const o = flat(seen(place.pos)), U = sc / D;
-    if (!o) return;
-    const R = place.R * U;
-    if (R < 14 || !place.photo && R > Math.max(w, h) * 1.4) return;
-    if (place.photo) {
-      const sun = 60.14 * AU_LY * U;
-      if (sun > 1.6 && place.ref !== "earth") {
-        const x = w > 700 ? w - 150 : w / 2, y = w > 700 ? h - $("flybar").offsetHeight - 98 : Math.min(h - 300, cardTop - 70);
-        c.beginPath();
-        c.arc(x, y, Math.max(1.5, sun / 2), 0, 7);
-        if (sun > 8) {
-          c.strokeStyle = "#fff";
-          c.lineWidth = 1.4;
-          c.stroke();
-        } else {
-          c.fillStyle = "#fff";
-          c.fill();
-        }
-        text(sun > 8 ? "Our solar system, out to Neptune" : "Our solar system is this dot", x, y + Math.max(4, sun / 2) + 15, { force: true, c: "#fff" });
-      }
-    }
-    const line = (ly, s) => {
-      const L = ly * U;
-      if (L < 12) return;
-      const mid = w > 700 ? w - 40 - Math.max(L / 2, 100) : w / 2, y = w > 700 ? h - $("flybar").offsetHeight - 48 : Math.min(h - 262, cardTop - 30), a = mid - L / 2, b = mid + L / 2;
-      if (L > w * 0.9) return;
-      c.beginPath();
-      c.moveTo(a, y);
-      c.lineTo(b, y);
-      for (const x of [a, b]) {
-        c.moveTo(x, y - 5);
-        c.lineTo(x, y + 5);
-      }
-      c.strokeStyle = "#fff";
-      c.lineWidth = 1.5;
-      c.stroke();
-      text(s, mid, y + 18, { force: true, c: "#fff" });
-    };
-    const circle = (au, s, col = "#fff") => {
-      const rr = au * AU_LY;
-      if (rr * U < 1.2) return;
-      let top = null;
-      c.beginPath();
-      for (let i = 0; i <= 90; i++) {
-        const a = i * 4 * RAD, q = flat(seen(add(place.pos, app(flip(GAL), [rr * Math.cos(a), rr * Math.sin(a), 0]))));
-        if (!q) continue;
-        c.lineTo(...q);
-        if (!top || q[1] > top[1]) top = q;
-      }
-      c.setLineDash([5, 5]);
-      c.strokeStyle = col;
-      c.lineWidth = 1.4;
-      c.stroke();
-      c.setLineDash([]);
-      if (top) text(s, top[0], top[1] + 15, { c: col });
-    };
-    const aside = (km, s, f) => {
-      const r = Math.max(1.5, km / LY_KM * U), m = place.id === "saturn" ? 1.9 : place.kind === "hole" ? 7 : 1.3, x = Math.min(w - r - 24, o[0] + R * m + r), y = Math.min(h - 170 - r, o[1] + R * (place.id === "saturn" ? 1.05 : place.kind === "hole" ? -3.5 : 0.75));
-      f([x, y], r);
-      text(s, Math.min(w - 60, x), y + r + 16, { force: true, c: "#fff" });
-    };
-    if (place.ref === "sun") {
-      const N_ = "Our Sun", q = beside(), v = q && seen(q.pos), t = q && flat(v), r = q && q.R * sc / D / v[2];
-      if (t) {
-        if (r < 2.5) {
-          c.beginPath();
-          c.arc(...t, 1.8, 0, 7);
-          c.fillStyle = "#ffe9a8";
-          c.fill();
-        }
-        text(r < 2.5 ? N_ + " is this dot" : N_, t[0], t[1] + r + 17, { force: true, c: "#fff" });
-      }
-    }
-    if (place.ref === "orbits") {
-      circle(1, "Earth’s path");
-      circle(1.52, "Mars’s path");
-      circle(5.2, "Jupiter’s path", "#ffffff90");
-    }
-    if (place.ref === "mercury") {
-      circle(0.387 * 1, "Mercury’s path", "#ffffffb0");
-      aside(695700, "Our Sun", (p, r) => {
-        c.beginPath();
-        c.arc(...p, r, 0, 7);
-        c.fillStyle = "#ffe9a8";
-        c.fill();
-      });
-    }
-    if (place.ref === "neptune") circle(30.07, "Neptune’s path fits inside");
-    if (place.ref === "proxima" || place.ref === "ly") {
-      if (4.246 * U < w * 0.4) {
-        if (4.246 * U > 30) line(4.246, "Sun to the next star, 4.2 light-years");
-      } else if (U < w * 0.4) line(1, "1 light-year, or 6 trillion miles");
-      else line(0.1, "600 billion miles");
-    }
-    if (place.ref === "milky") line(1e5, "The Milky Way is about this wide");
   }
   function lab2(i) {
     const p = starAt(S[i], myr()), q = flat(seen(p));
@@ -2115,6 +2034,16 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     for (const b of $("spots").children) if (b.dataset.id === p.id) roll_($("spots"), b);
   }
   function goTo(p, now) {
+    if (!now) {
+      arrived = performance.now();
+      settle_();
+      compare(false);
+      slid = [0, 0];
+    }
+    if (cz) {
+      cz = null;
+      unline();
+    }
     endGuide();
     if (p === place && p.photo && !hop && mode === "fly") {
       const c2 = middle(p);
@@ -2199,13 +2128,130 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     dirty = true;
   }
   const INSIDE = { pillars: ["!deep", "Fly inside"], cliffs: ["!cliffs", "Fly over"], saturn: ["!rings", "Fly through the rings"] };
+  const KNOWN = { you: ["An astronaut", 18e-4, "size/astro.webp", "astronauts"], esb: ["Empire State Building", 0.443, "", "Empire State Buildings"], town: ["Manhattan, end to end", 21.6, "", "Manhattans"], moon: ["Our Moon", 3474.8, "far/moon.webp", "Moons"], earth: ["Earth", 12742, "far/earth.webp", "Earths"], sun: ["Our Sun", 1391400, "far/sun.webp", "Suns"], solar: ["Our whole solar system", 9e9, "size/solar.jpg", "solar systems"], gap: ["Sun to the next star", 4017e10, "", ""], milky: ["Our Milky Way", 946e15, "size/milky.jpg", "Milky Ways"] };
+  const known = (p, W) => p.id === "earth" ? "moon" : p.kind === "hole" ? W < 1e9 ? "sun" : "solar" : W < 0.3 ? "you" : W < 9 ? "esb" : W < 100 ? "town" : p.id === "moon" || p.id === "sun" ? "earth" : W < 1e3 ? "moon" : p.kind === "star" ? "sun" : W < 1e6 ? "earth" : W < 1e13 ? "solar" : W < 4e15 ? "gap" : "milky";
+  function portrait(p, W) {
+    const e = document.createElement("canvas"), c2 = e.getContext("2d"), N2 = 300;
+    e.width = e.height = N2;
+    const L = W / LY_KM;
+    if (p.photo) {
+      const im = portrait.all || (portrait.all = Object.assign(new Image(), { src: "thumb/all.jpg", onload: () => {
+        if (!$("cmp").hidden) compare(true);
+      } }));
+      if (!im.complete || !im.width) return null;
+      const k2 = PLACES.indexOf(p), R = Math.ceil(PLACES.length / 10), tw2 = im.width / 10, th2 = im.height / R;
+      e.height = N2 * th2 / tw2;
+      c2.drawImage(im, k2 % 10 * tw2, Math.floor(k2 / 10) * th2, tw2, th2, 0, 0, N2, e.height);
+      return { e, w: 1, box: 1 };
+    }
+    if (p.kind === "hole") {
+      const m2 = N2 / 2, g = c2.createRadialGradient(m2, m2, m2 * 0.62, m2, m2, m2);
+      g.addColorStop(0, "#fff3d6");
+      g.addColorStop(0.25, "#ff9a3c");
+      g.addColorStop(1, "#ff5a0000");
+      c2.fillStyle = g;
+      c2.fillRect(0, 0, N2, N2);
+      c2.fillStyle = "#000";
+      c2.beginPath();
+      c2.arc(m2, m2, m2 * 0.64, 0, 7);
+      c2.fill();
+      return { e, w: 0.64, box: 0 };
+    }
+    if (p.kind === "mesh" && !shape(p.id)) {
+      setTimeout(() => {
+        if (!$("cmp").hidden && place === p) compare(true);
+      }, 400);
+      return null;
+    }
+    const was = [D, off, pan];
+    D = p.D;
+    off = [0, 0];
+    draw();
+    const q = flat(seen(p.pos)), U = sc / D, m = p.id === "saturn" ? 1.12 : 1.12, half = L * U * m / 2, k = cv.width / w;
+    if (q) c2.drawImage(cv, (q[0] - half) * k, (q[1] - half) * k, half * 2 * k, half * 2 * k, 0, 0, N2, N2);
+    [D, off, pan] = was;
+    dirty = true;
+    if (p.kind === "mesh" || p.kind === "comet" || p.id === "saturn") {
+      const g = c2.createRadialGradient(N2 / 2, N2 / 2, N2 * 0.36, N2 / 2, N2 / 2, N2 * 0.5);
+      g.addColorStop(0, "#000");
+      g.addColorStop(1, "#0000");
+      c2.globalCompositeOperation = "destination-in";
+      c2.fillStyle = g;
+      c2.fillRect(0, 0, N2, N2);
+    } else {
+      c2.globalCompositeOperation = "destination-in";
+      c2.beginPath();
+      c2.arc(N2 / 2, N2 / 2, N2 / 2 / m * 1.02, 0, 7);
+      c2.fill();
+    }
+    return { e, w: 1 / m, box: 0 };
+  }
+  function compare(on) {
+    var _a2;
+    $("cmp").hidden = !on;
+    $("sizes").ariaPressed = !!on;
+    if (!on || !place) return;
+    const p = place, W = p.photo ? p.photo.w * LY_KM : (p.size || 2 * p.R) * LY_KM, id = known(p, W), [n, K, src, many] = KNOWN[id], im = src && (compare[src] || (compare[src] = Object.assign(new Image(), { src, onload: () => {
+      if (!$("cmp").hidden) compare(true);
+    } }))), P_ = portrait(p, W), e = $("cmpc"), c2 = e.getContext("2d"), vw = 240, vh = 150;
+    e.width = vw * 2;
+    e.height = vh * 2;
+    c2.setTransform(2, 0, 0, 2, 0, 0);
+    const ratio = W / K, top = 104, big_ = Math.max(W, K), wide = (P_ == null ? void 0 : P_.box) ? 150 : top, fit = Math.min(1, 212 / ((W + K) / big_ * wide)), a = W / big_ * wide * fit, b = K / big_ * wide * fit, gap_ = p.kind === "hole" ? 46 : 18, tot = a + b + gap_, x0 = vw / 2 - tot / 2 + a / 2, x1 = vw / 2 + tot / 2 - b / 2, y = 64, dotty = b < 6, dx = Math.max(x1, 30), mark2 = (x, y2) => {
+      c2.beginPath();
+      c2.arc(x, y2, 1.6, 0, 7);
+      c2.fillStyle = "#ffe9a8";
+      c2.fill();
+    };
+    if (P_) {
+      const s = a / P_.w, hh = s * P_.e.height / P_.e.width;
+      if (a < 3) mark2(x0, y);
+      else c2.drawImage(P_.e, x0 - s / 2, y - hh / 2, s, hh);
+    }
+    if (dotty) {
+      mark2(dx, y);
+      c2.beginPath();
+      c2.arc(dx, y, 8, 0, 7);
+      c2.strokeStyle = "#ffb9c5";
+      c2.lineWidth = 1.2;
+      c2.stroke();
+    } else if (id === "gap") {
+      mark2(x1 - b / 2, y);
+      mark2(x1 + b / 2, y);
+      c2.setLineDash([3, 4]);
+      c2.beginPath();
+      c2.moveTo(x1 - b / 2 + 4, y);
+      c2.lineTo(x1 + b / 2 - 4, y);
+      c2.strokeStyle = "#ffe9a8";
+      c2.stroke();
+      c2.setLineDash([]);
+    } else if (id === "esb") {
+      c2.fillStyle = "#c3c9ea";
+      for (const [u, v0, v1] of [[0.13, 0, 0.62], [0.09, 0.6, 0.8], [0.045, 0.79, 0.87], [0.012, 0.86, 1]]) c2.fillRect(x1 - b * u, y + b / 2 - b * v1, b * u * 2, b * (v1 - v0));
+    } else if (id === "town") {
+      c2.fillStyle = "#c3c9ea";
+      c2.fillRect(x1 - b / 2, y - 1.5, b, 3);
+      c2.fillRect(x1 - b / 2, y - 5, 1.5, 10);
+      c2.fillRect(x1 + b / 2 - 1.5, y - 5, 1.5, 10);
+    } else if ((im == null ? void 0 : im.complete) && im.width) {
+      const f = im.width > im.height ? 1 : im.height / im.width;
+      c2.globalCompositeOperation = "lighten";
+      const z = ((_a2 = compare.fit) == null ? void 0 : _a2[src]) || 1;
+      c2.drawImage(im, x1 - b * z / 2, y - b * z * f / 2 * (im.height / im.width) / f, b * z, b * z * im.height / im.width);
+      c2.globalCompositeOperation = "source-over";
+    }
+    const num = (v) => v >= 100 ? (+v.toPrecision(2)).toLocaleString("en-US") : v >= 10 ? Math.round(v) : +v.toFixed(1);
+    $("cmpa").textContent = p.n;
+    $("cmpb").textContent = n;
+    $("cmps").textContent = id === "gap" ? ratio > 1.15 ? `${num(ratio)} times the gap to the next star` : ratio < 0.87 ? `The gap is ${num(1 / ratio)} times wider` : "About the same" : ratio > 1.15 ? `${num(ratio)} ${many} side by side` + (b < 0.8 ? ". Even this dot is too big" : "") : ratio < 0.87 ? `${num(1 / ratio)} of these would fit across ${n.replace("Our", "our")}` : "About the same size";
+  }
   function chooseBar() {
     var _a2;
     $("stops").hidden = $("turn").hidden = !cz;
     $("zgo").hidden = !(cz == null ? void 0 : cz.p);
     $("trip").hidden = !!side;
     $("spots").hidden = !place;
-    $("sizes").hidden = !(place == null ? void 0 : place.ref);
+    $("sizes").hidden = !place || place.kind === "view";
     $("home").hidden = (place == null ? void 0 : place.id) !== "earth";
     $("lhere").hidden = !["moon", "mars"].includes(place == null ? void 0 : place.id) && !INSIDE[place == null ? void 0 : place.id];
     $("lhere").textContent = ((_a2 = INSIDE[place == null ? void 0 : place.id]) == null ? void 0 : _a2[1]) || "Land here";
@@ -2261,7 +2307,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
   $("watch").onclick = () => gallery("watch");
   let landing = null;
   Land.speed = () => speed;
-  Land.touched = () => touched;
+  Land.touched = () => shown - 6e3;
   Land.all = () => gallery("land");
   Watch.all = () => gallery("watch");
   Ride.all = () => gallery("size");
@@ -2280,9 +2326,15 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       setMode("land");
     }
   }
-  function setMode(m, quiet) {
+  function setMode(m, quiet2) {
     endGuide();
     mode = m;
+    slid = [0, 0];
+    compare(false);
+    if (cz) {
+      cz = null;
+      unline();
+    }
     for (const [b, k] of [["look", "look"], ["size", "size"], ["beam", "beam"], ["land", "land"], ["watch", "watch"]]) $(b).ariaPressed = k === m;
     $("lookbar").hidden = m !== "look";
     $("flybar").hidden = m !== "fly";
@@ -2307,7 +2359,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     dip = null;
     paceOff();
     size();
-    if (m === "fly" && !quiet) {
+    if (m === "fly" && !quiet2) {
       board();
       if (!still) trip = {};
     }
@@ -2344,7 +2396,13 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
   }
   function aim() {
     const m = $("card").querySelector(".more"), on = m && !m.hidden && !$("card").hidden;
-    return w > 700 ? [on ? w * 0.1 : 0, 16] : [0, on ? 110 : 40];
+    const a = w > 700 ? [on ? w * 0.1 : 0, 16] : [0, on ? 110 : 40];
+    if (slid[0] || slid[1]) {
+      shove(0, 0);
+      a[0] += slid[0];
+      a[1] += slid[1];
+    }
+    return a;
   }
   $("look").onclick = () => {
     if (mode !== "look") {
@@ -2377,8 +2435,12 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
   $("lhere").onclick = () => INSIDE[place.id] ? see(INSIDE[place.id][0]) : land(place.id === "moon" ? "a11" : "airey");
   $("visit").onclick = () => gallery();
   $("explore").onclick = () => {
-    var _a2;
     $("explore").blur();
+    const k = lastList();
+    k ? gallery(k) : menu_();
+  };
+  const menu_ = () => {
+    var _a2;
     const at_2 = guide ? "trips" : mode === "fly" ? cz ? "fly" : "visit" : mode;
     for (const b of $("dmenu").querySelectorAll(".menu button")) {
       if (b.id === at_2) b.ariaCurrent = "location";
@@ -2515,10 +2577,15 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       return [["In the sky right now", L.filter((o) => o.up)], ["Below the ground right now", L.filter((o) => !o.up)]];
     }, now: () => chosen }
   };
-  let screen_ = "";
+  let screen_ = "", list_ = "";
+  const lastList = () => {
+    const has = (k) => k && SCREENS[k] && (k !== "out" || cz) && { size: mode === "size", beam: mode === "beam", find: mode === "look" }[k] !== false && SCREENS[k].now() && SCREENS[k].of().some((g) => g[1].some((o) => o.id === SCREENS[k].now()));
+    return has(list_) ? list_ : !list_ && !guide ? "" : guide ? "trips" : mode === "watch" ? "watch" : mode === "land" ? "land" : mode === "fly" && place ? "places" : "";
+  };
   function gallery(kind) {
     const k = SCREENS[kind] ? kind : "places", X = SCREENS[k];
     $("dallh").textContent = X.h;
+    list_ = k;
     if (screen_ !== k || k === "find" || k === "out") {
       screen_ = k;
       $("all").replaceChildren(...X.of().flatMap(([n, l]) => {
@@ -2559,6 +2626,13 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     } else $("dall").scrollTop = 0;
   }
   for (const [k, id] of [["visit", "pillars"], ["trips", "!birth"], ["watch", "!holes"], ["land", "@airey"], ["look", "*look"], ["size", "*size"], ["beam", "voyager"], ["fly", "milky"]]) pictureOf($(k).querySelector("i"), id);
+  $("tomenu").onclick = () => {
+    $("dall").close();
+    menu_();
+  };
+  for (const i of ["look", "size", "beam", "fly"]) $(i).addEventListener("click", () => {
+    list_ = "";
+  });
   $("dice").onclick = () => {
     const L = [...$("all").querySelectorAll("button:not([aria-current])")].filter((b) => b.dataset.id !== "earth");
     L[Math.floor(Math.random() * L.length)].click();
@@ -2567,11 +2641,8 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
   $("dall").onclick = (e) => {
     if (e.target === $("dall")) $("dall").close();
   };
-  $("sizes").onclick = () => {
-    sizes = !sizes;
-    $("sizes").ariaPressed = sizes;
-    dirty = true;
-  };
+  $("sizes").onclick = () => compare($("cmp").hidden);
+  $("cmp").onclick = () => compare(false);
   const roll_ = (bar, b) => {
     if (performance.now() - (bar.used || -1e9) > 5e3) bar.scrollTo({ left: b.offsetLeft - 110, behavior: still ? "auto" : "smooth" });
   };
@@ -2726,89 +2797,71 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     const b = basis(1, k), f = add(add(mul(b[0], Math.cos(t) * Math.cos(y)), b[1], Math.cos(t) * Math.sin(y)), b[2], Math.sin(t)), x = add(mul(b[0], Math.sin(y)), b[1], -Math.cos(y));
     return { f, x, u: cross(x, f) };
   }
+  const LINE = { c: unit(raDec(142, 50)), k: 0.5 };
+  function unline() {
+    for (const p of PLACES) if (p.line) {
+      delete p.line;
+      delete p.twist;
+      p.pos = spot3(p);
+    }
+  }
   function board() {
+    unline();
     cz = { t: 0, o: [0, 0], veil: {} };
     clock();
     PL.earth.pos = spot3(PL.earth);
     for (const p of PLACES) p.pos = spot3(p);
-    const E = PL.earth.pos, away = (p) => len(add(p.pos, E, -1)), tall = w < h, sunny = (v) => {
-      const q = app(basis(1, 0), unit(v));
-      return Math.atan2(q[1], q[0]);
-    }, facing = (v) => {
-      const q = app(basis(1, 1), unit(v));
-      return Math.atan2(q[1], q[0]) + 1.45;
-    };
-    const near2 = ["moon", "mercury", "sun", "venus", "mars"].map((id) => PL[id]).sort((a, b) => away(a) - away(b)), seq = [
-      PL.earth,
-      ...near2,
-      PL.jupiter,
-      PL.saturn,
-      PL.uranus,
-      PL.neptune,
-      PL.pluto,
-      { n: "Solar system", P: [0, 0, 0], z: 11e-4, y: sunny(E) + 0.7, t: -0.5, k: 0 },
-      PL.betel,
-      PL.orion,
-      PL.butter,
-      PL.pillars,
-      PL.gum,
-      PL.casa,
-      PL.sgra,
-      { n: "Milky Way", P: mul(GX, CORE * 0.7), z: 12e4, y: 1.2, t: -0.75, k: 1 },
-      PL.andromeda,
-      PL.cigar,
-      PL.whirl,
-      PL.m87,
-      { n: "Galaxy clusters", P: mul(VIR, 0.45), z: 15e7, y: facing(VIR), t: -0.3, k: 1 },
-      PL.wheel,
-      { n: "Everything", P: [0, 0, 0], z: 135e9, y: 2, t: -0.32, k: 1 }
-    ].filter(Boolean);
+    const E = PL.earth.pos, away = (p) => len(add(p.pos, E, -1)), tall = w < h, v = app(basis(1, LINE.k), mul(LINE.c, -1)), Y = Math.atan2(v[1], v[0]), T = Math.asin(v[2]), F2 = face(Y, T, LINE.k);
+    const near2 = ["moon", "mercury", "sun", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"].map((id) => PL[id]), deep = [PL.betel, PL.orion, PL.butter, PL.pillars, PL.gum, PL.casa, PL.sgra, PL.andromeda, PL.cigar, PL.whirl, PL.m87, PL.wheel];
+    const seq = [...near2, ...deep].filter(Boolean).map((p) => ({ p, n: p.n, d: away(p) })).concat({ n: "Solar system", d: 0, z: 11e-4 }, { n: "Milky Way", d: 0, z: 125e3 }, { n: "Galaxy clusters", d: 0, z: 22e7 }, { n: "Everything", d: 0, z: 135e9 });
     let side_ = 1;
-    cz.ways = seq.map((p) => {
-      if (p.P) return { ...p, ...face(p.y, p.t, p.k), l: [0, 0], view: true };
-      const [y, t] = p.id === "moon" ? [sunny(p.pos) + 0.65, -0.12] : pose(p), k = solarK(p), a = { p, n: p.n, y, t, k, ...face(y, t, k), l: [0, 0] };
+    cz.y = Y;
+    cz.pt = T;
+    cz.f = F2;
+    cz.ways = [{ p: PL.earth, n: PL.earth.n, d: 0, z: 23e-10, view: true }, ...seq].map((a) => {
+      const p = a.p;
+      if (!p) return { ...a, view: true };
+      const [y, t] = p.id === "moon" ? ((q) => [Math.atan2(q[1], q[0]), Math.asin(q[2])])(app(basis(1, 0), unit(add(p.pos, E, -1)))) : p.photo ? [0, 0] : pose(p), G = face(y, t, solarK(p)), at2 = add(E, LINE.c, a.d);
+      if (!p.photo) {
+        p.twist = mm(flip([G.x, G.u, G.f]), [F2.x, F2.u, F2.f]);
+        p.sunny = unit(mul(p.pos, -1));
+      }
       if (p.photo) {
         a.mid = middle(p);
-        a.P = add(add(p.pos, a.x, a.mid[0]), a.u, a.mid[1]);
-        a.z = reach(p).at * (len(p.pos) < 0.01 ? 0.42 : 0.24);
-      } else if (p.id === "earth") {
-        a.P = p.pos;
-        a.z = 23e-10;
-        a.view = true;
-      } else {
-        const g = p.R * ({ saturn: 2.5, uranus: 1.5, neptune: 1.5, sun: 1.25, betel: 1.25 }[p.id] || (p.kind === "hole" ? 7 : 1));
-        side_ = p.star || p.at && p.id !== "pluto" || p.id === "sun" ? -side_ : dot(p.pos, a.x) < 0 ? 1 : -1;
-        a.P = p.pos;
-        a.z = 1.25 * g;
-        a.l = tall ? [0.25 * g * side_, -0.95 * g] : [0.95 * g * side_, 0.22 * g];
+        p.line = add(add(at2, F2.x, -a.mid[0]), F2.u, -a.mid[1]);
+        a.z = reach(p).at * 0.3;
+      } else if (p.id === "earth") p.line = E;
+      else {
+        const g = p.R * ({ saturn: 2.5, uranus: 1.5, neptune: 1.5, sun: 1.15, betel: 1.15 }[p.id] || (p.kind === "hole" ? 7 : 1));
+        side_ = -side_;
+        a.z = (tall ? 2.35 : 1.95) * g;
+        p.line = add(add(at2, F2.x, (tall ? 0.3 : 1.3) * g * side_), F2.u, (tall ? 1.25 : 0.3) * g);
       }
+      p.pos = p.line;
       return a;
-    });
-    const at2 = (a) => add(add(add(a.P, a.f, -a.z), a.x, a.l[0]), a.u, a.l[1]);
-    cz.ways.forEach((a, i, L) => {
-      if (L[i + 1]) a.gap = Math.max(a.z * 1.6, len(add(at2(L[i + 1]), at2(a), -1)));
-      a.was = i ? L[i - 1].gap : 1;
-    });
+    }).sort((a, b) => a.d + a.z - b.d - b.z);
     cz.end = (cz.ways.length - 1) * LEG;
     $("stops").replaceChildren(Object.assign(act("See all", () => gallery("out")), { className: "go" }), ...cz.ways.map((a, i) => act(a.n, () => skipTo(i))));
     cruise(0);
   }
+  function along(i, s) {
+    const A = cz.ways[i], B = cz.ways[i + 1], x = Math.max(0, Math.min(1, s / LEG)), h0 = A.d + A.z, h1 = B.d + B.z;
+    if (B.view) return A.d + A.z * Math.exp(Math.log((h1 - A.d) / A.z) * smooth(0, 1, x ** 1.35));
+    const gap = B.d - A.d, m = 1 - x, za = A.z * Math.exp(Math.log(Math.max(1.5, gap / A.z)) * (0.05 * x + 0.95 * Math.min(1, x / 0.74) ** 4.4)), zb = B.z * (1 - (Math.exp(Math.min(60, Math.log(1 + gap / B.z) * (0.05 * m + 0.95 * (m / 0.36) ** 1.7))) - 1)), back = Math.max(0, gap + Math.max(zb, -gap)), fore = za / (1 + 0.85 * Math.max(0, za - A.z) / gap), k = 0.3 * Math.max(fore, back), q = Math.max(0, k - Math.abs(fore - back)) / k;
+    return A.d + Math.max(fore, back) + q * q * k / 4;
+  }
   function cruise(dt) {
-    var _a2, _b2;
+    var _a2, _b2, _c2;
     cz.t = Math.max(0, Math.min(cz.end, cz.t + dt));
-    const i = Math.min(cz.ways.length - 2, Math.floor(cz.t / LEG)), s = cz.t - i * LEG, A = cz.ways[i], B = cz.ways[i + 1], x = s / LEAVE, m = (LEG - s) / MEET, turn = smooth(0.6, 0.9, s / LEG), W = smooth(0.66, 0.9, s / LEG);
-    const za = 1 / (1 / (A.z * Math.exp((Math.log(A.gap / A.z) + 0.3) * (0.06 * x + 0.94 * x ** 4.6))) + 1 / (1.5 * A.gap)), zb0 = B.view ? B.z : B.z * (1 - 0.9 * (Math.exp(Math.min(60, Math.log(Math.max(2, A.gap / B.z)) * (0.03 * m + 0.8 * m * m))) - 1)), zb = zb0 < -A.gap ? -A.gap : zb0;
-    const E = (a, z) => {
-      const wide = 1 + 0.95 * smooth(1, 0, z / a.z);
-      return add(add(add(a.P, a.f, -z), a.x, a.l[0] * wide), a.u, a.l[1] * wide);
-    }, deep = (a, z) => a.p && !a.p.photo && !a.view ? Math.hypot(z, a.z * 0.9) : Math.max(Math.abs(z), a.z * 0.2), e = E(A, za);
-    cz.eye = W >= 1 ? E(B, zb) : W > 0 ? add(e, add(E(B, zb), e, -1), W) : e;
-    D = Math.exp(mix(Math.log(deep(A, za)), Math.log(deep(B, zb)), W));
-    gk = mix(A.k, B.k, turn);
-    yaw = mix(A.y, B.y + Math.round((A.y - B.y) / 6.28319) * 6.28319, turn);
-    pitch = mix(A.t, B.t, turn);
+    const i = Math.min(cz.ways.length - 2, Math.floor(cz.t / LEG)), s = cz.t - i * LEG, A = cz.ways[i], B = cz.ways[i + 1], r = along(i, s), W = smooth(0.62, 0.8, s / LEG), deep = (a) => a.p && !a.p.photo && !a.view ? Math.hypot(r - a.d, a.z * 0.7) : Math.max(Math.abs(r - a.d), a.z * 0.2);
+    cz.eye = add(PL.earth.pos, LINE.c, r);
+    cz.r = r;
+    D = Math.exp(mix(Math.log(deep(A)), Math.log(deep(B)), W));
+    gk = LINE.k;
+    yaw = cz.y;
+    pitch = cz.pt;
     roll = 0;
-    focus = add(cz.eye, face(yaw, pitch, gk).f, D);
+    focus = add(cz.eye, cz.f.f, D);
     if (!ptr.size) cz.o = cz.o.map((v) => Math.abs(v) < 1e-3 ? 0 : v * Math.exp(-Math.abs(dt) * 0.7));
     yaw += cz.o[0];
     pitch += cz.o[1];
@@ -2816,17 +2869,18 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     cz.p = N2.p;
     cz.now = N2;
     cz.i = W > 0.5 ? i + 1 : i;
-    cz.near = [A.p, B.p].filter(Boolean);
+    cz.near = [(_a2 = cz.ways[i - 1]) == null ? void 0 : _a2.p, A.p, B.p].filter((p) => p && (p !== PL.earth || r < 1e-5));
+    cz.sys = smooth(0, 0.8, (cz.t - (cz.ways.findIndex((a) => a.n === "Solar system") - 0.55) * LEG) / LEG);
     cz.veil = {};
-    if (B.p) cz.veil[B.p.id] = smooth(0.2, 0.8, zb / B.z);
+    if (B.p) cz.veil[B.p.id] = smooth(0.12, 0.7, (r - B.d) / B.z);
     if (A.p) cz.veil[A.p.id] = 1;
     if (N2.mid) pan = N2.mid;
     if (B.p) {
       needs(B.p).map(pic);
-      if ((_a2 = SHARP[B.p.id]) == null ? void 0 : _a2[1]) packed(B.p.id + "-4_0_0").catch(() => {
+      if ((_b2 = SHARP[B.p.id]) == null ? void 0 : _b2[1]) packed(B.p.id + "-4_0_0").catch(() => {
       });
     }
-    const C = (_b2 = cz.ways[i + 2]) == null ? void 0 : _b2.p;
+    const C = (_c2 = cz.ways[i + 2]) == null ? void 0 : _c2.p;
     if (C && s > 2) needs(C).map(pic);
     if (cz.i !== cz.was) {
       cz.was = cz.i;
@@ -2855,6 +2909,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     fadeFrom();
     cz.t = i * LEG;
     cz.o = [0, 0];
+    slid = [0, 0];
     cruise(0);
     tripWords();
   }
@@ -3066,16 +3121,19 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
         return;
       }
       const r = ov.getBoundingClientRect(), mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
+      if (pinch && mode !== "look" && hold && !hop) shove(mx - hold[0], my - hold[1]);
+      hold = [mx, my];
+      grab = null;
       if (pinch) zoom(pinch / d, mx, my);
-      if (isBall()) {
-        if (!pinch) grab = null;
-        handled = performance.now();
-        pull(mx, my, 0, 0);
-      }
+      handled = performance.now();
       pinch = d;
       return;
     }
     if (moved_ < 6) return;
+    if (e.pointerType === "mouse" && (e.shiftKey || e.buttons & 2) && !flatView() && mode === "fly" && !hop) {
+      handled = performance.now();
+      return shove(dx, dy);
+    }
     if (mode === "look") {
       if (dip) return;
       lock = false;
@@ -3109,6 +3167,14 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     }
     dirty = true;
   };
+  ov.oncontextmenu = (e) => e.preventDefault();
+  let slid = [0, 0];
+  function shove(dx, dy) {
+    const b = place && !place.photo ? pxOf(place) * 0.9 : 0, m = [w * 0.42 + b, h * 0.42 + b], was = slid;
+    slid = [Math.max(-m[0], Math.min(m[0], slid[0] + dx)), Math.max(-m[1], Math.min(m[1], slid[1] - dy))];
+    off = [off[0] + slid[0] - was[0], off[1] + slid[1] - was[1]];
+    dirty = true;
+  }
   ov.onpointerup = ov.onpointercancel = (e) => {
     ptr.delete(e.pointerId);
     pinch = 0;
@@ -3235,12 +3301,24 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       grab = null;
     }
   };
+  const hint = (ms) => {
+    $("hint").hidden = false;
+    clearTimeout(hint.t);
+    hint.t = setTimeout(() => {
+      $("hint").hidden = true;
+    }, ms);
+  };
   function tap(e) {
+    if (quiet() && mode === "fly" && document.body.classList.contains("clean") | (down_ == null ? void 0 : down_.calm)) {
+      $("hint").hidden = true;
+      return reveal();
+    }
     const r = ov.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     let b = null;
     if (place) {
       const q = hits.map(([q2, p]) => [Math.min(Math.hypot(q2[0] - x, q2[1] - 8 - y), p.dive ? Math.hypot(p.mid[0] - x, p.mid[1] - y) / Math.max(1, p.r / 30) : 1e9), p]).sort((a, b2) => a[0] - b2[0])[0];
       if (q && q[0] < 34 && !hop) q[1].land ? land(q[1].land) : q[1].spot ? visitSpot(...q[1].spot) : q[1].dive ? dive(q[1].dive) : goTo(q[1]);
+      else if (e.pointerType !== "mouse") settle_();
       return;
     }
     if (dip) return;
@@ -3329,11 +3407,41 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     }
     dirty = true;
   }
-  let touched = 0;
-  const wake = () => {
-    touched = performance.now();
-    document.body.classList.remove("calm");
+  let touched = 0, shown = performance.now() + 7e3, mute = false, keyed = false;
+  const quiet = () => mode === "fly" && !!place && !cz || mode === "land", reveal = () => {
+    shown = performance.now() + (document.querySelector("#card .more") && open ? 3e4 : 6e3);
+    document.body.classList.remove("calm", "clean");
+    mute = false;
+    dirty = true;
+  }, settle_ = () => {
+    shown = 0;
   };
+  const wake = (e) => {
+    touched = performance.now();
+    if (!quiet()) document.body.classList.remove("calm");
+    else if ((e == null ? void 0 : e.type) === "keydown" || (e == null ? void 0 : e.type) === "focusin" && keyed || (e == null ? void 0 : e.type) === "pointermove" && e.pointerType === "mouse" && !e.buttons && touched - arrived > 900 && Math.abs(e.movementX) + Math.abs(e.movementY) > 1) reveal();
+    if (e) keyed = e.type === "keydown" || e.type === "focusin" && keyed;
+  };
+  let arrived = 0, down_ = null;
+  addEventListener("pointerdown", (e) => {
+    down_ = { x: e.clientX, y: e.clientY, calm: document.body.classList.contains("calm") };
+    if (quiet() && e.target.closest("header,footer,#card,#pace")) reveal();
+  }, true);
+  addEventListener("input", () => {
+    if (quiet()) reveal();
+  }, true);
+  addEventListener("pointerup", (e) => {
+    if (mode === "land" && down_ && e.target.id === "lov" && Math.hypot(e.clientX - down_.x, e.clientY - down_.y) < 8) down_.calm || e.pointerType === "mouse" ? reveal() : settle_();
+  }, true);
+  addEventListener("click", (e) => {
+    if ((down_ == null ? void 0 : down_.calm) && e.detail && e.target.closest("header,footer,#card") && !e.target.closest("dialog")) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  }, true);
+  addEventListener("touchend", (e) => {
+    if ((down_ == null ? void 0 : down_.calm) && e.cancelable && !e.target.closest("#guide,#cmp,dialog")) e.preventDefault();
+  }, { capture: true, passive: false });
   for (const t of ["pointermove", "pointerdown", "keydown", "wheel", "focusin"]) addEventListener(t, wake, { passive: true, capture: true });
   if (document.fullscreenEnabled) {
     $("full").hidden = false;
@@ -3445,7 +3553,20 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       }
       dirty = true;
     }
-    document.body.classList.toggle("calm", !!(trip || hop || tour) && now - touched > 2500 || !!place && now - touched > 9e3);
+    {
+      const clean = quiet() && mode === "fly" && now > shown && !document.querySelector("dialog[open]") && $("pace").hidden;
+      if (clean !== mute) {
+        mute = clean;
+        dirty = true;
+        if (clean && !store.get("tapped")) {
+          store.set("tapped", "1");
+          hint(4500);
+        }
+      }
+      document.body.classList.toggle("clean", clean);
+      document.body.classList.toggle("wide", (place == null ? void 0 : place.kind) === "view");
+      document.body.classList.toggle("calm", clean || !quiet() && !!trip && now - touched > 2500);
+    }
     const [tx, ty] = aim();
     if (Math.hypot(tx - off[0], ty - off[1]) > 0.5) {
       const q = still ? 1 : 1 - Math.exp(-dt / 180);
@@ -3515,11 +3636,26 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     return b && app(flip(M), b);
   }, get soft() {
     return soft;
+  }, get look3() {
+    return [yaw, pitch, off[0], off[1]];
   }, cruiseTo(t) {
     trip = null;
     cz.t = t;
     cruise(0);
-  }, spin, probe(t) {
+  }, spin, along: () => {
+    const o = [];
+    for (let i = 0; i < cz.ways.length - 1; i++) {
+      let was = 0, bad = 0;
+      for (let k = 0; k <= 400; k++) {
+        const v = along(i, k / 400 * LEG);
+        if (v < was * (1 - 1e-12)) bad++;
+        was = v;
+      }
+      const A = cz.ways[i], B = cz.ways[i + 1];
+      o.push([A.n, bad, (along(i, 0) / (A.d + A.z) - 1).toExponential(1), ((along(i, LEG) - B.d) / B.z).toFixed(3)].join(" "));
+    }
+    return o;
+  }, probe(t) {
     trip = null;
     cz.t = t;
     cruise(0);
