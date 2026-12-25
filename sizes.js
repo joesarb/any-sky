@@ -486,7 +486,7 @@ void main(){vec2 u=q/size.y;vec3 k=mix(vec3(.014,.022,.075),vec3(.03,.045,.14),s
     const g = T[Math.round(t)].go;
     Ride.visit(g);
   };
-  $("rchips").replaceChildren(...T.flatMap((o, i) => {
+  $("rchips").replaceChildren(Object.assign(document.createElement("button"), { textContent: "See all", className: "go", onclick: () => Ride.all() }), ...T.flatMap((o, i) => {
     if (!o.chip) return [];
     const b = document.createElement("button");
     b.textContent = o.chip;
@@ -499,7 +499,14 @@ void main(){vec2 u=q/size.y;vec3 k=mix(vec3(.014,.022,.075),vec3(.03,.045,.14),s
     return [b];
   }));
   new ResizeObserver(size).observe(box);
-  return { T, N, LOOK, visit() {
+  return { T, N, LOOK, all() {
+  }, get at() {
+    return Math.round(t);
+  }, pick(i) {
+    playing = false;
+    goal = i;
+    words();
+  }, visit() {
   }, has: () => false, touched: () => 0, set speed(f) {
     speed = f;
   }, show(first) {

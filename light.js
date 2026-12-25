@@ -232,7 +232,7 @@ const Beam = (() => {
   };
   $("bplay").onclick = () => play(!playing);
   $("bgo").onclick = () => Beam.visit(T[Math.round(t)].go);
-  $("bchips").replaceChildren(...T.flatMap((o, i) => {
+  $("bchips").replaceChildren(Object.assign(document.createElement("button"), { textContent: "See all", className: "go", onclick: () => Beam.all() }), ...T.flatMap((o, i) => {
     if (!o.chip) return [];
     const b = document.createElement("button");
     b.textContent = o.chip;
@@ -245,7 +245,14 @@ const Beam = (() => {
     return [b];
   }));
   new ResizeObserver(size).observe(box);
-  return { T, clock, visit() {
+  return { T, clock, all() {
+  }, get at() {
+    return Math.round(t);
+  }, pick(i) {
+    playing = false;
+    goal = i;
+    words();
+  }, visit() {
   }, has: () => false, touched: () => 0, set speed(f) {
     speed = f;
   }, show() {

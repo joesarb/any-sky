@@ -35,9 +35,14 @@ const Watch = (() => {
       [0.76, "A glowing ring around the hole", "Telescopes have seen this happen dozens of times"]
     ] }
   };
+  {
+    const o = { ...EV };
+    for (const k in EV) delete EV[k];
+    for (const k of ["deep", "cliffs", "rings", "moon", "birth", "nova", "holes", "torn", "crash", "web"]) EV[k] = o[k] || Shows.EV[k];
+  }
   const box = $("watchv"), gc = $("wgl"), TIER = self.SKY_TIER || 0;
   let gl;
-  let w = 1, h = 1, dpr = 1, foot = 100, on = false, id = "crash", E = EV.crash, T = 0, playing = false, yaw = 0.5, pitch = 0.6, zoom = 1, last = 0, dirty = true, came = 0, speed = () => 1, said = -1, ready = false, lost = false, G = null, run = 0, slow = 0, q = TIER ? 0.5 : 1, probed = 0, quick = 0;
+  let w = 1, h = 1, dpr = 1, foot = 100, on = false, id = "crash", E = EV.crash, T = 0, playing = false, yaw = 0.5, pitch = 0.6, zoom = 1, last = 0, dirty = true, came = 0, speed = () => 1, said = -1, ready = false, lost = false, G = null, run = 0, slow = 0, q = TIER ? 0.5 : 1, top_ = 9, probed = 0, quick = 0;
   const DATA = {};
   const lerpAt = (l, t) => {
     let i = 0;
@@ -245,7 +250,7 @@ const Watch = (() => {
     }
     return { N, K, SC, KEY, col, at: tp / t };
   }
-  const SIM = { crash, torn };
+  const SIM = { crash, torn, ...Shows.SIM };
   const DEEP = {
     deep: { f: "deep3", n: "cmbpq", lays: [2, 1, 0], tall: 1.731, e0: [5.3, -5.9, 14], box: [230, 250, 600, 760], pad: 0.04, way: [[0, 5.3, -5.9, 14, 5.3, -5.9, 0, 2.3], [0.22, 5.5, -6.1, 8.8, 5.4, -5.7, 0, 1.75], [0.45, 6.3, -6, 5.2, 5.9, -5, -0.6, 1.25], [0.66, 7.3, -5, 3.4, 6.3, -4.1, -1.6, 1.15], [0.84, 7.3, -4, 1.7, 6.5, -3.3, -2.4, 1.15], [1, 6.6, -3.5, 0.9, 7, -2.8, -2.6, 1.2]] },
     cliffs: { f: "cl3", n: "--bpq", lays: [2], tall: 0.5792, e0: [4.5, -2.6, 14], box: [0, 0, 900, 521.3], pad: 0.015, wide: 0.54, side: 0.45, way: [[0, 4.5, -2.55, 14, 4.5, -2.45, 0, 3.9], [0.25, 3.1, -2.7, 9.6, 3.3, -2.35, 0, 2.6], [0.5, 2.9, -2.35, 7, 3.7, -2.05, 0, 1.9], [0.76, 4.1, -2.1, 5.7, 4.7, -2.1, 0.2, 1.7], [1, 5, -1.95, 5.2, 5.35, -2.1, 0.3, 1.75]] }
@@ -525,6 +530,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     P = {};
     G = null;
     for (const k in PIC) delete PIC[k];
+    for (const k in art) delete art[k];
     if (on) go(id);
   });
   function target(W, H) {
@@ -607,6 +613,10 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8, n, n, n, 0, gl.RED, gl.UNSIGNED_BYTE, d);
     for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_3D, k, gl.LINEAR);
     for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, k, gl.REPEAT);
+    if (id !== "nova") return;
+    NOVA();
+  }
+  function NOVA() {
     P.nova = prog(QV, NF);
     P.photo = prog(QV, HF);
     const im = new Image();
@@ -619,6 +629,83 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
       dirty = true;
     };
     im.src = "pic/casa.jpg";
+  }
+  const SHOW_BL = { rings: 0.22, moon: 0.5, birth: 0.5, holes: 0.15, web: 0.32 }, art = {};
+  function shelf(src) {
+    if (art[src] !== void 0) return art[src];
+    art[src] = null;
+    const im = new Image();
+    im.onload = () => {
+      if (lost || !gl) return;
+      let s = im;
+      const mx = Math.min(TIER ? 2048 : 4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
+      if (im.width > mx) {
+        s = document.createElement("canvas");
+        s.width = mx;
+        s.height = Math.round(im.height * mx / im.width);
+        s.getContext("2d").drawImage(im, 0, 0, s.width, s.height);
+      }
+      const t = gl.createTexture(), strip = src.startsWith("rings_z");
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, s);
+      if (strip) gl.generateMipmap(gl.TEXTURE_2D);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, strip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, strip ? gl.CLAMP_TO_EDGE : gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      art[src] = { t };
+      dirty = true;
+      push();
+    };
+    im.onerror = () => {
+      delete art[src];
+    };
+    im.src = "img/" + src;
+    return null;
+  }
+  function show(base) {
+    var _a;
+    const v = Shows.values(id, T, { yaw, pitch, G }), F = Shows.FRAG[id], { f, mid, R, D, px } = base;
+    const rocks = (side) => {
+      if (!G) return;
+      if (!P.dust) P.dust = prog(Shows.DUST, Shows.DOTF);
+      const x = T * (G.K - 1.001), i = Math.floor(x), at = (k) => G.b[Math.max(0, Math.min(G.K - 1, k))], few = small ? 1.9 : 1;
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      use(P.dust, { f, mid, R, D, px, side, u: x - i, sc: G.SC, sz: id === "web" ? 0.42 : 0.11 * (small ? 1.25 : 1), gain: id === "web" ? few * (0.12 + 0.75 * ss(0, 0.5, T)) : few * 0.5 * ss(Shows.HIT - 4e-3, Shows.HIT + 0.012, T), grow: ss(0.02, 0.72, T), web: id === "web" ? 1 : 0, hot: id === "moon" ? 1.15 - 1.05 * ss(0.24, 0.62, T) : 0 });
+      if (id === "web" || T > Shows.HIT - 0.01) dots([at(i - 1), at(i), at(i + 1), at(i + 2)], G.c, G.N);
+      push();
+    };
+    if (id === "moon") rocks(-1);
+    if (id === "web") rocks(0);
+    if (F) {
+      if (!noise) puffs();
+      const p = P[_a = "s_" + id] || (P[_a] = prog(QV, F)), all = Object.entries(Shows.PICS[id] || {}).map(([k, src]) => [k, shelf(src)]);
+      if (all.some((a) => !a[1])) {
+        $("wwait").hidden = false;
+        $("wwait").textContent = "Getting the picture…";
+        return;
+      }
+      if (ready) $("wwait").hidden = true;
+      use(p, { f, mid, R, D, T, tm: still ? 3 : performance.now() / 1e3 % 1e3, lite: TIER || small ? 1 : 0 });
+      for (const k in v) {
+        const l = p.u[k] || p.u[k + "[0]"], x = v[k];
+        if (!l) continue;
+        typeof x === "number" ? gl.uniform1f(l, x) : x.length === 3 ? gl.uniform3fv(l, x) : x.length === 9 ? gl.uniformMatrix3fv(l, false, x) : gl.uniform4fv(l, x);
+      }
+      if (p.u["pc[0]"]) gl.uniform3fv(p.u["pc[0]"], Shows.PLC);
+      all.forEach(([k, a], i) => tex(p, k, i + 1, a.t));
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_3D, noise);
+      gl.uniform1i(p.u.N, 0);
+      if (id === "moon" || id === "birth") {
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      } else gl.disable(gl.BLEND);
+      full();
+      push();
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+    }
+    if (id === "moon") rocks(1);
   }
   const ss = (a, b, x) => {
     x = Math.max(0, Math.min(1, (x - a) / (b - a)));
@@ -654,8 +741,12 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
       use(P.dots, base);
       dots([bgs.p, bgs.p, bgs.p, bgs.p], bgs.c, bgs.n);
     }
-    if (id === "nova") {
+    if (Shows.EV[id]) {
+      show(base);
+      bl = SHOW_BL[id];
+    } else if (id === "nova") {
       if (!noise) puffs();
+      if (!P.nova) NOVA();
       const k = photo ? ss(0.7, 0.8, T) : 0, D2 = 9.6 / zoom, close = 4.4 / zoom, DD = close + (D2 - close) * ss(0.2, 0.42, T);
       if (k < 1) {
         gl.blendFunc(gl.ONE, gl.ONE);
@@ -732,7 +823,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
       $("wname").textContent = E.says[n][1] + ".";
       $("wsub").textContent = " " + E.says[n][2] + ".";
     }
-    $("wgo").textContent = DEEP[id] ? "See the photo" : "See a real one";
+    $("wgo").textContent = E.go || (DEEP[id] ? "See the photo" : "See a real one");
     $("wplay").textContent = playing ? "Pause" : T >= 1 ? "Play again" : "Play";
     $("wtime").value = T;
     $("wtime").setAttribute("aria-valuetext", E.says[n][1]);
@@ -751,6 +842,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
   }
   async function go(k) {
     gl || (gl = gc.getContext("webgl2", { antialias: false, alpha: false, powerPreference: TIER ? "default" : "high-performance" }));
+    top_ = 9;
     if (!EV[k]) k = "crash";
     const me = ++run;
     id = k;
@@ -775,7 +867,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
       if (!DATA[k]) {
         ready = false;
         $("wwait").hidden = false;
-        const it = SIM[k]();
+        const it = SIM[k](small || TIER > 0);
         let s;
         while (!(s = it.next()).done) {
           $("wwait").textContent = "Working out the gravity… " + Math.round(s.value * 100) + "%";
@@ -829,11 +921,11 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
       words();
       dirty = true;
     }
-    if (!DEEP[id] && !hands.size && !still && now - idle > 1500 && (playing || id !== "nova")) {
-      yaw += dt * 35e-6;
+    if (!DEEP[id] && id !== "rings" && !hands.size && !still && now - idle > 1500 && (playing || id !== "nova")) {
+      yaw += dt * (id === "holes" ? 16e-6 : 35e-6);
       dirty = true;
     }
-    if (id === "nova" && T < 0.24 && !still) dirty = true;
+    if ((id === "nova" && T < 0.24 || id === "moon" && T < 0.8) && !still) dirty = true;
     document.body.classList.toggle("calm", playing && now - Watch.touched() > 5e3 && now - came > 6e3);
     if (dirty) {
       dirty = false;
@@ -851,7 +943,8 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     const ms = performance.now() - t;
     skyNote("watch " + id + " " + Math.round(ms) + "ms at " + q.toFixed(2));
     quick = ms < 14 ? quick + 1 : 0;
-    const to = ms > 32 ? Math.max(0.3, q * 0.75) : quick > 1 ? Math.min(1, q * 1.25) : q;
+    if (ms > 32 && q > 0.31) top_ = Math.max(0.3, q * 0.75);
+    const to = ms > 32 ? Math.max(0.3, q * 0.75) : quick > 1 ? Math.min(1, top_, q * 1.25) : q;
     if (Math.abs(to - q) > 0.02) {
       q = to;
       quick = 0;
@@ -934,7 +1027,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     words();
   };
   $("wgo").onclick = () => Watch.visit(E.of);
-  $("wchips").replaceChildren(...Object.entries(EV).map(([k, s]) => {
+  $("wchips").replaceChildren(Object.assign(document.createElement("button"), { textContent: "See all", className: "go", onclick: () => Watch.all() }), ...Object.entries(EV).map(([k, s]) => {
     const b = document.createElement("button");
     b.textContent = s.chip;
     b.dataset.id = k;
@@ -942,7 +1035,8 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     return b;
   }));
   new ResizeObserver(size).observe(box);
-  return { EV, visit() {
+  return { EV, all() {
+  }, visit() {
   }, touched: () => 0, set speed(x) {
     speed = x;
   }, show(k) {

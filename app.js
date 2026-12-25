@@ -684,7 +684,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       else wait++;
     }
     const old = Object.keys(used).filter((k) => pics[k]).sort((a, b) => used[a] - used[b]);
-    while (old.length > cap + 3 + (subs.length ? 6 : 0)) drop(old.shift());
+    while (old.length > cap + 3 + (subs.length ? 6 : 0) && used[old[0]] !== now) drop(old.shift());
     return inner();
   }
   function drop(n) {
@@ -770,7 +770,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     }
     if (p.id === "earth") closeUps(O, ro2, sun, now);
     const old = Object.keys(used).filter((q) => pics[q]).sort((a, b) => used[a] - used[b]);
-    while (old.length > cap * 1.25) drop(old.shift());
+    while (old.length > cap * 1.25 && used[old[0]] !== now) drop(old.shift());
   }
   let pClose;
   const SPOTV = SPOTS.earth.map(([a, o]) => {
@@ -2198,15 +2198,17 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     far_();
     dirty = true;
   }
+  const INSIDE = { pillars: ["!deep", "Fly inside"], cliffs: ["!cliffs", "Fly over"], saturn: ["!rings", "Fly through the rings"] };
   function chooseBar() {
+    var _a2;
     $("stops").hidden = $("turn").hidden = !cz;
     $("zgo").hidden = !(cz == null ? void 0 : cz.p);
     $("trip").hidden = !!side;
     $("spots").hidden = !place;
     $("sizes").hidden = !(place == null ? void 0 : place.ref);
     $("home").hidden = (place == null ? void 0 : place.id) !== "earth";
-    $("lhere").hidden = !["moon", "mars", "pillars"].includes(place == null ? void 0 : place.id);
-    $("lhere").textContent = (place == null ? void 0 : place.id) === "pillars" ? "Fly inside" : "Land here";
+    $("lhere").hidden = !["moon", "mars"].includes(place == null ? void 0 : place.id) && !INSIDE[place == null ? void 0 : place.id];
+    $("lhere").textContent = ((_a2 = INSIDE[place == null ? void 0 : place.id]) == null ? void 0 : _a2[1]) || "Land here";
     $("visit").ariaPressed = !!place && mode === "fly";
     $("fly").ariaPressed = !!cz;
     $("find").hidden = mode !== "look" && !side;
@@ -2256,13 +2258,15 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
   Watch.speed = () => speed;
   Watch.touched = () => touched;
   Watch.visit = (id) => goTo(PL[id]);
-  $("watch").onclick = () => {
-    if (mode !== "watch") setMode("watch");
-  };
+  $("watch").onclick = () => gallery("watch");
   let landing = null;
   Land.speed = () => speed;
   Land.touched = () => touched;
-  Land.all = () => gallery();
+  Land.all = () => gallery("land");
+  Watch.all = () => gallery("watch");
+  Ride.all = () => gallery("size");
+  Beam.all = () => gallery("beam");
+  $("find").onclick = () => gallery("find");
   Land.leave = (id) => goTo(PL[id], true);
   function land(id) {
     const s = Land.SITES[id];
@@ -2369,15 +2373,20 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
   Beam.has = Ride.has;
   Beam.visit = Ride.visit;
   Beam.touched = Ride.touched;
-  $("land").onclick = () => {
-    landing = null;
-    if (mode !== "land") setMode("land");
-  };
-  $("lhere").onclick = () => place.id === "pillars" ? see("!deep") : land(place.id === "moon" ? "a11" : "airey");
+  $("land").onclick = () => gallery("land");
+  $("lhere").onclick = () => INSIDE[place.id] ? see(INSIDE[place.id][0]) : land(place.id === "moon" ? "a11" : "airey");
   $("visit").onclick = () => gallery();
   $("explore").onclick = () => {
+    var _a2;
     $("explore").blur();
+    const at_2 = guide ? "trips" : mode === "fly" ? cz ? "fly" : "visit" : mode;
+    for (const b of $("dmenu").querySelectorAll(".menu button")) {
+      if (b.id === at_2) b.ariaCurrent = "location";
+      else b.removeAttribute("aria-current");
+    }
     $("dmenu").showModal();
+    (_a2 = $(at_2)) == null ? void 0 : _a2.focus({ preventScroll: true });
+    $("dmenu").scrollTop = 0;
   };
   $("dmenu").addEventListener("click", (e) => {
     if (e.target === $("dmenu") || e.target.closest("button")) $("dmenu").close();
@@ -2410,9 +2419,10 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     const T = guide.trip, [id, x] = T.s[i];
     guide.i = i;
     guide.t = 0;
-    $("gname").textContent = `${T.n}${/\?$/.test(T.n) ? "" : ","} ${i + 1} of ${T.s.length}.`;
+    $("gname").textContent = `${T.n}${/\?$/.test(T.n) ? "" : ","} ${i + 1} of ${T.s.length}`;
+    $("gnext").style.setProperty("--p", 0);
     $("gsub").textContent = " " + x;
-    $("gnext").textContent = i + 1 < T.s.length ? "Next" : "Another trip";
+    $("gnext").textContent = i + 1 < T.s.length ? "Next stop" : "Pick another trip";
     $("gback").hidden = !i;
     $("guide").hidden = false;
     document.body.classList.add("led");
@@ -2426,69 +2436,119 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
   }
   $("gnext").onclick = () => {
     if (guide.i + 1 < guide.trip.s.length) step(guide.i + 1);
-    else $("dtrips").showModal();
+    else gallery("trips");
   };
   $("gback").onclick = () => step(guide.i - 1);
   $("gend").onclick = endGuide;
-  $("trips").onclick = () => $("dtrips").showModal();
-  $("tlist").replaceChildren(...TRIPS.map((T) => {
-    const b = document.createElement("button"), k = document.createElement("b");
-    k.textContent = T.n;
-    b.append(k, T.x);
-    b.onclick = () => {
-      $("dtrips").close();
+  $("trips").onclick = () => gallery("trips");
+  setInterval(() => {
+    if (!guide) return;
+    const film = mode === "watch", n = film ? Watch.s : null;
+    if (film) $("gsub").textContent = " " + (n.T > 0.15 ? $("wname").textContent + $("wsub").textContent : guide.trip.s[guide.i][1]);
+    const end = guide.i + 1 >= guide.trip.s.length, held = still || document.hidden || document.querySelector("dialog[open]") || performance.now() - touched < 4e3, ok = mode === "fly" ? place && !hop && !glide : film ? n.ready && n.T >= 1 : true;
+    if (!end && !held && ok) guide.t += 0.25 * Math.sqrt(speed);
+    const need = film ? 4 : mode === "land" ? 16 : 11, p = Math.min(1, guide.t / need);
+    $("gnext").style.setProperty("--p", end || still ? 1 : film ? n.ready ? 0.9 * n.T + 0.1 * p : 0 : p);
+    if (p >= 1 && !end) step(guide.i + 1);
+  }, 250);
+  const MORE = "a11 a14 a17 rock airey sajama first spirit deep cliffs rings moon birth nova holes torn crash web look size".split(" ");
+  function pictureOf(el, id) {
+    const s = el.style;
+    if (/^[@!*]/.test(id)) {
+      const k2 = MORE.indexOf(id.slice(1));
+      s.background = `#0d1540 url(thumb/more.webp) ${k2 % 5 / 4 * 100}% ${Math.floor(k2 / 5) / 3 * 100}%/500% 400%`;
+      return el;
+    }
+    const k = PLACES.indexOf(PL[id]), R = Math.ceil(PLACES.length / 10);
+    s.background = k < 0 ? "#0d1540" : `#0d1540 url(thumb/all.jpg) ${k % 10 / 9 * 100}% ${Math.floor(k / 10) / (R - 1) * 100}%/1000% ${R * 100}%`;
+    return el;
+  }
+  function drawn(id) {
+    const e = document.createElement("canvas"), c2 = e.getContext("2d"), m = centre(id, years), E = unit(cross([0, 0, 1], m)), U = cross(m, E), at2 = {};
+    let r = 0.05;
+    e.width = 320;
+    e.height = 200;
+    for (const i of FIG[id].ids) {
+      const v = unit(starAt(S[i], myr())), z = Math.max(0.2, dot(v, m));
+      at2[i] = [-dot(v, E) / z, -dot(v, U) / z];
+      r = Math.max(r, Math.abs(at2[i][0]) / 1.5, Math.abs(at2[i][1]));
+    }
+    const k = 82 / r, q = (i) => [160 + at2[i][0] * k, 100 + at2[i][1] * k];
+    c2.strokeStyle = "#ff9fb0";
+    c2.lineWidth = 2;
+    c2.beginPath();
+    for (const l of FIG[id].l) l.forEach((i, n) => n ? c2.lineTo(...q(i)) : c2.moveTo(...q(i)));
+    c2.stroke();
+    c2.fillStyle = "#fff";
+    for (const i in at2) {
+      c2.beginPath();
+      c2.arc(...q(i), 4, 0, 7);
+      c2.fill();
+    }
+    return e;
+  }
+  const pictured = (o) => {
+    var _a2;
+    return PL[o.go] ? o.go : { "Our whole solar system": "system" }[o.n] || ((_a2 = PLACES.find((p) => p.n === o.n)) == null ? void 0 : _a2.id) || "system";
+  }, ofGroups = (L) => () => L.map(([n, l]) => [n, l.split(" ").map((id) => ({ id, n: id[0] === "@" ? Land.SITES[id.slice(1)].chip : id[0] === "!" ? Watch.EV[id.slice(1)].chip : PL[id].n, pic: id, go: () => {
+    tour = null;
+    tripWords();
+    endGuide();
+    see(id);
+  } }))]), only = (n) => ofGroups(GROUPS.filter((g) => g[0] === n).map((g) => ["", g[1]]));
+  const SCREENS = {
+    places: { h: "Where to?", of: ofGroups(GROUPS), now: () => mode === "land" ? "@" + Land.s.id : mode === "watch" ? "!" + Watch.s.id : place == null ? void 0 : place.id },
+    land: { h: "Where do you want to stand?", of: only("Stand on the ground"), now: () => mode === "land" && "@" + Land.s.id },
+    watch: { h: "What do you want to watch?", of: only("Watch it happen"), now: () => mode === "watch" && "!" + Watch.s.id },
+    trips: { h: "Pick a trip", of: () => [["", TRIPS.map((T, i) => ({ id: "t" + i, n: T.n, x: T.x, pic: T.p, go: () => {
       guide = { trip: T };
       step(0);
-    };
-    return b;
-  }));
-  $("dtrips").onclick = (e) => {
-    if (e.target === $("dtrips")) $("dtrips").close();
+    } }))]], now: () => guide && "t" + TRIPS.indexOf(guide.trip) },
+    size: { h: "How big?", of: () => [["From smallest to biggest", Ride.T.map((o, i) => ({ id: "s" + i, n: o.n, x: o.big, pic: pictured(o), go: () => Ride.pick(i) }))]], now: () => "s" + Ride.at },
+    beam: { h: "How far?", of: () => [["From nearest to farthest", Beam.T.map((o, i) => ({ id: "b" + i, n: o.n, x: o.big, pic: pictured(o), go: () => Beam.pick(i) }))]], now: () => "b" + Beam.at },
+    out: { h: "Zoom out to where?", of: () => [["From nearest to farthest", cz.ways.map((a, i) => {
+      var _a2;
+      return { id: "z" + i, n: a.n, pic: ((_a2 = a.p) == null ? void 0 : _a2.id) || { "Solar system": "system", "Milky Way": "milky", "Galaxy clusters": "web", Everything: "all" }[a.n], go: () => skipTo(i) };
+    })]], now: () => "z" + cz.i },
+    find: { h: "Find a constellation", of: () => {
+      const L = F.filter((f) => f.n !== "Serpens Cauda").sort((a, b) => a.n.localeCompare(b.n)).map((f) => ({ id: f.id, n: f.n, draw: 1, up: upNow(f.id) > 0.05, go: () => choose(f.id) }));
+      return [["In the sky right now", L.filter((o) => o.up)], ["Below the ground right now", L.filter((o) => !o.up)]];
+    }, now: () => chosen }
   };
-  $("done5").onclick = () => $("dtrips").close();
-  setInterval(() => {
-    if (!guide || still || document.hidden || document.querySelector("dialog[open]") || guide.i + 1 >= guide.trip.s.length) return;
-    const ok = mode === "fly" ? place && !hop && !glide : mode === "watch" ? Watch.s.T >= 1 : true;
-    if (ok) guide.t += 0.5 * Math.sqrt(speed);
-    if (guide.t > (mode === "watch" ? 5 : mode === "land" ? 24 : 17) && performance.now() - touched > 9e3) step(guide.i + 1);
-  }, 500);
-  function gallery() {
-    if (!$("all").childElementCount) $("all").replaceChildren(...GROUPS.flatMap(([n, l]) => {
-      const t = document.createElement("h3"), g = document.createElement("div");
-      t.textContent = n;
-      g.className = "grid";
-      g.append(...l.split(" ").map((id) => {
-        if (id[0] === "@" || id[0] === "!") {
-          const q = id.slice(1), g_ = id[0] === "@", b2 = act(g_ ? Land.SITES[q].chip : Watch.EV[q].chip, () => {
+  let screen_ = "";
+  function gallery(kind) {
+    const k = SCREENS[kind] ? kind : "places", X = SCREENS[k];
+    $("dallh").textContent = X.h;
+    if (screen_ !== k || k === "find" || k === "out") {
+      screen_ = k;
+      $("all").replaceChildren(...X.of().flatMap(([n, l]) => {
+        if (!l.length) return [];
+        const t = document.createElement("h3"), g = document.createElement("div");
+        t.textContent = n;
+        t.hidden = !n;
+        g.className = "grid";
+        g.append(...l.map((o) => {
+          const b = act("", () => {
             $("dall").close();
-            tour = null;
-            tripWords();
-            endGuide();
-            see(id);
-          }), m2 = document.createElement("i");
-          m2.style.cssText = `background:#0d1540 url(land/${q}_t.webp) center/cover`;
-          b2.prepend(m2);
-          b2.dataset.id = id;
-          return b2;
-        }
-        const b = act(PL[id].n, () => {
-          $("dall").close();
-          tour = null;
-          tripWords();
-          goTo(PL[id]);
-        }), m = document.createElement("i"), k = PLACES.indexOf(PL[id]), R = Math.ceil(PLACES.length / 10);
-        m.style.cssText = `background:#0d1540 url(thumb/all.jpg) ${k % 10 / 9 * 100}% ${Math.floor(k / 10) / (R - 1) * 100}%/1000% ${R * 100}%`;
-        b.prepend(m);
-        b.dataset.id = id;
-        return b;
+            o.go();
+          }), e = o.draw ? drawn(o.id) : pictureOf(document.createElement("i"), o.pic);
+          b.append(e, o.n);
+          if (o.x) {
+            const x = document.createElement("small");
+            x.textContent = o.x;
+            b.append(x);
+          }
+          b.dataset.id = o.id;
+          return b;
+        }));
+        return [t, g];
       }));
-      return [t, g];
-    }));
-    $("dall").showModal();
+    }
+    if (!$("dall").open) $("dall").showModal();
     let now_ = null;
+    const here2 = X.now();
     for (const b of $("all").querySelectorAll("button")) {
-      const on = b.dataset.id === (mode === "land" ? "@" + Land.s.id : mode === "watch" ? "!" + Watch.s.id : place == null ? void 0 : place.id);
-      if (on) {
+      if (b.dataset.id === here2) {
         b.ariaCurrent = "location";
         now_ = b;
       } else b.removeAttribute("aria-current");
@@ -2498,12 +2558,10 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       now_.scrollIntoView({ block: "center" });
     } else $("dall").scrollTop = 0;
   }
+  for (const [k, id] of [["visit", "pillars"], ["trips", "!birth"], ["watch", "!holes"], ["land", "@airey"], ["look", "*look"], ["size", "*size"], ["beam", "voyager"], ["fly", "milky"]]) pictureOf($(k).querySelector("i"), id);
   $("dice").onclick = () => {
-    const go = PLACES.filter((p) => p !== place && p.id !== "earth");
-    $("dall").close();
-    tour = null;
-    tripWords();
-    goTo(go[Math.floor(Math.random() * go.length)]);
+    const L = [...$("all").querySelectorAll("button:not([aria-current])")].filter((b) => b.dataset.id !== "earth");
+    L[Math.floor(Math.random() * L.length)].click();
   };
   $("done4").onclick = () => $("dall").close();
   $("dall").onclick = (e) => {
@@ -2557,7 +2615,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     }, true);
     bar.addEventListener("dragstart", (e) => e.preventDefault());
   }
-  $("spots").replaceChildren(Object.assign(act("See all", gallery), { className: "go" }), ...PLACES.map((p) => {
+  $("spots").replaceChildren(Object.assign(act("See all", () => gallery()), { className: "go" }), ...PLACES.map((p) => {
     const b = act(p.n, () => {
       tour = null;
       tripWords();
@@ -2566,13 +2624,6 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     b.dataset.id = p.id;
     return b;
   }));
-  $("find").append(...F.filter((f) => f.n !== "Serpens Cauda").sort((a, b) => a.n.localeCompare(b.n)).map((f) => {
-    const o = document.createElement("option");
-    o.value = f.id;
-    o.textContent = f.n;
-    return o;
-  }));
-  $("find").onchange = (e) => choose(e.target.value);
   $("far").oninput = (e) => {
     endTrip();
     glide = null;
@@ -2739,7 +2790,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       a.was = i ? L[i - 1].gap : 1;
     });
     cz.end = (cz.ways.length - 1) * LEG;
-    $("stops").replaceChildren(...cz.ways.map((a, i) => act(a.n, () => skipTo(i))));
+    $("stops").replaceChildren(Object.assign(act("See all", () => gallery("out")), { className: "go" }), ...cz.ways.map((a, i) => act(a.n, () => skipTo(i))));
     cruise(0);
   }
   function cruise(dt) {
@@ -2781,7 +2832,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
       cz.was = cz.i;
       const keep = new Set([PL.earth, PL.moon, ...cz.ways.slice(Math.max(0, i - 1), i + 4).map((a) => a.p)].filter(Boolean).flatMap(needs));
       for (const n in pics) if (!keep.has(n) && pics[n]) drop(n);
-      [...$("stops").children].forEach((b, j) => {
+      [...$("stops").querySelectorAll("button:not(.go)")].forEach((b, j) => {
         b.ariaPressed = j === cz.i;
         if (j === cz.i) roll_($("stops"), b);
       });
@@ -3244,7 +3295,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     } else if (e.key === "+" || e.key === "=") zoom(0.85);
     else if (e.key === "-") zoom(1.18);
   });
-  let soft = [2, 0.8, 0.6, 0.5][TIER], probed = 0, quick = 0;
+  let soft = [2, 0.8, 0.6, 0.5][TIER], probed = 0, quick = 0, top_ = 9;
   const FINEST = [2, 1.6, 1, 0.7][TIER], one = new Uint8Array(4);
   function probe_(now) {
     if (!TIER || now - probed < 700) return false;
@@ -3255,7 +3306,8 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     const ms = performance.now() - t;
     skyNote("frame " + Math.round(ms) + "ms at " + soft.toFixed(1));
     quick = ms < 15 ? quick + 1 : 0;
-    const to = ms > 34 ? Math.max(0.45, soft * 0.75) : quick > 1 ? Math.min(FINEST, soft * 1.3) : soft;
+    if (ms > 34 && soft > 0.46) top_ = Math.max(0.45, soft * 0.75);
+    const to = ms > 34 ? Math.max(0.45, soft * 0.75) : quick > 1 ? Math.min(FINEST, top_, soft * 1.3) : soft;
     if (Math.abs(to - soft) > 0.02) {
       soft = to;
       quick = 0;
