@@ -67,22 +67,11 @@
   const gl = cv.getContext("webgl", { antialias: false, alpha: false });
   cv.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
-    let n = 0;
-    try {
-      n = +sessionStorage.getItem("sky-lost") || 0;
-      sessionStorage.setItem("sky-lost", n + 1);
-    } catch {
-    }
-    const again = () => {
-      if (n < 3) location.reload();
-    };
-    document.hidden ? document.addEventListener("visibilitychange", again, { once: true }) : setTimeout(again, 400);
+    document.hidden ? document.addEventListener("visibilitychange", () => skyLost(true), { once: true }) : skyLost();
   });
-  const tablet = matchMedia("(pointer: coarse)").matches;
-  if (!gl) {
-    $("wait").textContent = "This page needs WebGL, which this browser has turned off.";
-    return;
-  }
+  if (gl.isContextLost()) return skyLost();
+  const TIER = self.SKY_TIER || 0;
+  let gd = 1;
   const SPECK = `vec3 specks(vec3 d){vec3 c=vec3(0.);for(int k=0;k<3;k++){float s=k==0?38.:k==1?75.:130.;vec3 g=d*s,i=floor(g);float r=h3(i+float(k)*31.);if(r>.84){vec3 o=vec3(h3(i+1.7),h3(i+5.1),h3(i+9.3))*.6+.2;float e=length(g-i-o);c+=mix(vec3(1.,.8,.6),vec3(.7,.82,1.),h3(i+3.3))*smoothstep(k==0?.06:k==1?.09:.13,.0,e)*(r-.84)*6.;}}return c;}`;
   const NOISE = `float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -93,6 +82,10 @@ vec4 place(vec3 v){float k=sky>.5?2./(1.+v.z):1./v.z;return vec4((v.xy*k*sc+off)
     const p = gl.createProgram();
     for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
       const o = gl.createShader(t);
+      if (!o) {
+        skyLost();
+        throw Error("graphics lost");
+      }
       gl.shaderSource(o, s);
       gl.compileShader(o);
       if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o));
@@ -261,7 +254,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     gl.uniform2f(p.u.off, off[0], off[1]);
     gl.uniform1f(p.u.sc, sc);
     gl.uniform1f(p.u.sky, mode === "look" ? 1 : 0);
-    if (p.u.dpr) gl.uniform1f(p.u.dpr, dpr);
+    if (p.u.dpr) gl.uniform1f(p.u.dpr, gd);
     if (p.u.R) gl.uniformMatrix3fv(p.u.R, false, flip(M).flat());
   }
   const dusk = () => {
@@ -310,6 +303,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     return a;
   }
   function draw() {
+    self.__at = "at " + ((place == null ? void 0 : place.id) || mode);
     setup();
     const A = at_();
     gl.viewport(0, 0, cv.width, cv.height);
@@ -512,7 +506,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     const sharp = tileName.test(name);
     let im = sharp ? null : new Image();
     const ready2 = () => {
-      const t = gl.createTexture(), max = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), Math.min(w, h) < 600 || tablet && name !== "earth" && !sharp ? 2048 : 4096);
+      const t = gl.createTexture(), max = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), TIER > 1 && !sharp ? 1024 : Math.min(w, h) < 600 || TIER ? 2048 : 4096);
       let src = im;
       if (im.width > max) {
         src = document.createElement("canvas");
@@ -942,7 +936,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     if (o[2] < -k) return;
     pMesh || (pMesh = prog(MESH.v, MESH.f));
     pCast || (pCast = prog(MESH.sv, MESH.sf));
-    const Q = mm(M, flip(stand(p))), Rm = flip(Q).flat(), L = unit(p.rock ? [-0.66, 0.46, -0.6] : [-0.5, 0.62, -0.68]), X = unit(cross([0, 1, 0], L)), Y = cross(L, X), P = p.of && PL[p.of], gd = P ? app(M, unit(add(P.pos, eye(), -1))) : [0, -1, 0];
+    const Q = mm(M, flip(stand(p))), Rm = flip(Q).flat(), L = unit(p.rock ? [-0.66, 0.46, -0.6] : [-0.5, 0.62, -0.68]), X = unit(cross([0, 1, 0], L)), Y = cross(L, X), P = p.of && PL[p.of], gd2 = P ? app(M, unit(add(P.pos, eye(), -1))) : [0, -1, 0];
     const at2 = (u2, n, b, size2, type, off2 = 0, stride = 0) => {
       const a = u2.a(n);
       if (a < 0) return;
@@ -1001,7 +995,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     gl.uniform3fv(u.X, X);
     gl.uniform3fv(u.Y, Y);
     gl.uniform3fv(u.glow, glow);
-    gl.uniform3fv(u.gd, gd);
+    gl.uniform3fv(u.gd, gd2);
     gl.uniform1f(u.rock, p.rock || 0);
     gl.uniform1f(u.mode, s.mode || 0);
     gl.uniform1i(u.im, 0);
@@ -1074,7 +1068,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     gl.uniform2f(k.u.size, w, h);
     gl.uniform2f(k.u.off, off[0], off[1]);
     gl.uniform1f(k.u.sc, sc);
-    if (k.u.px) gl.uniform1f(k.u.px, Math.max(1e-4, len(ro2) / sc / dpr));
+    if (k.u.px) gl.uniform1f(k.u.px, Math.max(1e-4, len(ro2) / sc / gd));
     if (k.u.time) gl.uniform1f(k.u.time, clockS % 3e3);
     if (k.u.opt) gl.uniform1f(k.u.opt, p.id === "moon" ? 2.2 : p.id === "mars" ? 2 : p.look ? p.look : MAPS[p.id] && "mercuryvenusplutoioenceladus".includes(p.id) ? 3 : p.id === "uranus" ? 4 : p.id === "neptune" ? 5 : p.id === "saturn" || p.id === "betel" || p.jet ? 1 : p.tone || 0);
     if (k.u.hf) {
@@ -1101,6 +1095,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     const d = len(add(ANDP, eye(), -1));
     if (d > 2e7 || (place == null ? void 0 : place.id) === "andromeda" && pics.andromeda) return;
     const f = 0.6 * (1 - smooth(4e6, 16e6, d)) * (d > 1e6 ? smooth(3e5, 18e5, D) : 1), k = CLOUD[0], Q = mm(ANDQ, GAL), u = 1350 / D;
+    if (f < 4e-3) return;
     points(pCloud, k.b, 7, [["p", 3, 0], ["c", 3, 3], ["s", 1, 6]]);
     common(pCloud);
     gl.uniformMatrix3fv(pCloud.u.R, false, flip(mm(M, Q)).flat());
@@ -3242,9 +3237,10 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     w = r.width;
     h = r.height;
     dpr = Math.min(2, devicePixelRatio || 1);
-    for (const k of [cv, ov]) {
-      k.width = Math.round(w * dpr);
-      k.height = Math.round(h * dpr);
+    gd = Math.min(dpr, [2, 1.5, 1, 0.7][TIER]);
+    for (const [k, r2] of [[cv, gd], [ov, dpr]]) {
+      k.width = Math.round(w * r2);
+      k.height = Math.round(h * r2);
     }
     dirty = true;
   }

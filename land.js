@@ -10,11 +10,13 @@ const Land = (() => {
     first: { chip: "Perseverance landing, Mars", of: "mars", at: [18.44, 77.45], n: "Jezero Crater, Mars", x: "What Perseverance saw three days after it landed. A lake filled this crater billions of years ago.", face: 0.47, look: -9, span: 360, top: 33.01, bot: -83.5, w: 28672, h: 9279, mid: 8192, marks: [[0.512, 0.322, "Perseverance rover"], [0.356, 0.25, "Crater rim, miles away"], [0.8, 0.45, "Robot arm"]], sky: [[164, 134, 96], [164, 137, 100], [170, 146, 109], [181, 160, 121], [195, 177, 136], [209, 195, 151], [222, 211, 165], [233, 223, 176], [240, 232, 183], [243, 235, 185], [243, 234, 185], [240, 230, 181], [236, 224, 175], [231, 217, 168], [225, 209, 161], [220, 201, 153], [213, 192, 145], [207, 184, 137], [201, 175, 129], [195, 167, 122], [189, 159, 115], [182, 151, 108], [175, 143, 102], [168, 137, 97], [177, 160, 122]] },
     spirit: { chip: "Spirit, Mars", of: "mars", at: [-14.6, 175.53], n: "Gusev Crater, Mars", x: "The Spirit rover parked on this hill for the whole winter of 2006.", face: 0.33, look: -9, span: 360, top: 18.39, bot: -87.47, w: 11174, h: 3286, mid: 8192, marks: [[0.836, 0.53, "Spirit’s solar panels"], [0.296, 0.37, "Trench dug by its stuck wheel"]], sky: [[197, 158, 120], [193, 155, 118], [188, 151, 114], [181, 145, 110], [173, 138, 105], [165, 131, 99], [156, 123, 94], [148, 116, 88], [140, 110, 83], [134, 104, 79], [129, 100, 76], [127, 99, 75], [128, 99, 75], [131, 102, 77], [136, 106, 81], [143, 112, 85], [151, 119, 91], [160, 127, 96], [168, 134, 102], [177, 141, 107], [184, 148, 112], [191, 153, 116], [195, 157, 119], [197, 159, 120], [139, 111, 84]] }
   };
-  const box = $("landv"), gc = $("lgl"), cv = $("lov"), c = cv.getContext("2d"), gl = gc.getContext("webgl", { antialias: false, alpha: false });
+  const box = $("landv"), gc = $("lgl"), cv = $("lov"), c = cv.getContext("2d");
+  let gl;
   let w = 1, h = 1, dpr = 1, foot = 100, on = false, id = null, S = null, yaw = 0, pitch = 0, f = 800, to = null, turning = false, way = 1, last = 0, dirty = true, came = 0, speed = () => 1, P, mesh, lost = false;
   const tex = {};
   const NX = 28, NY = 14;
   function start() {
+    gl || (gl = gc.getContext("webgl", { antialias: false, alpha: false }));
     const sh = (t, s) => {
       const o = gl.createShader(t);
       gl.shaderSource(o, s);

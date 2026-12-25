@@ -35,7 +35,8 @@ const Watch = (() => {
       [0.76, "A glowing ring around the hole", "Telescopes have seen this happen dozens of times"]
     ] }
   };
-  const box = $("watchv"), gc = $("wgl"), gl = gc.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
+  const box = $("watchv"), gc = $("wgl"), TIER = self.SKY_TIER || 0;
+  let gl;
   let w = 1, h = 1, dpr = 1, foot = 100, on = false, id = "crash", E = EV.crash, T = 0, playing = false, yaw = 0.5, pitch = 0.6, zoom = 1, last = 0, dirty = true, came = 0, speed = () => 1, said = -1, ready = false, lost = false, G = null, run = 0, slow = 0, q = 1;
   const DATA = {};
   const lerpAt = (l, t) => {
@@ -311,11 +312,11 @@ float r=sqrt(d),v=0.;for(int i=0;i<3;i++){float a=1.5708+float(i)*1.0472;vec2 u=
       const t = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, t);
       let src = im;
-      const mx = gl.getParameter(gl.MAX_TEXTURE_SIZE);
-      if (im.height > mx) {
+      const mx = Math.min(TIER > 1 ? 2048 : 4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)), big = Math.max(im.width, im.height);
+      if (big > mx) {
         src = document.createElement("canvas");
-        src.height = mx;
-        src.width = Math.round(im.width * mx / im.height);
+        src.height = Math.round(im.height * mx / big);
+        src.width = Math.round(im.width * mx / big);
         src.getContext("2d").drawImage(im, 0, 0, src.width, src.height);
       }
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
@@ -743,6 +744,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     dirty = true;
   }
   async function go(k) {
+    gl || (gl = gc.getContext("webgl2", { antialias: false, alpha: false, powerPreference: TIER ? "default" : "high-performance" }));
     if (!EV[k]) k = "crash";
     const me = ++run;
     id = k;
@@ -838,7 +840,7 @@ precision highp float;in vec2 t;out vec4 o;uniform sampler2D i;uniform vec2 f,mi
     if (!r.width) return;
     w = r.width;
     h = r.height;
-    dpr = Math.min(small ? 1.6 : 1.5, devicePixelRatio || 1);
+    dpr = Math.min(TIER > 1 ? 1 : small ? 1.6 : 1.5, devicePixelRatio || 1);
     gc.width = Math.round(w * dpr * q);
     gc.height = Math.round(h * dpr * q);
     foot = $("watchbar").offsetHeight + 10;
