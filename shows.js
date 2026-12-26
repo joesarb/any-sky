@@ -51,6 +51,37 @@ const Shows = (() => {
       [0.7, "Space ripples", "Drawn extra big here. The first ones we ever felt, in 2015, moved us far less than the width of an atom"],
       [0.88, "One bigger black hole", "It weighs a little less than the two did. The rest became the ripples"]
     ] },
+    fall: { chip: "Fall into a black hole", secs: 88, of: "m87", go: "Visit the real one", look: [0, 0], way: [[0, 0, 34, 0.2, 0.16, 0], [0.14, 0.2, 17, 0.5, 0.13, 0], [0.28, 0.4, 7.5, 0.9, 0.3, 0], [0.42, 0.6, 2.6, 1.3, 0.5, 0], [0.52, 0.7, 1.25, 1.6, 0.55, 0], [0.62, 0.78, 0.8, 1.8, 0.5, 0], [0.78, 0.88, 0.3, 2.2, 0.45, 0], [0.92, 0.96, 0.035, 2.6, 0.42, 0], [1, 1, 0.012, 2.8, 0.4, 0]], says: [
+      [0, "A giant black hole", "Bigger than our whole solar system. We are going in"],
+      [0.13, "It bends light around itself", "The arch over the top is really the back of the glowing ring"],
+      [0.27, "Past the hot gas", "It circles at close to the speed of light"],
+      [0.38, "Time gets strange", "Hover close to the edge for one hour, and years could go by back home"],
+      [0.5, "The point of no return", "Nothing gets back out from here. In one this big, you would not feel a thing"],
+      [0.62, "Inside", "You can still see the stars outside. They can never see you again"],
+      [0.76, "The sky squeezes into a ring", "All the light from outside gets pressed into one thin band around you"],
+      [0.92, "The middle", "Nobody knows what happens here. It is one of the biggest mysteries there is"]
+    ] },
+    dino: { chip: "The asteroid that ended the dinosaurs", secs: 96, of: "eros", go: "Visit an asteroid", look: [0, 0], way: [[0, 0, 46e-4, -0.2, 0.75, "rock"], [0.11, 0.13, 34e-4, -0.42, 0.95, "rock"], [0.2, 0.245, 5e-3, -0.5, 1, "rock"], [0.265, 0.2985, 0.8, -0.3, 0.4, "site"], [0.31, 0.302, 0.55, -0.1, 0.13, "site"], [0.38, 0.33, 0.95, 0.05, 0.16, "site"], [0.47, 0.385, 1.9, 0.15, 0.5, "site"], [0.58, 0.5, 3.1, 0.2, 0.95, 0], [0.7, 0.66, 3, 0.1, 1, 0], [0.84, 0.86, 2.8, 0, 1.02, 0], [1, 1, 2.35, -0.1, 0.98, 0]], says: [
+      [0, "A mountain in space", "66 million years ago, this rock was about 6 miles wide"],
+      [0.1, "Earth is in the way", "It is moving about 20 times faster than a bullet"],
+      [0.21, "Last seconds", "It goes from space to the ground in just a few seconds"],
+      [0.295, "It hits Mexico", "The hole it made is over 100 miles wide. It is still there, buried"],
+      [0.4, "Rock is thrown into space", "It falls back all over the world, and the sky glows hot"],
+      [0.56, "The Sun goes dark", "Dust and smoke block the light for years. Plants die, then the animals that eat them"],
+      [0.72, "Slowly, the sky clears", "Three out of every four kinds of plants and animals are gone"],
+      [0.88, "Life comes back", "A few small dinosaurs made it. We call them birds"]
+    ] },
+    percy: { chip: "Land on Mars with Perseverance", secs: 112, of: "mars", go: "Stand where it landed", land: "first", look: [0, 0], way: [[0, 0, 30, -0.75, 0.5, 0], [0.12, 0.12, 15, -0.35, 0.3, 0], [0.2, 0.2, 13, 0.25, 0.1, 0], [0.3, 0.3, 11.5, 0.75, 0.02, 0], [0.36, 0.36, 34, 0.8, 0.02, 0], [0.39, 0.39, 78, 0.7, 0.06, "chute"], [0.43, 0.43, 38, 0.5, -0.55, "canopy"], [0.455, 0.455, 15, 0.3, 0.5, 0], [0.475, 0.475, 13, 0.2, 1.12, "shield"], [0.51, 0.51, 26, 0.1, 1.2, "shield"], [0.55, 0.55, 24, -0.1, 0.5, 0], [0.6, 0.6, 13, -0.35, 0.12, 0], [0.7, 0.7, 11.5, -0.5, 0.14, "mid"], [0.78, 0.78, 19, -0.3, 0.1, "mid"], [0.845, 0.845, 17, 0, 0.11, "mid"], [0.9, 0.9, 12, 0.25, 0.14, "rover"], [1, 1, 6.6, 0.62, 0.13, "rover"]], says: [
+      [0, "Almost there", "Seven months in space. The rover is folded up inside. This really happened, on February 18, 2021"],
+      [0.11, "It is on its own", "A radio call to Mars takes 11 minutes, so nobody can steer it from home"],
+      [0.19, "The air catches fire", "It hits the sky at 12,000 miles an hour. The shield gets hotter than lava"],
+      [0.36, "Parachute", "As wide as a 7 story building is tall. The stripes hide a secret message: Dare Mighty Things"],
+      [0.455, "The shield drops away", "Now the rover can see the ground. It checks the view against its own map to find a safe spot"],
+      [0.56, "Let go and fire the jets", "The parachute flies off, and eight jets slow the fall"],
+      [0.69, "The sky crane", "It lowers the rover on ropes, so the jets do not blow dust all over it"],
+      [0.845, "Touchdown", "The ropes are cut and the crane flies far away"],
+      [0.92, "Jezero Crater", "A lake filled this place billions of years ago. The rover is looking for signs of tiny ancient life"]
+    ] },
     web: { chip: "The universe grows its web", secs: 88, of: "web", go: "Fly to the web", look: [0, 0], way: [[0, 0, 24, 0.5, 0.3, 0], [0.16, 0.13, 13, 0.7, 0.25, 0], [0.3, 0.34, 20, 1, 0.3, 0], [0.45, 0.6, 17, 1.3, 0.35, 0], [0.6, 0.8, 5.5, 1.7, 0.25, "knot"], [0.74, 0.92, 4.2, 2.4, 0.1, "knot"], [0.86, 0.98, 9, 2.8, 0.25, "knot"], [1, 1, 17, 3.2, 0.3, 0]], says: [
       [0, "After the Big Bang", "Everything was spread out almost perfectly evenly"],
       [0.13, "Gravity starts to pull", "Places with a tiny bit extra pulled in more and more"],
@@ -78,6 +109,66 @@ if(wave>.001){float b=-dot(p,v);vec3 c=p+v*b;float r=length(c),an=atan(c.z,c.x);
 vec3 v0=v;float dark=0.;int n=lite>.5?54:84;float near=1e9;for(int i=0;i<84;i++){if(i>=n)break;vec3 x1=p-a1,x2=p-a2;float d1=length(x1),d2=length(x2);if(d1<r1||(r2>0.&&d2<r2)){dark=1.;break;}float l=min(d1-r1*.8,r2>0.?d2-r2*.8:1e3);if(l>D*1.2&&dot(p,v)>0.)break;float st=clamp(l*.22,.035,2.2);vec3 h1_=cross(x1,v),h2_=cross(x2,v);vec3 a=-1.5*r1*dot(h1_,h1_)*x1/pow(d1,5.);if(r2>0.)a+=-1.5*r2*dot(h2_,h2_)*x2/pow(d2,5.);v+=a*st;p+=normalize(v)*st;v=normalize(v);near=min(near,l);}
 vec3 c=vec3(0);if(dark<.5){float bl=min(.05,length(fwidth(v))*.6);c=sky(v);c=pow(c,vec3(1.25))*1.5/(1.+1.1*dot(c,vec3(.33)))+stars(v,bl*.6)*1.7;}
 o=vec4(c,1.);}`;
+  const FALL = HEAD + SKYF + `uniform float beta,shut,tip,ex,occ;
+vec3 gas(vec3 p,vec3 v,out float a){float r=length(p.xz);a=0.;if(r<2.6||r>12.5)return vec3(0);float an=atan(p.z,p.x),w=5.5/pow(r,1.5),q=0.;for(int k=0;k<2;k++){float ph=fract(tm/9.+float(k)*.5),b=an+w*(ph-.5)*9.*.6;vec2 c=vec2(cos(b),sin(b))*r;float n=n3(vec3(c*.9,r*1.7+float(k)*5.))*.5+n3(vec3(c*2.6,r*5.+float(k)*3.))*.32+n3(vec3(c*.35,r*11.))*.3;q+=n*(1.-abs(ph*2.-1.));}
+float e=smoothstep(2.6,3.4,r)*smoothstep(12.5,6.5,r);a=clamp(e*smoothstep(.22,.78,q)*1.25,0.,1.)*.93;float h=clamp((r-2.8)/7.5,0.,1.);vec3 c=mix(vec3(3.4,2.75,2.1),vec3(1.7,.55,.13),pow(h,.55));vec3 t_=normalize(vec3(-p.z,0,p.x))*sqrt(.5/max(r-1.,.6));float g=1./max(1.-dot(t_,-v),.35);g=mix(1.15,g,occ);return c*pow(g,2.6)*(.3+1.1*q)*pow(3.2/r,.9)*1.5;}
+void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));mat3 I=transpose(R);d=vec3(d.x,d.y*cos(tip)-d.z*sin(tip),d.y*sin(tip)+d.z*cos(tip));vec3 p=I*EY,n=I*d;float r0=length(p);vec3 u0=p/r0;float ca=dot(n,u0);vec3 v=normalize(n+beta*u0);vec3 col=vec3(0);float tr=1.,dark=beta>1.&&1.+beta*ca<=0.?1.:0.;int m=dark>.5?0:lite>.5?70:120;float out_=max(r0*1.25,15.);
+for(int i=0;i<120;i++){if(i>=m){if(r0<1.)dark=1.;break;}float r=length(p),in_=dot(p,v);if(in_<0.&&r<min(1.,r0)*.985){dark=1.;break;}if(r>out_&&in_>0.)break;vec3 h=cross(p,v);float st=clamp(r*(r<4.?.09:.16),1e-4,3.)/max(length(v),1e-4);vec3 a=-1.5*dot(h,h)*p/pow(r,5.);v+=a*st*.5;vec3 q=p+v*st;float r2=length(q);v+=-1.5*dot(h,h)*q/pow(r2,5.)*st*.5;
+if(q.y*p.y<0.){vec3 x=mix(p,q,p.y/(p.y-q.y));float k;vec3 c=gas(x,normalize(v),k);col+=tr*k*c;tr*=1.-k*occ;}p=q;}
+float g=1./max(1.+beta*ca,.12);if(dark<.5){vec3 w=normalize(v);float bl=min(.03,length(fwidth(w))*.6);vec3 c=sky(w);c=pow(c,vec3(1.35))*1.1/(1.+dot(c,vec3(.33)))+stars(w,bl*.6)*1.7;c*=mix(vec3(1.,.55,.3),vec3(.8,.92,1.25),clamp(g-.4,0.,1.));col+=tr*c;}
+col*=clamp(pow(g,1.6),.1,1.9)*ex;o=vec4(col*(1.-shut),1.);}`;
+  const DINO = HEAD + SKYF + `uniform sampler2D map;uniform vec3 ro,sun;uniform mat3 G;uniform float rk,air,age,ejh,ejr,heat,soot,dead,hot;
+float rock(vec3 p){float l=length(p);vec3 q=p/l;vec3 z=p*vec3(1.,1.22,.92);float s=length(z)-(.66+.6*(n3(q*1.7+3.)-.2)+.17*(n3(q*4.3+9.)-.4));for(int i=0;i<3;i++){float k=i==0?2.1:i==1?4.2:8.;vec3 c=q*k+float(i)*7.,b=floor(c);float m=1.;for(int j=0;j<8;j++){vec3 o_=b+vec3(j&1,j>>1&1,j>>2);vec3 h=o_+.25+.5*vec3(h1(o_+.5),h1(o_+1.5),h1(o_+2.5));m=min(m,length(c-h)/(.35+.3*h1(o_+4.5)));}s+=(.12*smoothstep(1.,.2,m)-.035*exp(-pow((m-1.02)/.16,2.)))/k*1.35;}return s*.62;}
+vec3 earth(vec3 p,vec3 d,out float sea){vec3 n=G*p;vec2 uv=vec2(atan(n.x,n.z)/6.28318+.5,acos(clamp(n.y,-1.,1.))/3.14159);vec3 c=pow(textureLod(map,uv,0.).rgb,vec3(2.1));sea=smoothstep(.0,.05,c.b-max(c.r,c.g)*.95);float l=dot(c,vec3(.3,.5,.2));vec3 bare=mix(vec3(.16,.10,.06),vec3(.3,.22,.15),clamp(l*3.,0.,1.));return mix(c,bare,dead*(1.-sea));}
+void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));mat3 I=transpose(R);vec3 e=I*EY;d=I*d;vec3 col=(sky(d)*.8+stars(d,.0006))*(1.-hot*.8);float end=1e9;vec3 S=vec3(0,1,0);
+vec2 b=ball(e,d,1.);float bb=dot(e,d),im=sqrt(max(0.,dot(e,e)-bb*bb));bool hitE=b.x>0.&&b.x<1e8;
+if(hitE){end=b.x;vec3 p=e+d*b.x,n=p;float sea;vec3 c=earth(p,d,sea);float l=dot(n,sun),day=smoothstep(-.08,.25,l);float cth=acos(clamp(n.y,-1.,1.));
+ vec3 q=p*2.6+vec3(tm*.004,0,0);float cn=fb(q+fb(q*1.7)*1.6),cl=smoothstep(.485,.66,cn+(n3(p*19.+cn*4.)-.5)*.15+(n3(p*47.)-.5)*.09)*(.6+.4*n3(p*9.));float band=smoothstep(ejr+.12,ejr-.18,cth+(cn-.5)*.5);cl*=1.-band*heat*.95;
+ c=mix(c*1.95,c*vec3(.55,.75,1.)*1.25,sea);vec3 g=c*max(l,0.)*(1.-.55*band*heat);if(sea>.1)g+=vec3(1.,.9,.75)*pow(max(dot(reflect(d,n),sun),0.),50.)*.7*sea*(1.-soot);g=mix(g,vec3(1.)*max(l+.05,0.)*1.05,cl*(1.-soot)*.9);
+ g*=1.-soot*.93;float sm=.45+.9*fb(p*3.4+vec3(tm*.012,3.,0.)+fb(p*2.)*2.);g=mix(g,vec3(.085,.06,.045)*sm*(.12+max(l+.15,0.))*1.5,soot);
+ // hot ground spreading out from the hole, then the whole sky glowing as the rock falls back
+ float w1=n3(p*24.)*.6+n3(p*61.)*.4;float hole=smoothstep(.028,.016,cth+(w1-.5)*.01)*hot;g+=vec3(4.,1.2,.2)*hole*(.5+w1)+vec3(3.,.7,.1)*exp(-cth*cth/(.0025+ejr*ejr*.12))*hot*hot*.8;
+ float fire=pow(fb(p*5.+vec3(0,tm*.05,0)),2.2)*2.4+pow(max(0.,1.-abs(n3(p*31.+tm*.1)*2.-1.)),7.)*.7;g+=vec3(1.5,.27,.025)*fire*fire*1.5*band*heat+vec3(.22,.045,.008)*band*heat;
+ col=g;float rim=pow(1.-max(dot(n,-d),0.),3.2);col+=mix(vec3(.22,.45,1.),vec3(.7,.3,.12),clamp(soot+heat*.7,0.,1.))*rim*(day*.85+heat*band*.6)*(1.-soot*.6);}
+else if(bb<0.){float x=im-1.;vec3 cp=normalize(e-d*bb);float l=smoothstep(-.25,.35,dot(cp,sun));col+=mix(vec3(.2,.45,1.),vec3(.8,.3,.1),clamp(soot+heat*.7,0.,1.))*exp(-x*42.)*(l+heat*.7)*(1.-soot*.5);}
+// the curtain of rock thrown up
+if(ejh>.002){float H=ejh*1.35;vec2 z=ball(e-S*.98,d,H*1.5+.05);float a0=max(z.x,0.),a1=min(z.y,end);if(a1>a0&&z.x<1e8){int n=lite>.5?36:64;float st=(a1-a0)/float(n),x=a0+st*dith(),tr=1.;vec3 ac=vec3(0);for(int i=0;i<64;i++){if(i>=n||tr<.02)break;vec3 p=e+d*x;float r=length(p),h=r-1.,th=acos(clamp(p.y/r,-1.,1.));if(h<H&&h>0.){float hh=h/H;vec3 np=vec3(p.x,p.y*.55-age*3.,p.z)/(.12+ejh*.75);float no=fb(np*3.2),fine=n3(np*15.);float rad=.022+.17*ejh+H*(.62*pow(hh,1.25));float wd=(.018+.10*ejh)*(.7+hh*.9);float k=exp(-pow((th-rad-(no-.5)*.45*ejh)/wd,2.));k*=smoothstep(1.,.55,hh+(no-.5)*.8)*smoothstep(.28,.62,no*.75+fine*.3);float core=exp(-pow(th/(.02+.10*ejh),2.))*smoothstep(1.,.1,hh*1.25+(no-.5)*.6)*.9;k=k*1.5+core;
+  if(k>.004){float T_=clamp(1.25-hh*1.05-age*1.6+(fine-.5)*.5,0.,1.);vec3 g=vec3(.30,.22,.17)*(.25+.85*clamp(dot(normalize(vec3(p.x,.25,p.z)),sun)*.5+.55,0.,1.))+vec3(3.6,1.05,.16)*T_*T_*(.5+hot)+vec3(1.4,1.1,.6)*pow(T_,6.)*2.;float dn=k*9./(.05+ejh);tr*=exp(-dn*st);ac+=tr*dn*st*g;}}x+=st;}col=col*tr+ac;}
+ float s2=dot(S*1.01-e,d);float g2=length(cross(e-S*1.01,d));if(s2>0.)col+=vec3(1.,.8,.55)*hot*hot*(.0016/(g2*g2+.0004)+.05/(g2+.05));}
+// the rock itself, at its true size
+if(rk>0.){vec2 z=ball(ro/rk,d,1.25);if(z.x<1e8&&z.y>0.){float u=max(z.x,0.);bool h=false;vec3 q0=ro/rk;for(int i=0;i<48;i++){float m=rock(q0+d*u);if(m<.0025){h=true;break;}u+=m;if(u>z.y)break;}if(h){vec3 p=q0+d*u;vec2 q=vec2(.007,0);vec3 n=normalize(vec3(rock(p+q.xyy)-rock(p-q.xyy),rock(p+q.yxy)-rock(p-q.yxy),rock(p+q.yyx)-rock(p-q.yyx)));n=normalize(n+(vec3(n3(p*21.),n3(p*21.+7.),n3(p*21.+13.))-.5)*.42+(vec3(n3(p*55.),n3(p*55.+7.),n3(p*55.+13.))-.5)*.3);float l=max(dot(n,sun),0.);float al=.5+.7*fb(p*6.);col=vec3(.34,.30,.26)*al*l*2.3+vec3(.05,.08,.13)*max(-dot(n,normalize(ro)),0.)*.35*al;col+=vec3(3.,1.1,.25)*air*(.4+1.6*pow(1.-max(dot(n,-d),0.),2.)+l*.5);}}
+ float g=length(cross(ro,d))/rk;if(air>0.&&dot(-ro,d)>0.)col+=vec3(2.6,1.1,.35)*air*(.5/(g*g*.3+.4));}
+o=vec4(col,1.);}`;
+  const MARSG = HEAD + SKYF + `precision highp sampler2DShadow;uniform sampler2D map,j1,j2,j3,j4,jh;uniform sampler2DShadow sh;uniform vec3 sun,Lo,stg;uniform mat3 Lm,G;uniform float h,far_,down,low;
+const float RP=3389500.;
+vec3 air(vec3 d){float a=dot(normalize(d.xz+1e-5),normalize(sun.xz))*.5+.5,g=max(dot(d,sun),0.);vec3 lo=mix(vec3(.36,.225,.12),vec3(.80,.60,.34),a*a*a),hi=mix(vec3(.20,.125,.07),vec3(.36,.25,.15),a);return mix(lo,hi,smoothstep(0.,.75,max(d.y,0.)))+vec3(.9,.85,.8)*pow(g,38.)*.35+vec3(1.,.97,.95)*pow(g,900.)*4.;}
+vec3 L_(vec3 c){return pow(c,vec3(2.2));}
+void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));mat3 I=transpose(R);vec3 e=I*EY;d=I*d;float H=max(h+e.y,.3),b=d.y*(RP+H),c0=2.*RP*H+H*H,q_=b*b-c0,thin=exp(-H/11000.);vec3 A=air(d),col;float el=degrees(asin(clamp(d.y,-1.,1.)));
+float az=(atan(d.x,-d.z)-atan(sun.x,-sun.z))/6.28318+.385;vec3 strip=L_(textureLod(jh,vec2(az,clamp((4.-el)/9.,.03,.98)),0.).rgb)*vec3(1.1,1.,.95);float sw=(1.-smoothstep(60.,420.,H));
+if(b<0.&&q_>0.){float t_=c0/(-b+sqrt(q_));vec3 p=e+d*t_;vec3 n=normalize(vec3(p.x,RP+H+d.y*t_,p.z));float a=far_/RP;vec3 s_=vec3(n.x*cos(a)+n.y*sin(a),n.y*cos(a)-n.x*sin(a),n.z);vec2 o_=t_<4e4?p.xz+vec2(far_,0.):s_.xz*RP;
+ vec3 m=G*s_;vec3 c=L_(textureLod(map,vec2(atan(m.x,m.z)/6.28318+.5,acos(clamp(m.y,-1.,1.))/3.14159),0.).rgb);float ft=t_*fwidth(d.x+d.y)*.5;
+ if(s_.y>.5){vec2 u=o_/1600e3;float w=smoothstep(.5,.40,max(abs(u.x),abs(u.y)));vec3 g=L_(texture(j1,u+.5).rgb);c=mix(c,g*1.15,w);u=o_/50e3;w=smoothstep(.41,.33,max(abs(u.x),abs(u.y)));g=L_(texture(j2,u+.5).rgb);c=mix(c,g*1.35,w);u=o_/8e3;w=smoothstep(.5,.4,max(abs(u.x),abs(u.y)));g=L_(texture(j3,u+.5).rgb);c=mix(c,g*1.55,w);}
+ float l=dot(c,vec3(.4,.4,.2));c=mix(c,vec3(1.62,.86,.46)*l,.72)*1.18;
+ if(t_<3e4){vec2 z=o_;float k=0.,w=smoothstep(3e4,3e3,t_);k+=(n3(vec3(z/70.,1.))-.5)*.5+(n3(vec3(z/19.,5.))-.5)*.5*smoothstep(8e3,1500.,t_)+(n3(vec3(z/5.,9.))-.5)*.5*smoothstep(2500.,500.,t_);c*=1.+k*w*.9;}
+ float nr=smoothstep(700.,90.,t_);if(nr>0.){mat2 r_=mat2(.8,.6,-.6,.8);vec3 g=L_(texture(j4,o_/4.2).rgb),g2=L_(texture(j4,r_*o_/9.7+.3).rgb),g3=L_(texture(j4,r_*r_*o_/31.).rgb);float mx=smoothstep(.35,.65,n3(vec3(o_/6.5,3.)));g=mix(g,g2,mx);g=mix(g,g3,smoothstep(20.,120.,t_)*.7);g*=.8+.45*n3(vec3(o_/2.7,7.))*2.*.5+.25*(n3(vec3(o_/14.,2.))-.5);c=mix(c,g*2.6,nr*.94);}
+ float lit=smoothstep(-.1,.5,dot(n,sun)),s=1.;
+ if(t_<400.&&down>-90.){vec3 l3=Lm*(p-Lo)/3.4;if(max(abs(l3.x),abs(l3.y))<.97&&l3.z<0.){float k=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)k+=texture(sh,vec3((l3.xy+vec2(i,j)*(.0016+.0008*length(l3)))*.5+.5,.5-max(l3.z,-1.95)*.25-.003));s=k/25.;}
+  vec3 v=p-stg;float dz=dot(v,sun);vec3 x=v-sun*dz;s*=1.-.62*smoothstep(1.7+.02*abs(dz),.5,length(x*vec3(1.,1.4,1.)))*step(dz,0.)*smoothstep(90.,10.,-dz);float cl=p.y-Lo.y+1.15;vec2 w=(p.xz-Lo.xz)/vec2(1.45,1.45);c*=1.-.6*smoothstep(1.35,.25,length(w))*smoothstep(-1.6,0.,cl+.0);}
+ c*=lit*mix(.30,1.,s)*mix(vec3(.9,.8,.75),vec3(1.),s);
+ float mass=min(t_,11000.*(1.-thin)/max(-d.y,.004)+1.),tau=mass/62000.;vec3 fg=mix(vec3(.44,.28,.16),vec3(.62,.44,.25),dot(normalize(d.xz+1e-5),normalize(sun.xz))*.5+.5);c=mix(fg*lit,c,exp(-tau));c+=vec3(.35,.2,.1)*pow(1.-max(dot(n,-d),0.),5.)*(1.-thin)*lit*.6;
+ col=mix(c,strip,sw*smoothstep(-4.7,-2.2,el));
+}else{float hm=b>0.?H:max(0.,(c0-b*b)/(2.*RP));float tau=b>0.?thin*1.1/(max(d.y,0.)+.157):exp(-hm/10500.)*7.;vec3 sp=(sky(d)*.8+stars(d,.0006))*(1.-smoothstep(45e3,12e3,H));float lit=1.;col=sp*exp(-tau*1.6)+A*(1.-exp(-tau))*mix(.85,1.,thin);col+=vec3(.25,.4,.6)*exp(-pow((hm-42000.)/9000.,2.))*.05*step(b,0.)*(1.-thin);
+ col=mix(col,strip,sw*exp(-max(el-3.4,0.)/6.));}
+o=vec4(col,1.);}`;
+  const MARSO = HEAD + `uniform float burn,jets,h,dust,aged;uniform vec3 stg,sun;uniform mat3 A;
+void main(){vec3 d=normalize(vec3((t*2.-1.-mid)/f,-1.));mat3 I=transpose(R);vec3 e=I*EY;d=I*d;vec3 col=vec3(0);float al=0.;
+if(burn>.002){vec3 E=transpose(A)*e,q=transpose(A)*d;vec2 z=ball(E-vec3(0,5.5,0),q,8.5);if(z.x<1e8&&z.y>0.){int n=lite>.5?34:60;float a0=max(z.x,0.),st=(z.y-a0)/float(n),x=a0+st*dith();for(int i=0;i<60;i++){if(i>=n)break;vec3 p=E+q*x;float r=length(p.xz);if(p.y>-.85&&p.y<2.35&&r<2.3*(1.-max(p.y,0.)*.31)&&!(p.y<0.&&p.y<-(2.25-r)*.364))break;float a=atan(p.z,p.x);
+  float sf=-1.12+.085*r*r,cap=exp(-pow((p.y-sf-.12)/(.17+.05*r),2.))*smoothstep(3.5,2.3,r);float fl=n3(vec3(p.x*1.6,p.y*.55-tm*13.,p.z*1.6))*.6+n3(vec3(p.x*4.3,p.y*.9-tm*21.,p.z*4.3))*.4;
+  float wy=p.y-.1,wr=2.55+.10*wy-.02*wy*wy*.6,wake=wy>-.6?exp(-pow((r-wr)/(.24+.13*max(wy,0.)),2.))*smoothstep(-.6,.2,wy)*exp(-max(wy,0.)*.17):0.;float in_=wy>2.?smoothstep(wr,.2,r)*exp(-(wy-2.)*.22)*smoothstep(2.,3.6,wy)*.55:0.;
+  wake*=smoothstep(.36,.72,fl)*2.1;in_*=smoothstep(.34,.75,fl)*1.6;col+=st*burn*(cap*(vec3(3.4,2.3,1.25)*(1.4-.2*r)+vec3(.9,.4,1.1)*.4)+wake*mix(vec3(3.1,1.15,.30),vec3(1.5,.35,.42),clamp(wy*.16,0.,1.))+in_*vec3(1.6,.45,.28));x+=st;}al=clamp(dot(col,vec3(.22)),0.,.85);}}
+if(jets>.01){for(int k=0;k<8;k++){float a=.7854+float(k/2)*1.5708,s=(k&1)==0?-1.:1.;vec3 c=vec3(cos(a),0,sin(a)),n=vec3(c.x*1.95-c.z*.2*s,.3,c.z*1.95+c.x*.2*s)+stg,l=normalize(vec3(c.x*.30,-.95,c.z*.30));n+=l*.58;vec3 w=n-e;float dl=dot(d,l),den=max(1.-dl*dl,.02),u=(dl*dot(w,d)-dot(w,l))/den;u=clamp(u,0.,7.);vec3 p=n+l*u;float x=max(dot(p-e,d),0.),g=length(e+d*x-p),wd=.10+u*.115;float di=.75+.25*cos(u*9.);col+=jets*exp(-g*g/(wd*wd))*(vec3(.62,.62,.72)*.13*exp(-u*.6)+vec3(1.3,.9,.6)*exp(-u*2.8)*di);}}
+if(dust>.01){float gy=-h,a0=0.,a1=60.;float top=5.5;if(abs(d.y)>1e-4){float x0=(gy-e.y)/d.y,x1=(gy+top-e.y)/d.y;a0=max(a0,min(x0,x1));a1=min(a1,max(x0,x1));}else if(e.y>gy+top)a1=-1.;if(a1>a0){int n=lite>.5?18:32;float st=(a1-a0)/float(n),x=a0+st*dith(),tr=1.;vec3 ac=vec3(0);for(int i=0;i<32;i++){if(i>=n||tr<.03)break;vec3 p=e+d*x;vec2 g=p.xz-stg.xz*.35;float r=length(g),y=p.y-gy;vec2 u=g/max(r,.01);float ph=tm*2.2*(1.-aged*.8);float k1=n3(vec3(u*3.2+4.,r*.42-ph)+y*.3),k2=n3(vec3(g*.6-u*ph*1.6,y*1.1-ph*.4)),k3=n3(vec3(g*1.9-u*ph*2.4,y*2.+ph));float no=k1*.4+k2*.4+k3*.2;float ho=.35+r*.12+aged*1.5;float de=smoothstep(.40,.72,no+.10*dust)*exp(-y/ho)*smoothstep(1.2,4.5,r)*smoothstep(26.,9.,r)*smoothstep(1.,7.,x)*dust;tr*=exp(-de*st*.55);ac+=tr*de*st*.55*vec3(.62,.40,.23)*(.75+.5*max(dot(d,sun),0.));x+=st;}col+=ac;al=max(al,1.-tr);}}
+o=vec4(col,al);}`;
   const RINGS = HEAD + SKYF + `uniform sampler2D sat,ring;uniform vec3 eye,sun,ride;uniform mat3 V;uniform float ice,hgt;
 vec4 rg(float r){float u=(r-1.11)/(2.37-1.11);vec4 k=u<0.||u>1.?vec4(0):texture(ring,vec2(u,.5));return vec4(pow(k.rgb,vec3(1.7)),k.a);}
 float rock(vec3 p,float s,float k){return length(p)-s*(.66+.5*(n3(p/s*1.5+k*31.)-.2)+.07*n3(p/s*4.5+k*17.));}
@@ -366,11 +457,14 @@ precision highp float;in vec3 C;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1
     const c0 = [cell_ % G + 0.5, (cell_ / G | 0) % G + 0.5, (cell_ / G / G | 0) + 0.5], knot = c0.map((v) => (v - H) / G * 24);
     return { N, K, SC: 24, KEY, col, knot };
   }
-  function spot(n, T, G) {
+  function spot(n, T, G, id) {
+    if (id === "percy") return Craft.spot(n, T);
     if (!n) return [0, 0, 0];
     if (n === "theia") return theia(T).p;
     if (n === "hit") return [0.75, 0.22, 0.25];
     if (n === "moon") return moonAt(T);
+    if (n === "site") return [0, 1.02 + 0.3 * ss(HITD, HITD + 0.06, T), 0];
+    if (n === "rock") return rock_(T);
     if (n === "knot") return (G == null ? void 0 : G.knot) || [0, 0, 0];
     if (n.startsWith("pl")) {
       const i = +n[2], a = orb(i, T);
@@ -382,6 +476,28 @@ precision highp float;in vec3 C;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1
     }
     return [0, 0, 0];
   }
+  const edge_ = (r) => {
+    if (r >= 1) return 0;
+    const b = 1 / Math.sqrt(r);
+    let lo = 0, hi = Math.PI / 2;
+    for (let i = 0; i < 24; i++) {
+      const m = (lo + hi) / 2;
+      r * Math.sin(m) > 2.598 * (1 - b * Math.cos(m)) ? lo = m : hi = m;
+    }
+    return lo;
+  };
+  const HITD = 0.3, INW = [0.25, 0.85, 0.46].map((v) => v / Math.hypot(0.25, 0.85, 0.46)), rock_ = (T) => {
+    const k = 34 * Math.max(0, 1 - T / HITD) ** 2.6;
+    return [INW[0] * k, 1 + INW[1] * k, INW[2] * k];
+  };
+  const GEO = (() => {
+    const la = 21.3 * Math.PI / 180, lo = -89.5 * Math.PI / 180, S = [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)], N = [-Math.sin(la) * Math.sin(lo), Math.cos(la), -Math.sin(la) * Math.cos(lo)], E = [Math.cos(lo), 0, -Math.sin(lo)];
+    return [...E, ...S, ...N.map((v) => -v)];
+  })();
+  const JEZ = (() => {
+    const la = 18.4447 * Math.PI / 180, lo = 77.4508 * Math.PI / 180, S = [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)], N = [-Math.sin(la) * Math.sin(lo), Math.cos(la), -Math.sin(la) * Math.cos(lo)], E = [Math.cos(lo), 0, -Math.sin(lo)];
+    return [...E, ...S, ...N.map((v) => -v)];
+  })();
   const orb = (i, T) => 1.3 + i * 2.4 + T * 30 / PLR[i] ** 1.5 * 0.55;
   const FLY = [[0, -1.1, 1.25, 4.3, -0.05, -0.28, -1], [0.2, 0.5, 0.62, 3.1, -0.25, -0.26, -1], [0.36, 1.25, 0.13, 1.75, -0.62, -0.1, -1], [0.46, 1.3, 0.012, 1.28, -0.75, 0.02, -1], [0.56, 1.3, 6e-4, 1.2, -0.78, 0.05, -1], [0.72, 1.3, -6e-4, 1.14, -0.8, 0.1, -1], [0.84, 1.45, -0.1, 1.4, -0.7, 0.12, -1], [1, 1.75, -0.95, 3.1, -0.46, 0.27, -1], [1.14, 3.9, -0.55, 1.1, -1, 0.12, -0.42], [1.3, 2.7, 0.78, -3.7, -0.56, -0.17, 0.82]];
   function fly(t) {
@@ -393,9 +509,18 @@ precision highp float;in vec3 C;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1
     };
     return [1, 2, 3, 4, 5, 6].map(one);
   }
-  const FRAG = { holes: HOLES, rings: RINGS, moon: MOON, birth: BIRTH }, PICS = { holes: { way: "skyway.webp" }, rings: { way: "skyway.webp", sat: "saturn.jpg", ring: "rings_z.png" }, moon: { lun: "moon.jpg" } }, SUNR = [-0.5, 0.34, 0.8], SUNM = [-0.55, 0.35, 0.76];
+  const FRAG = { percy: MARSG, fall: FALL, dino: DINO, holes: HOLES, rings: RINGS, moon: MOON, birth: BIRTH }, PICS = { percy: { way: "skyway.webp", map: "mars.jpg", j1: "jez1.webp", j2: "jez2.webp", j3: "jez3.webp", j4: "jez4.webp", jh: "jezh.webp" }, fall: { way: "skyway.webp" }, dino: { way: "skyway.webp", map: "earth.jpg" }, holes: { way: "skyway.webp" }, rings: { way: "skyway.webp", sat: "saturn.jpg", ring: "rings_z.png" }, moon: { lun: "moon.jpg" } }, SUNR = [-0.5, 0.34, 0.8], SUNM = [-0.55, 0.35, 0.76];
   const PLR = [0.62, 0.86, 1.12, 1.4, 2, 2.65, 3.25, 3.8], PLS = [0.032, 0.05, 0.053, 0.04, 0.17, 0.135, 0.09, 0.088], PLC = [0.62, 0.56, 0.5, 0.95, 0.8, 0.5, 0.28, 0.5, 0.95, 0.9, 0.4, 0.2, 0.95, 0.72, 0.48, 0.95, 0.82, 0.52, 0.55, 0.88, 0.95, 0.28, 0.45, 1];
   function values(id, T, c) {
+    if (id === "percy") {
+      const C = Craft, h = C.high(T), o = T > C.AT.cut ? C.flyOff(T) : [0, 0, 0];
+      return { h, far_: C.away(T), sun: C.SUN, G: JEZ, Lm: C.Lm, Lo: C.roverAt(T), stg: o, down: T > C.AT.free ? 0 : -99, burn: ss(0.165, 0.215, T) * (1 - ss(0.29, 0.345, T)), jets: ss(C.AT.free + 4e-3, C.AT.free + 0.012, T), dust: 0.75 * ss(26, 11, h) * (1 - 0.75 * ss(0.862, 0.885, T)) * (1 - ss(0.885, 0.95, T)), aged: ss(0.86, 0.95, T), A: C.axis(T) };
+    }
+    if (id === "fall") return { beta: Math.min(9, Math.sqrt(1 / c.D)), occ: ss(0.75, 1.3, c.D), shut: ss(0.93, 0.975, T), tip: -edge_(c.D) * ss(1, 0.5, c.D), ex: 1 - 0.72 * ss(20, 7, c.D) * ss(1, 2.2, c.D) - 0.2 * ss(1.2, 0.5, c.D) };
+    if (id === "dino") {
+      const a = Math.max(0, T - HITD), p = rock_(T), hit = T >= HITD, R = c.R, e = c.EY, E = [0, 1, 2].map((j) => R[j * 3] * e[0] + R[j * 3 + 1] * e[1] + R[j * 3 + 2] * e[2]), off = c.near ? [0, 1, 2].map((j) => R[j * 3 + 2] * c.D0) : E.map((v, j) => v - p[j]), s = Math.hypot(-0.45, 0.62, 0.64);
+      return { ro: off, rk: hit ? 0 : 78e-5, air: ss(0.2875, 0.2925, T) * (hit ? 0 : 1), age: a, sun: [-0.45 / s, 0.62 / s, 0.64 / s], G: GEO, hot: hit ? Math.exp(-a * 22) * ss(0, 6e-4, a) + 0 : 0, ejh: hit ? 0.62 * (1 - Math.exp(-a * 17)) * (1 - ss(0.12, 0.2, a)) : 0, ejr: a * 21, heat: ss(0.035, 0.09, a) * (1 - ss(0.14, 0.24, a)), soot: 0.97 * ss(0.12, 0.24, a) * (1 - ss(0.36, 0.6, a)), dead: ss(0.1, 0.2, a) * (1 - ss(0.5, 0.68, a)) };
+    }
     if (id === "holes") {
       const M = 0.655, two = T < M, s = Math.max(1e-4, 1 - T / M), a = two ? 0.95 + 8.4 * s ** 0.42 : 0, ph = 44 * (1 - s ** 0.625) + (two ? 0 : 0), r1 = 0.62, r2 = 0.5, q = r2 / (r1 + r2), late = T - M;
       return { a1: two ? [a * q * Math.cos(ph), 0, a * q * Math.sin(ph)] : [0, 0, 0], a2: two ? [-a * (1 - q) * Math.cos(ph), 0, -a * (1 - q) * Math.sin(ph)] : [0, 0, 0], r1: two ? r1 : 1.06 + 0.1 * Math.exp(-late * 40) * Math.cos(late * 260), r2: two ? r2 : 0, wave: two ? 0.35 * ss(0.35, M, T) : 1.25 * (1 - ss(0.85, 1, T)), front: two ? 3 : 3 + late * 52 };
@@ -423,5 +548,5 @@ precision highp float;in vec3 C;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1
     }
     return {};
   }
-  return { EV, SIM: { moon, web }, FRAG, PICS, PLC, DUST, DOTF, values, spot, ss, HIT };
+  return { EV, OVER: MARSO, SIM: { moon, web }, FRAG, PICS, PLC, DUST, DOTF, values, spot, ss, HIT };
 })();

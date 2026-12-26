@@ -2303,7 +2303,7 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
   let event_ = null;
   Watch.speed = () => speed;
   Watch.touched = () => touched;
-  Watch.visit = (id) => goTo(PL[id]);
+  Watch.visit = (id, on) => on ? see("@" + on) : goTo(PL[id]);
   $("watch").onclick = () => gallery("watch");
   let landing = null;
   Land.speed = () => speed;
@@ -2513,12 +2513,12 @@ c+=mix(vec3(.42,.48,.80),vec3(.95,.74,.66),cl*cl*.8)*band*.43*milky;if(extra>.01
     $("gnext").style.setProperty("--p", end || still ? 1 : film ? n.ready ? 0.9 * n.T + 0.1 * p : 0 : p);
     if (p >= 1 && !end) step(guide.i + 1);
   }, 250);
-  const MORE = "a11 a14 a17 rock airey sajama first spirit deep cliffs rings moon birth nova holes torn crash web look size".split(" ");
+  const MORE = "a11 a14 a17 rock airey sajama first spirit deep cliffs percy rings fall dino moon birth nova holes torn crash web look size".split(" ");
   function pictureOf(el, id) {
     const s = el.style;
     if (/^[@!*]/.test(id)) {
       const k2 = MORE.indexOf(id.slice(1));
-      s.background = `#0d1540 url(thumb/more.webp) ${k2 % 5 / 4 * 100}% ${Math.floor(k2 / 5) / 3 * 100}%/500% 400%`;
+      s.background = `#0d1540 url(thumb/more.webp) ${k2 % 5 / 4 * 100}% ${Math.floor(k2 / 5) / 4 * 100}%/500% 500%`;
       return el;
     }
     const k = PLACES.indexOf(PL[id]), R = Math.ceil(PLACES.length / 10);

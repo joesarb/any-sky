@@ -48,7 +48,7 @@ const Watch = (() => {
   {
     const o = { ...EV };
     for (const k in EV) delete EV[k];
-    for (const k of ["deep", "cliffs", "rings", "moon", "birth", "nova", "holes", "torn", "crash", "web"]) EV[k] = o[k] || Shows.EV[k];
+    for (const k of ["deep", "cliffs", "percy", "rings", "fall", "dino", "moon", "birth", "nova", "holes", "torn", "crash", "web"]) EV[k] = o[k] || Shows.EV[k];
   }
   const box = $("watchv"), gc = $("wgl"), TIER = self.SKY_TIER || 0;
   let gl;
@@ -60,6 +60,7 @@ const Watch = (() => {
     const [a, x] = l[i], [b, y] = l[i + 1], k = Math.max(0, Math.min(1, (t - a) / (b - a)));
     return x + (y - x) * k * k * (3 - 2 * k);
   };
+  let tgtNow = "";
   function film() {
     const L = E.way;
     if (!L) {
@@ -78,8 +79,9 @@ const Watch = (() => {
       const k2 = k * k, k3 = k2 * k;
       return (2 * k3 - 3 * k2 + 1) * g(a, c) + (k3 - 2 * k2 + k) * slope(i, c) * h_ + (3 * k2 - 2 * k3) * g(b, c) + (k3 - k2) * slope(i + 1, c) * h_;
     };
+    tgtNow = a[5] && a[5] === b[5] ? a[5] : "";
     T = one2(1);
-    const D = Math.exp(one2(2)), A = Shows.spot(a[5], T, G), B = Shows.spot(b[5], T, G), m = Math.abs(Math.log(a[2] / b[2])) > 0.3 ? Math.max(0, Math.min(1, (D - a[2]) / (b[2] - a[2]))) : k * k * (3 - 2 * k);
+    const D = Math.exp(one2(2)), A = Shows.spot(a[5], T, G, id), B = Shows.spot(b[5], T, G, id), m = Math.abs(Math.log(a[2] / b[2])) > 0.3 ? Math.max(0, Math.min(1, (D - a[2]) / (b[2] - a[2]))) : k * k * (3 - 2 * k);
     return { D, y: one2(3), p: one2(4), c: A.map((v, j) => v + (B[j] - v) * m) };
   }
   const rng = (s) => () => {
@@ -570,6 +572,7 @@ c+=l*2.3;o=vec4(c*k,k);}`;
   });
   gc.addEventListener("webglcontextrestored", () => {
     lost = false;
+    Craft.lost();
     P = {};
     G = null;
     for (const k in PIC) delete PIC[k];
@@ -674,7 +677,7 @@ c+=l*2.3;o=vec4(c*k,k);}`;
     };
     im.src = "pic/casa.jpg";
   }
-  const SHOW_BL = { rings: 0.22, moon: 0.5, birth: 0.5, holes: 0.15, web: 0.32 }, art = {};
+  const SHOW_BL = { percy: 0.32, fall: 0.3, dino: 0.4, rings: 0.22, moon: 0.5, birth: 0.5, holes: 0.15, web: 0.32 }, art = {};
   function shelf(src) {
     if (art[src] !== void 0) return art[src];
     art[src] = null;
@@ -689,12 +692,12 @@ c+=l*2.3;o=vec4(c*k,k);}`;
         s.height = Math.round(im.height * mx / im.width);
         s.getContext("2d").drawImage(im, 0, 0, s.width, s.height);
       }
-      const t = gl.createTexture(), strip = src.startsWith("rings_z");
+      const t = gl.createTexture(), strip = src.startsWith("rings_z"), mip = strip || src.startsWith("jez") && src !== "jezh.webp";
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, t);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, s);
-      if (strip) gl.generateMipmap(gl.TEXTURE_2D);
-      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, strip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, strip ? gl.CLAMP_TO_EDGE : gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, strip ? gl.CLAMP_TO_EDGE : gl.REPEAT], [gl.TEXTURE_WRAP_T, src === "jez4.webp" ? gl.REPEAT : gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
       art[src] = { t };
       dirty = true;
       push();
@@ -707,7 +710,7 @@ c+=l*2.3;o=vec4(c*k,k);}`;
   }
   function show(base) {
     var _a;
-    const v = Shows.values(id, T, { yaw, pitch, G }), F = Shows.FRAG[id], { f, mid, R, D, px, EY, tgt } = base;
+    const v = Shows.values(id, T, { yaw, pitch, G, R: base.R, EY: base.EY, D: base.D, D0: base.D, near: base.near }), F = Shows.FRAG[id], { f, mid, R, D, px, EY, tgt } = base;
     const rocks = (side) => {
       if (!G) return;
       if (!P.dust) P.dust = prog(Shows.DUST, Shows.DOTF);
@@ -728,7 +731,22 @@ c+=l*2.3;o=vec4(c*k,k);}`;
         $("wwait").textContent = "Getting the picture…";
         return;
       }
+      if (id === "percy") {
+        Craft.setup(gl, prog);
+        if (!Craft.ready(() => {
+          dirty = true;
+        })) {
+          $("wwait").hidden = false;
+          $("wwait").textContent = "Getting the rover ready…";
+          return;
+        }
+      }
       if (ready) $("wwait").hidden = true;
+      const ship = id === "percy";
+      if (ship) {
+        gl.enableVertexAttribArray(0);
+        Craft.before(gc.width, gc.height, T, hdr, TIER);
+      }
       use(p, { f, mid, R, D, EY, T, tm: still ? 3 : performance.now() / 1e3 % 1e3, lite: TIER || small ? 1 : 0 });
       for (const k in v) {
         const l = p.u[k] || p.u[k + "[0]"], x = v[k];
@@ -740,12 +758,34 @@ c+=l*2.3;o=vec4(c*k,k);}`;
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_3D, noise);
       gl.uniform1i(p.u.N, 0);
+      if (ship) {
+        gl.activeTexture(gl.TEXTURE9);
+        gl.bindTexture(gl.TEXTURE_2D, Craft.shadowMap());
+        gl.uniform1i(p.u.sh, 9);
+        gl.activeTexture(gl.TEXTURE0);
+      }
       if (id === "moon" || id === "birth") {
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       } else gl.disable(gl.BLEND);
       full();
       push();
+      if (ship) {
+        Craft.solids(base, T);
+        push();
+        Craft.after(FB.s.b, gc.width, gc.height);
+        const o = P.s_over || (P.s_over = prog(QV, Shows.OVER));
+        if (v.burn > 2e-3 || v.jets > 0.01) {
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          use(o, { f, mid, R, D, EY, T, tm: still ? 3 : performance.now() / 1e3 % 1e3, lite: TIER || small ? 1 : 0, ...v });
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_3D, noise);
+          gl.uniform1i(o.u.N, 0);
+          full();
+          push();
+        }
+      }
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE);
     }
@@ -777,6 +817,7 @@ c+=l*2.3;o=vec4(c*k,k);}`;
     let ex = 1, bl = 1;
     let D = cam.D / zoom;
     const V = cam.c, off3 = [0, 1, 2].map((j) => R[j] * V[0] + R[j + 3] * V[1] + R[j + 6] * V[2]);
+    base.near = tgtNow === "rock";
     base.EY = [off3[0], off3[1], off3[2] + D];
     base.tgt = V;
     if (!Shows.EV[id]) {
@@ -991,7 +1032,7 @@ c+=l*2.3;o=vec4(c*k,k);}`;
       yaw += dt * (id === "holes" ? 16e-6 : 35e-6);
       dirty = true;
     }
-    if ((id === "nova" && (T < 0.24 || U > 0.88) || id === "moon" && T < 0.8) && !still) dirty = true;
+    if ((id === "nova" && (T < 0.24 || U > 0.88) || id === "moon" && T < 0.8 || id === "percy" && T > 0.15 && T < 0.97 || id === "dino" || id === "fall") && !still) dirty = true;
     document.body.classList.toggle("calm", playing && now - Watch.touched() > 5e3 && now - came > 6e3);
     if (dirty) {
       dirty = false;
@@ -1100,7 +1141,7 @@ c+=l*2.3;o=vec4(c*k,k);}`;
     playing = !playing;
     words();
   };
-  $("wgo").onclick = () => Watch.visit(E.of);
+  $("wgo").onclick = () => Watch.visit(E.of, E.land);
   $("wchips").replaceChildren(Object.assign(document.createElement("button"), { textContent: "See all", className: "go", onclick: () => Watch.all() }), ...Object.entries(EV).map(([k, s]) => {
     const b = document.createElement("button");
     b.textContent = s.chip;
